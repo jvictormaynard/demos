@@ -1,0 +1,19 @@
+{
+  "name": "tool-hire-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example MCP server for an invented tool hire shop: check what is free, quote, prepare a booking, confirm it once.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node stdio.js",
+    "http": "node http.js",
+    "test": "node --test",
+    "build": "esbuild page.js --bundle --format=esm --minify --legal-comments=none --outfile=page.bundle.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": { "esbuild": "0.25.9" }
+}
