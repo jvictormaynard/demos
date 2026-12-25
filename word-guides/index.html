@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo: an Excel workbook and a Word template become a finished guide, with the template's design kept and a report of what is missing.">
+<title>Word guides from a spreadsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic&family=Noto+Sans+Georgian&family=Noto+Sans+Hebrew&display=swap">
+<style>
+:root{--bg:#e6ece8;--paper:#fff;--ink:#1c2a23;--soft:#53635a;--line:#cbd6cf;--rye:#24382e;--crust:#a84b1e;--warn:#fff0a8;--bad:#a3271c;--ok:#1c6b45;--ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@font-face{font-family:Calibri;src:local("Calibri"),local("Carlito"),local("Segoe UI"),local("Helvetica Neue"),local("Arial"),local("DejaVu Sans")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:var(--crust);font-weight:600}
+:focus-visible{outline:3px solid #d98b4f;outline-offset:2px}
+.w{max-width:1360px;margin:0 auto;padding-inline:20px}
+body>header{background:var(--rye);color:#fff;padding-block:30px 26px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-weight:700;max-width:24ch;text-wrap:balance}
+body>header p{margin-top:10px;max-width:64ch;color:#d3dfd7}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.bar label{display:flex;align-items:center;gap:8px;font-weight:500}
+.bar input{width:64px;border:0;border-radius:8px;padding:10px;background:#fff;color:var(--ink);text-align:center}
+.main{border:0;border-radius:8px;padding:11px 18px;background:#f0a368;color:#2a1508;font-weight:700}
+.main:hover{background:#f7b684}
+.main:disabled{opacity:.6;cursor:progress}
+.ghost{border:1px solid #7d9487;border-radius:8px;padding:10px 16px;background:none;color:#fff;font-weight:600;text-decoration:none}
+.ghost:hover{background:#34503f}
+#state{font-size:15px;color:#d3dfd7}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:28px 44px;align-items:start}
+h2{font-size:20px;letter-spacing:-.01em}
+.hint{color:var(--soft);font-size:15px;margin-top:4px;max-width:62ch}
+.tabs{display:flex;gap:4px;margin-top:16px}
+.tabs button{border:0;border-radius:8px 8px 0 0;padding:9px 16px;background:#d3ded7;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--paper)}
+.sheet{background:var(--paper);overflow:auto;max-height:520px;border-radius:0 8px 8px 8px}
+table{border-collapse:collapse;font-size:14px}
+.sheet th{position:sticky;top:0;z-index:1;background:#f0f4f1;text-align:left;padding:8px;font-weight:600;white-space:nowrap}
+.sheet td{border-top:1px solid var(--line);padding:0;vertical-align:top}
+.sheet td:first-child{color:var(--soft);padding:8px;font-variant-numeric:tabular-nums}
+.sheet textarea{display:block;border:0;background:none;padding:8px;resize:none;width:100%;min-width:92px;line-height:1.4;field-sizing:content;overflow:hidden}
+.sheet td.long textarea{min-width:270px}
+.sheet textarea:focus{outline:2px solid var(--crust);outline-offset:-2px;background:#fff8f2}
+.sheet tr.hit td{background:var(--warn)}
+.files{margin-top:18px}
+.files p+p{margin-top:8px}
+.files input{max-width:100%;margin-top:6px}
+.report{background:var(--paper);border-radius:8px;padding:16px 18px;margin-top:16px}
+.report li{display:flex;gap:10px;padding-block:5px}
+.report li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--ok)}
+.report li.warning::before{background:#d9a400}
+.report li.error::before{background:var(--bad)}
+.report button{border:0;background:none;padding:0;color:var(--crust);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+details .in{overflow-x:auto}
+details td,details th{padding:5px 14px 5px 0;text-align:left;white-space:nowrap}
+#doc{margin-top:16px;height:900px;overflow:auto;border-radius:8px;background:#b9c6be;padding:14px 0}
+#doc .docx-wrapper{background:none;padding:0;zoom:var(--z,1)}
+#doc section.docx{box-shadow:none;margin:0 auto 14px}
+#doc [style*="Ebrima"]{font-family:Ebrima,"Noto Sans Ethiopic",sans-serif!important}
+#doc [style*="Sylfaen"]{font-family:Sylfaen,"Noto Sans Georgian",sans-serif!important}
+#doc [style*="Arial"]{font-family:Arial,"Noto Sans Hebrew",sans-serif!important}
+body>footer{background:var(--paper);padding-block:26px 34px;font-size:15px;color:var(--soft)}
+body>footer p{max-width:78ch}
+body>footer p+p{margin-top:8px}
+#doc p.counted{padding-left:1.6em;text-indent:-1.6em}
+#doc p.counted::before{content:attr(data-n);display:inline-block;width:1.6em;text-indent:0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#doc{height:640px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>The spreadsheet goes in, the Word guide comes out</h1>
+<p>An Excel workbook with the evenings of a bread course, a Word template, and a few rules the team can change without a developer. Edit anything below and make the guide again.</p>
+<div class="bar">
+<label>From day <input id="from" type="number" min="1" value="1"></label>
+<label>to <input id="to" type="number" min="1" value="8"></label>
+<button class="main" id="make">Make the guide</button>
+<a class="ghost" id="save" href="sample.docx" download="guide.docx">Download the Word file</a>
+<span id="state" role="status"></span>
+</div>
+</div></header>
+<main class="w">
+<section>
+<h2>The workbook</h2>
+<p class="hint" id="about"></p>
+<div class="tabs" role="tablist"></div>
+<div class="sheet" id="sheet"></div>
+<div class="files">
+<h2>Try it with your own changes</h2>
+<p class="hint">Get the <a href="template.docx" download>template</a> or the <a href="workbook.xlsx" download>workbook</a>, change them in Word or Excel, and drop them back here. They stay in this browser.</p>
+<input id="own" type="file" multiple accept=".docx,.xlsx" aria-label="Your template or workbook">
+</div>
+</section>
+<section>
+<h2>The guide</h2>
+<ul class="report" id="report"></ul>
+<details><summary>Where each page came from</summary><div class="in"><table id="trace"></table></div></details>
+<div id="doc" tabindex="0" aria-label="Preview of the guide"></div>
+</section>
+</main>
+<footer><div class="w">
+<p>This is a small demo with an invented course. The guide is made by <a href="https://github.com/jvictormaynard/demos/blob/main/word-guides/guide.py">a Python program</a> running in your browser, with no server and no AI model. The preview is close to Word, not identical: the downloaded file is the real result.</p>
+<p>Made by João Victor Maynard. <a href="../">More demos</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ABOUT={Days:"One row per evening. Heat is empty on day 6, so you can see what happens with a gap.",Steps:"What the teacher does each evening, in order.",Rules:"Read from top to bottom: when this column is this, set that column to this text. The last match wins."};
+let book,tab="Days",template,py,url;
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+
+function drawSheet(row){
+  $("about").textContent=ABOUT[tab];
+  const tabs=document.querySelector(".tabs");tabs.replaceChildren();
+  for(const name of Object.keys(ABOUT)){const b=el("button",name);b.setAttribute("role","tab");b.setAttribute("aria-selected",name===tab);b.onclick=()=>{tab=name;drawSheet()};tabs.append(b)}
+  const t=el("table"),head=el("tr");head.append(el("th","Row"));
+  const {columns,rows}=book[tab];
+  columns.forEach(c=>head.append(el("th",c)));t.append(head);
+  for(const r of rows){
+    const tr=el("tr");tr.append(el("td",r._row));
+    for(const c of columns){
+      const td=el("td",null,["Text","To"].includes(c)?"long":""),a=el("textarea");
+      a.rows=1;a.value=r[c];a.setAttribute("aria-label",`${c}, row ${r._row}`);
+      a.oninput=()=>{r[c]=a.value.replace(/\n/g," ").trim();$("state").textContent="Changed. Make the guide again to see it."};
+      td.append(a);tr.append(td)}
+    if(r._row===row)tr.className="hit";
+    t.append(tr)}
+  $("sheet").replaceChildren(t);
+  if(row){const hit=t.querySelector(".hit");if(hit){$("sheet").scrollTop=hit.offsetTop-80;const gap=[...hit.querySelectorAll("textarea")].find(a=>!a.value);(gap||hit.querySelector("textarea")).focus()}}
+}
+function drawReport(r){
+  const list=$("report");list.replaceChildren();
+  list.append(el("li",r.days.length===r.asked?`All ${r.asked} days are in the guide.`:`${r.days.length} of ${r.asked} days are in the guide.`,r.days.length===r.asked?"":"error"));
+  list.append(el("li",`${r.unchanged} of ${r.parts} design parts of the template (styles, header, pictures) are identical in the finished file.`,r.unchanged===r.parts?"":"error"));
+  for(const i of r.issues){
+    const li=el("li",null,i.level),s=el("span"),m=i.where.match(/^(Days|Steps|Rules) row (\d+)$/);
+    if(m){const b=el("button",i.where);b.onclick=()=>{tab=m[1];drawSheet(+m[2])};s.append(b,": "+i.text)}else s.textContent=i.where+": "+i.text;
+    li.append(s);list.append(li)}
+  const t=$("trace");t.replaceChildren();const h=el("tr");["Day","Page","Workbook row","Rules used","Version"].forEach(x=>h.append(el("th",x)));t.append(h);
+  for(const d of r.days){const tr=el("tr");[d.day,d.title,d.row,d.rules.join(", ")||"none",d.version].forEach(x=>tr.append(el("td",x)));t.append(tr)}
+}
+async function show(bytes,report){
+  drawReport(report);
+  const box=$("doc");
+  await docx.renderAsync(new Blob([bytes]),box,null,{ignoreLastRenderedPageBreak:true});
+  countLists(box);fit();
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));
+  $("save").href=url;
+}
+// The preview library numbers only one list per style, so the others are numbered here.
+function countLists(box){
+  const seen={};
+  for(const p of box.querySelectorAll('p[class*="-num-"]')){
+    if(!["none","normal","","\"\""].includes(getComputedStyle(p,"::before").content))continue;
+    const list=[...p.classList].find(c=>/-num-\d+-\d+$/.test(c));
+    p.dataset.n=(seen[list]=(seen[list]||0)+1)+".";p.classList.add("counted")}
+}
+function fit(){const box=$("doc"),page=box.querySelector("section.docx");if(!page)return;box.style.setProperty("--z",1);box.style.setProperty("--z",Math.min(1,(box.clientWidth-28)/page.offsetWidth))}
+addEventListener("resize",fit);
+
+async function python(){
+  if(py)return py;
+  $("state").textContent="Loading Python, only the first time (about 10 MB)";
+  await new Promise((ok,no)=>{const s=el("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js";s.onload=ok;s.onerror=()=>no(new Error("Python could not be loaded. Check the connection and try again."));document.head.append(s)});
+  const p=await loadPyodide();await p.loadPackage("lxml");
+  p.FS.writeFile("guide.py",await (await fetch("guide.py")).text());
+  p.runPython("import sys, json; sys.path.insert(0, '.'); import guide");
+  return py=p;
+}
+async function busy(work){
+  $("make").disabled=true;
+  try{await work()}catch(e){const lines=String(e.message).trim().split("\n");const last=lines[lines.length-1];$("state").textContent=/BadZipFile|KeyError|XMLSyntax/.test(last)?"This file could not be read. It has to be a .docx or .xlsx file.":last.replace(/^[\w.]*Error: /,"")}
+  $("make").disabled=false;
+}
+async function make(){
+  const a=parseInt($("from").value),b=parseInt($("to").value);
+  if(!(a>0&&b>=a&&b-a<200)){$("state").textContent="The last day has to come after the first, with up to 200 days.";return}
+  const p=await python();$("state").textContent="Making the guide";
+  p.globals.set("book_json",JSON.stringify(book));p.globals.set("template",p.toPy(template));
+  p.globals.set("first",a);p.globals.set("last",b);
+  const start=performance.now();
+  const out=p.runPython("data, report = guide.build(json.loads(book_json), bytes(template), first, last)\n[data, json.dumps(report)]");
+  const [data,report]=out.toJs();out.destroy();
+  const took=((performance.now()-start)/1000).toFixed(2);
+  await show(data,JSON.parse(report));
+  $("state").textContent=`Done in ${took} seconds`;
+}
+$("make").onclick=()=>busy(make);
+$("own").onchange=e=>busy(async()=>{
+  for(const f of e.target.files){
+    const bytes=new Uint8Array(await f.arrayBuffer());
+    if(/\.docx$/i.test(f.name))template=bytes;
+    else{const p=await python();p.globals.set("wb",p.toPy(bytes));book=JSON.parse(p.runPython("json.dumps(guide.read_workbook(bytes(wb)))"));tab="Days";drawSheet()}}
+  await make();
+});
+(async()=>{
+  const [s,d,t]=await Promise.all([fetch("sample.json").then(r=>r.json()),fetch("sample.docx").then(r=>r.arrayBuffer()),fetch("template.docx").then(r=>r.arrayBuffer())]);
+  book=s.book;template=new Uint8Array(t);drawSheet();await show(d,s.report);
+})();
+</script>
+</body>
+</html>
