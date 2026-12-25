@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A small reel game prototype in TypeScript and PixiJS, with its maths worked out, tested and shown on the page. Play credits only.">
+<title>Moon Tide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;600;700&display=swap">
+<style>
+/* A shore at night. The water behind the reels is the game's state: it's low in normal play and rises for the free spins. */
+:root{--sky:#101a33;--deep:#0b1226;--line:#2b3a5e;--ink:#eef1f8;--soft:#aab6d0;--moon:#fff0b8;--coral:#f2752f;--body:Karla,system-ui,sans-serif;--show:Fraunces,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.5 var(--body)}
+h1,h2,p,table{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+.game{max-width:760px;margin:0 auto;padding:18px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:600 clamp(30px,6vw,44px)/1.1 var(--show);color:var(--moon)}
+.top p{color:var(--soft)}
+#reels{position:relative;margin-top:14px;background:var(--deep);border-radius:16px;overflow:hidden;aspect-ratio:636/372;transition:box-shadow 1.2s}
+.high #reels{box-shadow:0 0 0 3px var(--moon)}
+#reels canvas{display:block;width:100%!important;height:100%!important}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.under{display:flex;justify-content:space-between;gap:12px;min-height:4.6em;padding-top:12px}
+#say{max-width:46ch}
+#free{color:var(--moon);font-weight:700;white-space:nowrap}
+.play{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.bank b{color:var(--ink);display:block;font:600 28px/1.1 var(--show);font-variant-numeric:tabular-nums}
+.bank{color:var(--soft)}
+#spin{background:var(--coral);color:#1b0d05;border:0;border-radius:999px;min-width:150px;min-height:60px;font-size:21px;font-weight:700}
+#spin:hover{background:#ff8b49}
+#spin:active{transform:translateY(2px)}
+.play div:last-child{justify-self:end}
+.quiet{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:8px 16px}
+.quiet:hover:not(:disabled){border-color:var(--moon)}
+.quiet:disabled{opacity:.5;cursor:default}
+.try{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--soft)}
+.maths{background:var(--deep);padding:34px 16px 40px}
+.maths>div{max-width:760px;margin:0 auto;display:grid;gap:18px}
+h2{font:600 27px/1.2 var(--show)}
+.maths p{max-width:66ch}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden}
+.sum div{background:var(--sky);padding:12px 14px}
+.sum b{display:block;font:600 24px/1.2 var(--show);font-variant-numeric:tabular-nums}
+.sum div:last-child b{color:var(--moon)}
+.sum span{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;padding-bottom:6px}
+th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{color:var(--soft);font-weight:400;border-top:0}
+tbody th{font-weight:400}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.run{display:grid;gap:10px;justify-items:start}
+#sim{min-height:3em}
+footer{max-width:760px;margin:0 auto;padding:26px 16px 40px;color:var(--soft)}
+a{color:var(--moon)}
+@media (max-width:620px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:1fr 1fr}#spin{grid-column:1/-1;grid-row:1;width:100%}.under{flex-direction:column-reverse;justify-content:flex-end;gap:2px;min-height:6.4em}}
+</style>
+</head>
+<body>
+<main>
+<section class="game" aria-label="Game">
+<div class="top"><h1>Moon Tide</h1><p>A prototype. Play credits only, no money anywhere.</p></div>
+<div id="reels"><p id="loading">Drawing the reels</p></div>
+<div class="under"><p id="say" role="status">Ten lines, one credit on each. Press Spin or the space bar.</p><p id="free"></p></div>
+<div class="play"><div class="bank">Credits<b id="credits">1,000</b></div><button id="spin">Spin</button><div><button class="quiet" id="sound" aria-pressed="true">Sound on</button></div></div>
+<div class="try"><button class="quiet" id="moonlit">Skip to the free spins</button><span>This picks a spin that has three moons, so you don't have to wait for one.</span></div>
+</section>
+<section class="maths"><div>
+<h2>Where the return comes from</h2>
+<p>The game pays back a fixed share of what goes in, and that share is set by the reel strips alone. It's worked out below, then checked by counting all 24,300,000 places the reels can stop. Both give the same number.</p>
+<div class="sum"><div><b id="t-line"></b><span>from lines</span></div><div><b id="t-moon"></b><span>from moons</span></div><div><b id="t-free"></b><span>from free spins</span></div><div><b id="t-rtp"></b><span>paid back in total</span></div></div>
+<p><span id="often"></span> <span id="rule"></span></p>
+<div class="run"><button class="quiet" id="million">Play a million spins now</button><p id="sim" role="status">They run in your browser with the same rules as the game above.</p></div>
+<div class="two">
+<div class="scroll"><table><caption>Credits for a run from the left</caption><thead><tr><th></th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody id="pays"></tbody></table></div>
+<div class="scroll"><table><caption>How many of each on the reels</caption><thead><tr><th></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody id="strips"></tbody></table></div>
+</div>
+</div></section>
+</main>
+<footer><p>The result is picked before the reels move, and the drawing code only shows it. TypeScript, PixiJS and Vite, with tests in Vitest. The art is drawn in code. <a href="https://github.com/jvictormaynard/demos/tree/main/moon-tide">Source</a>. By João Victor Maynard, <a href="../">more demos</a>.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
