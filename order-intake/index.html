@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo of a small automation that turns order e-mails into orders, sends them to three systems and asks a person when something is off. The company and all data are invented.">
+<title>Tavelund order intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: inbox, then the open e-mail with the order read from it, then the systems that receive it. Phones stack the three. */
+:root{
+  --desk:#e9edf2; --sheet:#ffffff; --ink:#14213a; --soft:#53617a; --line:#ccd5e0;
+  --blue:#1d4bc4; --blue-pale:#e2e9fb; --marker:#ffe45c; --red:#ad2a1f; --red-pale:#fbe4e1; --ok:#1c6b45;
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.5 var(--font)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:20px}
+
+.intro{padding-block:28px 20px;display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between}
+.intro h1{font-size:clamp(25px,3.4vw,35px);line-height:1.12;font-weight:700;letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+.intro p{max-width:58ch;color:var(--soft)}
+
+.stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3.4fr);gap:16px;padding-bottom:32px;align-items:start}
+.pane{background:var(--sheet);border-radius:10px;min-width:0;overflow:hidden}
+.head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.head h2{font-size:17px;font-weight:700}
+.btn{border:0;border-radius:7px;padding:9px 15px;font-weight:600;background:var(--blue);color:#fff}
+.btn:not(:disabled):hover{background:#153a9c}
+.btn.second{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.btn.second:not(:disabled):hover{background:var(--blue-pale)}
+.btn.small{padding:6px 11px;font-size:14px}
+
+.mail li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 18px}
+.mail li button:hover{background:#f4f7fb}
+.mail li button[aria-current=true]{background:var(--blue-pale)}
+.mail b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.mail span{display:block;font-size:14px;color:var(--soft)}
+.mail .ask{color:var(--red);font-weight:600}
+.mail .done{color:var(--ok)}
+
+.sheet{padding:18px 18px 22px}
+.from{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.text{white-space:pre-line;margin-top:10px;max-width:62ch;overflow-wrap:anywhere}
+mark{background:var(--marker);color:inherit;padding:1px 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.order{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.order h3{font-size:16px;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:4px 26px;margin:6px 0 12px;font-size:15px}
+.facts span{color:var(--soft);margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:left;padding:4px 12px 6px 0;white-space:nowrap}
+td{border-top:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:middle}
+th:nth-child(n+2),td:nth-child(n+2){text-align:right}
+th:last-child,td:last-child{padding-right:0}
+td small{display:block;color:var(--soft);font-size:13px}
+td input{width:82px;text-align:right;border:1px solid #8592a8;border-radius:6px;padding:5px 7px;background:#fff}
+tfoot td{font-weight:700}
+.why{margin:16px 0 0;padding:14px 16px;border-radius:8px;background:var(--red-pale)}
+.why li+li{margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.calm{margin-top:16px;color:var(--soft)}
+
+.own label{display:block;font-weight:600;margin-bottom:6px}
+.own textarea{width:100%;min-height:170px;resize:vertical;border:1px solid #8592a8;border-radius:8px;padding:11px 13px;background:#fff}
+.own p{color:var(--soft);font-size:15px;margin:10px 0 0;max-width:62ch}
+
+.sys li{padding:13px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.sys b{font-weight:600}
+.sys span{grid-column:1;font-size:14px;color:var(--soft)}
+.sys button{grid-column:2;grid-row:1/3}
+.sys .off b,.sys .off span{color:var(--red)}
+.log{padding:16px 18px 20px}
+.log h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.log ol{max-height:330px;overflow-y:auto;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.log .bad{color:var(--red);font-weight:500}
+
+.about{background:var(--sheet);padding-block:30px 44px}
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.about h2{font-size:17px;margin-bottom:6px}
+.about p{color:var(--soft);max-width:46ch}
+.about a{color:var(--blue);font-weight:600}
+
+@media (max-width:1040px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+  .stage>:last-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .wrap{padding-inline:16px}
+  .stage,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .mail ul{display:flex;overflow-x:auto}
+  .mail li{flex:0 0 220px}
+  .mail li button{height:100%;border-right:1px solid var(--line)}
+  .sheet{padding-inline:16px}
+}
+</style>
+</head>
+<body>
+<header class="wrap intro">
+  <h1>Order e-mails in, finished orders out</h1>
+  <p>Clear orders go straight to three systems. Anything odd waits for a person, with the reason. Open the ones in red, or write your own. Tavelund is an invented paper wholesaler.</p>
+</header>
+
+<main class="wrap stage">
+  <section class="pane mail" aria-label="Inbox">
+    <div class="head"><h2>Inbox</h2><button type="button" class="btn second small" id="write">Write one</button></div>
+    <ul id="list"></ul>
+  </section>
+
+  <section class="pane" aria-label="Open e-mail" aria-live="polite">
+    <div class="head"><h2 id="title"></h2></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <aside class="pane" aria-label="Connected systems">
+    <div class="head"><h2>Systems</h2><button type="button" class="btn second small" id="reset">Start over</button></div>
+    <ul class="sys" id="sys"></ul>
+    <div class="log"><h3>What happened</h3><ol id="log" tabindex="0" aria-label="What happened"></ol></div>
+  </aside>
+</main>
+
+<footer class="about">
+  <div class="wrap">
+    <div><h2>What to try</h2><p>Take Invoicing offline, approve an order, then bring it back. The order waits and goes through once, never twice.</p></div>
+    <div><h2>What is real here</h2><p>The page reads the text you type with plain rules, inside your browser. No e-mail is sent and there is no server or language model. A real version would connect to your mailbox and your systems, and use a language model for messier e-mails.</p></div>
+    <div><h2>Who made it</h2><p>João Victor Maynard, developer in Berlin. More work at <a href="https://victormaynard.com">victormaynard.com</a>.</p></div>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = {
+  'K-210': { name: 'Kraft wrapping roll, 70 cm', price: 18.40, stock: 140, also: 'kraft (?:wrapping )?(?:paper )?rolls?|wrapping rolls?' },
+  'E-115': { name: 'Envelopes C5, box of 500', price: 24.90, stock: 60, also: '(?:c5 )?envelopes?(?: c5)?' },
+  'N-032': { name: 'Notebook A5, dotted', price: 4.20, stock: 900, also: '(?:a5 )?(?:dotted )?notebooks?' },
+  'B-480': { name: 'Cardboard boxes 40 x 30 x 20, bundle of 25', price: 31.50, stock: 22, also: '(?:cardboard|shipping) box(?:es)?' },
+  'T-070': { name: 'Paper tape, 50 mm', price: 3.10, stock: 1200, also: '(?:paper )?tapes?' }
+};
+const CUSTOMERS = { 'lindbooks.example': 'Lind Books', 'cafemorro.example': 'Café Morro', 'atelierquist.example': 'Atelier Quist', 'fernandpost.example': 'Fern & Post' };
+const MAILS = [
+  ['orders@lindbooks.example', 'Order for January', 'Hello,\n\nplease send us 12 x K-210 and 40 x T-070, delivery on 12 January.\nOur PO is LND-2207.\n\nThanks,\nOda'],
+  ['hola@cafemorro.example', 'notebooks + envelopes', 'Morning! Could we get 200 dotted notebooks and 3 boxes of C5 envelopes?\nPO number 88-114, no rush, 20 January is fine.\n\nRaúl'],
+  ['studio@atelierquist.example', 'Boxes', 'Hi there,\n\nwe need 30 bundles of cardboard boxes by 14 January. PO: AQ-519.\n\nBest, Quist'],
+  ['shop@fernandpost.example', 'Envelopes at the agreed price', 'Hi,\n\n10 x E-115 at 19.90 each, as agreed on the phone. PO FP-0042, for 15 January.\n\nJo'],
+  ['orders@lindbooks.example', 'Did you get this?', 'Hello again,\n\njust checking: 12 x K-210 and 40 x T-070 for 12 January, PO LND-2207.\n\nOda'],
+  ['hola@cafemorro.example', 'Holidays', 'Hey, are you open between Christmas and New Year?\n\nRaúl']
+];
+const SYSTEMS = { stock: 'Stock', invoice: 'Invoicing', chat: 'Warehouse chat' };
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const euro = n => '€' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+let s;
+
+/* Reads one e-mail. Every value keeps its position in the text, so the page can show where it came from. */
+function read(text) {
+  const marks = [], items = [], unknown = [];
+  const mark = (at, len) => marks.push([at, at + len]);
+  for (const [sku, p] of Object.entries(PRODUCTS)) {
+    const m = new RegExp('\\b(?:' + sku + '|' + p.also + ')\\b', 'i').exec(text);
+    if (!m) continue;
+    const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
+    const b = /(\d{1,5})\s*(?:x|×)?\s*(?:(?:rolls?|boxes|bundles?|packs?|pieces|pcs)\s*(?:of\s*)?)?(?:the\s*)?$/i.exec(before);
+    const a = !b && /^\s*(?:x|×|:)\s*(\d{1,5})\b/i.exec(after);
+    const price = /^[^\n.,;]{0,12}?\b(?:at|for|@)\s*(?:€|EUR)?\s*(\d{1,4}[.,]\d{2})\b/i.exec(after);
+    const start = b ? b.index : m.index;
+    mark(start, m.index + m[0].length + (a ? a[0].length : 0) - start);
+    if (price) { const off = price[0].length - price[1].length; mark(m.index + m[0].length + off, price[1].length); }
+    items.push({ sku, qty: b ? +b[1] : a ? +a[1] : 0, price: p.price, asked: price ? +price[1].replace(',', '.') : null });
+  }
+  for (const m of text.matchAll(/\b[A-Z]-\d{3}\b/g)) if (!PRODUCTS[m[0]]) { unknown.push(m[0]); mark(m.index, m[0].length); }
+  const po = /\bPO\b(?:\s*(?:number|no\.?|is|:|#))*\s*([A-Z0-9]*-?[A-Z0-9]*\d[A-Z0-9-]*)/i.exec(text);
+  if (po) mark(po.index + po[0].length - po[1].length, po[1].length);
+  const date = new RegExp('\\b\\d{1,2} (?:' + MONTHS + ')\\b', 'i').exec(text);
+  if (date) mark(date.index, date[0].length);
+  return { items, unknown, po: po ? po[1].toUpperCase() : '', date: date ? date[0] : '', marks: marks.sort((x, y) => x[0] - y[0]) };
+}
+
+/* Reasons to stop. An empty list means the order can go on its own. */
+function check(m) {
+  const o = m.order, why = [];
+  if (!o.items.length && !o.unknown.length) return why;
+  const twin = o.po && s.mails.find(x => x !== m && x.order.po === o.po && x.customer === m.customer && x.sent);
+  if (twin) return ['PO ' + o.po + ' from ' + m.customer + ' was already sent. This looks like the same order again.'];
+  if (!CUSTOMERS[m.from.split('@')[1]]) why.push('The sender is not in the customer list.');
+  if (!o.po) why.push('There is no PO number, so a repeat of this order could not be spotted.');
+  o.unknown.forEach(c => why.push('Code ' + c + ' is not in the catalogue.'));
+  o.items.forEach(i => {
+    const p = PRODUCTS[i.sku];
+    if (!i.qty) why.push('No quantity found for ' + i.sku + '.');
+    if (i.qty > left(i.sku)) why.push(i.qty + ' ordered of ' + i.sku + ', ' + left(i.sku) + ' in stock.');
+    if (i.asked !== null && i.asked !== i.price) why.push('The e-mail says ' + euro(i.asked) + ' for ' + i.sku + ', the price list says ' + euro(p.price) + '.');
+  });
+  return why;
+}
+const left = sku => PRODUCTS[sku].stock - s.mails.filter(m => m.sent).flatMap(m => m.order.items).filter(i => i.sku === sku).reduce((n, i) => n + i.qty, 0);
+
+const say = (text, bad) => s.log.unshift({ text, bad });
+function receive(from, subject, text) {
+  const host = from.split('@')[1];
+  const m = { id: s.mails.length, from, subject, text, customer: CUSTOMERS[host] || from, order: read(text), sent: false, closed: '', got: {} };
+  s.mails.push(m);
+  m.why = check(m);
+  const isOrder = m.order.items.length || m.order.unknown.length;
+  if (!isOrder) { m.closed = 'Not an order, left for the team'; say(m.customer + ': no order in this e-mail, left in the inbox.'); }
+  else if (m.why.length) say(m.customer + ': waiting for a person.', true);
+  else { m.auto = true; send(m); }
+  return m;
+}
+function send(m) {
+  m.sent = true; m.why = [];
+  say(m.order.po ? m.customer + ': order ' + m.order.po + (m.auto ? ' was clear, sent on its own.' : ' approved by a person.') : m.customer + ': order approved by a person.');
+  deliver();
+}
+/* Each system gets each order once. What fails stays in the queue and is tried again when the system is back. */
+function deliver() {
+  for (const m of s.mails.filter(x => x.sent)) for (const k of Object.keys(SYSTEMS)) {
+    if (m.got[k] === 'yes') continue;
+    if (s.off[k]) { if (m.got[k] !== 'queued') say(SYSTEMS[k] + ' did not answer. ' + (m.order.po || m.customer) + ' is in the queue.', true); m.got[k] = 'queued'; }
+    else { if (m.got[k] === 'queued') say(SYSTEMS[k] + ' is back and got ' + (m.order.po || m.customer) + '.'); m.got[k] = 'yes'; }
+  }
+}
+
+function status(m) {
+  if (m.closed) return [m.closed, ''];
+  if (!m.sent) return ['Needs a person', 'ask'];
+  const q = Object.values(m.got).filter(v => v === 'queued').length;
+  return q ? ['Sent, ' + plural(q, 'system') + ' still waiting', 'ask'] : [m.auto ? 'Sent on its own' : 'Approved and sent', 'done'];
+}
+function marked(m) {
+  const p = el('p', 'text'); let at = 0;
+  for (const [a, b] of m.order.marks) { if (a < at) continue; p.append(m.text.slice(at, a), el('mark', '', m.text.slice(a, b))); at = b; }
+  p.append(m.text.slice(at)); return p;
+}
+function orderView(m) {
+  const o = m.order, box = el('div', 'order'), open = !m.sent && !m.closed;
+  box.append(el('h3', '', 'Read from the e-mail'));
+  const f = el('div', 'facts');
+  [['Customer', m.customer], ['PO', o.po || 'missing'], ['Delivery', o.date || 'no date given']].forEach(([k, v]) => { const d = el('div'); d.append(el('span', '', k), v); f.append(d); });
+  box.append(f);
+  if (o.items.length) {
+    const t = el('table'), hr = el('tr'), tb = el('tbody'), foot = el('tr'), total = el('td');
+    ['Product', 'Quantity', 'Price', 'Total'].forEach(h => { const th = el('th', '', h); th.scope = 'col'; hr.append(th); });
+    const sum = () => total.textContent = euro(o.items.reduce((n, i) => n + i.qty * i.price, 0));
+    o.items.forEach(i => {
+      const tr = el('tr'), name = el('td', '', PRODUCTS[i.sku].name), line = el('td', '', euro(i.qty * i.price));
+      name.append(el('small', '', i.sku));
+      const field = (key, step, label) => {
+        const td = el('td');
+        if (!open) { td.textContent = key === 'qty' ? i.qty : euro(i.price); return td; }
+        const inp = el('input'); inp.type = 'number'; inp.min = 0; inp.step = step; inp.value = key === 'qty' ? i.qty : i.price.toFixed(2); inp.setAttribute('aria-label', label + ' of ' + i.sku);
+        inp.oninput = () => { const v = +inp.value; i[key] = v > 0 ? (key === 'qty' ? Math.floor(v) : v) : 0; line.textContent = euro(i.qty * i.price); sum(); ready(); };
+        td.append(inp); return td;
+      };
+      tr.append(name, field('qty', 1, 'Quantity'), field('price', '0.01', 'Price'), line); tb.append(tr);
+    });
+    const lab = el('td', '', 'Order total'); lab.colSpan = 3; lab.style.textAlign = 'left'; foot.append(lab, total); sum();
+    const h = el('thead'), tf = el('tfoot'), sc = el('div', 'scroll'); h.append(hr); tf.append(foot); t.append(h, tb, tf); sc.append(t); box.append(sc);
+  }
+  const go = el('button', 'btn', 'Approve and send'); go.type = 'button';
+  const ready = () => { go.disabled = !o.items.length || o.items.some(i => !i.qty || i.qty > left(i.sku)); };
+  if (open) {
+    const ul = el('ul', 'why'); m.why.forEach(w => ul.append(el('li', '', w))); box.append(ul);
+    const act = el('div', 'act');
+    go.onclick = () => { send(m); draw(); };
+    act.append(go);
+    const short = o.items.filter(i => i.qty > left(i.sku) && left(i.sku) > 0), cheap = o.items.filter(i => i.asked !== null && i.asked !== i.price);
+    const quick = (text, fn) => { const b = el('button', 'btn second', text); b.type = 'button'; b.onclick = () => { fn(); draw(); }; act.append(b); };
+    if (short.length) quick('Use what is in stock', () => short.forEach(i => i.qty = left(i.sku)));
+    if (cheap.length) quick('Use the price in the e-mail', () => cheap.forEach(i => i.price = i.asked));
+    quick('Close without sending', () => { m.closed = 'Closed without sending'; say(m.customer + ': closed by a person, nothing sent.'); });
+    box.append(act); ready();
+  } else if (m.sent) {
+    const queued = Object.keys(SYSTEMS).filter(k => m.got[k] === 'queued').map(k => SYSTEMS[k]);
+    box.append(el('p', 'calm', queued.length ? 'Waiting for ' + queued.join(' and ') + '. It goes through once when the system is back.' : 'Stock, invoicing and the warehouse chat each got this order once.'));
+  } else box.append(el('p', 'calm', m.closed + '.'));
+  return box;
+}
+function writeView() {
+  const f = el('form', 'own'), l = el('label', '', 'E-mail from Lind Books'), t = el('textarea'), b = el('button', 'btn', 'Send to the inbox');
+  t.id = 'own'; l.htmlFor = 'own'; t.required = true; t.maxLength = 1200;
+  t.value = 'Hi, can you send 25 x N-032 and 6 kraft rolls by 22 January? PO LND-2214';
+  f.append(l, t, el('p', '', 'Products: ' + Object.keys(PRODUCTS).join(', ') + '. Try leaving out the PO, asking for too many, or using a code that does not exist.'));
+  const a = el('div', 'act'); a.append(b); f.append(a);
+  f.onsubmit = e => { e.preventDefault(); if (!t.value.trim()) return; s.open = receive('orders@lindbooks.example', 'Your e-mail', t.value.trim()).id; draw(); };
+  return f;
+}
+function draw() {
+  const list = $('list'); list.replaceChildren();
+  s.mails.slice().reverse().forEach(m => {
+    const b = el('button'), [text, cls] = status(m); b.type = 'button';
+    b.append(el('b', '', m.customer), el('span', '', m.subject), el('span', cls, text));
+    b.setAttribute('aria-current', s.open === m.id);
+    b.onclick = () => { s.open = m.id; draw(); };
+    const li = el('li'); li.append(b); list.append(li);
+  });
+  const cur = list.querySelector('[aria-current=true]'); if (cur) list.scrollLeft = cur.parentNode.offsetLeft - list.offsetLeft - 40;
+  const sheet = $('sheet'); sheet.replaceChildren();
+  if (s.open === null) { $('title').textContent = 'Write an order'; sheet.append(writeView()); }
+  else {
+    const m = s.mails[s.open]; $('title').textContent = m.subject;
+    sheet.append(el('p', 'from', 'From ' + m.from), marked(m));
+    if (m.order.items.length || m.order.unknown.length) sheet.append(orderView(m));
+    else sheet.append(el('p', 'calm', 'Nothing here looks like an order, so it stays in the inbox for the team.'));
+  }
+  const sys = $('sys'); sys.replaceChildren();
+  for (const [k, name] of Object.entries(SYSTEMS)) {
+    const got = s.mails.filter(m => m.got[k] === 'yes').length, q = s.mails.filter(m => m.got[k] === 'queued').length;
+    const li = el('li', s.off[k] ? 'off' : ''), b = el('button', 'btn second small', s.off[k] ? 'Bring back' : 'Take offline'); b.type = 'button';
+    b.setAttribute('aria-label', (s.off[k] ? 'Bring back ' : 'Take offline: ') + name);
+    b.onclick = () => { s.off[k] = !s.off[k]; say(name + (s.off[k] ? ' is offline.' : ' is online.'), s.off[k]); if (!s.off[k]) deliver(); draw(); };
+    li.append(el('b', '', name), el('span', '', (s.off[k] ? 'Offline. ' : '') + plural(got, 'order') + ' received' + (q ? ', ' + q + ' in the queue' : '')), b); sys.append(li);
+  }
+  const log = $('log'); log.replaceChildren();
+  s.log.forEach(l => log.append(el('li', l.bad ? 'bad' : '', l.text)));
+}
+function start() { s = { mails: [], log: [], off: {}, open: 2 }; MAILS.forEach(m => receive(...m)); draw(); }
+$('write').onclick = () => { s.open = null; draw(); $('own').focus(); };
+$('reset').onclick = start;
+start();
+</script>
+</body>
+</html>
