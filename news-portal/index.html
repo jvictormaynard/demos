@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo of a local news portal with an editor desk. All stories are invented.">
+<title>Port Alder Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: blue masthead band, one lead story beside a latest list, then an even grid. The desk is a list plus a two-pane editor. */
+:root{
+  --paper:#f2f6f8; --card:#ffffff; --ink:#13232f; --soft:#526675; --line:#d3dee5;
+  --blue:#0f4c81; --blue-deep:#0a3459; --gold:#ffc145; --ok:#1d7a4f; --bad:#b3261e;
+  --head:"Archivo","Arial Narrow",Arial,sans-serif; --text:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--head)}
+img,video,iframe{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance;font-weight:700}
+p{margin:0}
+
+.demo{background:var(--gold);font-size:14px;padding-block:8px}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between}
+.demo a{font-weight:700}
+.mast{background:var(--blue);color:#fff}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:18px 14px}
+.logo{font:800 34px/1 var(--head);font-stretch:75%;text-decoration:none;letter-spacing:-.01em}
+.find{margin-left:auto;display:flex}
+.find input{border:0;border-radius:4px;padding:9px 12px;width:210px;max-width:100%;background:#fff;color:var(--ink)}
+.cats{background:var(--blue-deep);color:#fff}
+.cats .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:0;scrollbar-width:none}
+.cats a{padding:11px 12px;text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.cats a:hover{background:var(--blue)}
+.cats a[aria-current]{border-color:var(--gold)}
+main{padding-block:28px 56px;min-height:60vh}
+
+.tag{font-size:13px;font-weight:700;color:var(--blue)}
+.when{font-size:13px;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px}
+.story{text-decoration:none;display:grid;gap:10px;align-content:start;min-width:0}
+.story:hover h2,.story:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--line);border-radius:4px}
+.pic>*{width:100%;height:100%;object-fit:cover}
+.pic .clip{position:absolute;left:10px;bottom:10px;width:auto;height:auto;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:4px 9px;border-radius:3px}
+.lead h2{font-size:clamp(29px,4.4vw,46px);font-weight:800;font-stretch:82%;letter-spacing:-.01em}
+.lead p{font:400 18px/1.5 var(--text);color:var(--soft);max-width:60ch}
+.latest h2{font-size:20px;padding-bottom:10px}
+.latest ol{list-style:none;margin:0;padding:0;display:grid}
+.latest li{border-top:1px solid var(--line);padding-block:13px}
+.latest a{text-decoration:none;display:grid;gap:3px}
+.latest a:hover b{text-decoration:underline}
+.latest b{font-size:17px;line-height:1.25;font-weight:600}
+.row{margin-top:40px}
+.row>h2{font-size:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px}
+.story h3{font-size:20px;font-weight:700}
+.none{padding:40px 0;color:var(--soft)}
+
+.art{max-width:720px;margin:0 auto;display:grid;gap:18px}
+.art h1{font-size:clamp(31px,5.4vw,50px);font-weight:800;font-stretch:82%;letter-spacing:-.01em}
+.art .sum{font:400 21px/1.45 var(--text);color:var(--soft)}
+.art .body{font:400 19px/1.65 var(--text);display:grid;gap:1.1em}
+.art video,.art iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;background:var(--ink)}
+.cap{font-size:14px;color:var(--soft)}
+
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:4px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--blue-deep)}
+.btn.alt{background:transparent;color:var(--blue)}
+.btn.alt:hover{background:#e2ecf3}
+.btn.del{border-color:var(--bad);color:var(--bad);background:transparent}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.bar h1{font-size:30px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none}
+.item:first-child{border-top:0}
+.item:hover{background:#f6fafc}
+.item b{display:block;font-weight:600;line-height:1.3}
+.st{font-size:13px;font-weight:700;color:var(--ok)}
+.st.draft{color:var(--soft)}
+.edit{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.form,.side{display:grid;gap:18px;min-width:0}
+.f{display:grid;gap:6px}
+.f label,.f .lb{font-weight:700;font-size:14px}
+.f small{color:var(--soft)}
+.f input:not([type=file]):not([type=checkbox]),.f select,.f textarea{width:100%;border:1px solid #a9bbc7;border-radius:4px;background:var(--card);padding:10px 12px}
+.f textarea{resize:vertical;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:14px}
+.box h2{font-size:17px}
+.g{display:grid;gap:3px;font-family:Arial,sans-serif;overflow-wrap:anywhere}
+.g i{font-style:normal;font-size:13px;color:#4d5156}
+.g b{font-weight:400;font-size:19px;line-height:1.3;color:#1a0dab}
+.g span{font-size:14px;color:#4d5156}
+.chk{display:flex;gap:9px;align-items:center;font-weight:600}
+.err{color:var(--bad);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:5px;font-weight:600;width:max-content;max-width:calc(100vw - 32px)}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .top,.edit{grid-template-columns:minmax(0,1fr)}
+  .find{margin-left:0;width:100%}.find input{width:100%}
+  .item{grid-template-columns:64px minmax(0,1fr) auto;gap:12px}
+  .item .when{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><span id="hint"></span><a id="swap" href="#/desk"></a></div></div>
+<div id="site">
+  <header class="mast"><div class="wrap">
+    <a class="logo" href="#/">Port Alder Today</a>
+    <form class="find" id="find" role="search"><input id="q" type="search" placeholder="Search stories" aria-label="Search stories"></form>
+  </div></header>
+  <nav class="cats" aria-label="Sections"><div class="wrap" id="cats"></div></nav>
+</div>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap">Demo with invented places and stories. Changes stay in your own browser.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const CATS = ['City', 'Business', 'Sport', 'Culture', 'Health'];
+const KEY = 'news-demo-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ago = h => Date.now() - h * 36e5;
+
+/* Simple drawn scenes, so the demo carries no stock photos */
+function scene(k) {
+  const R = (x,y,w,h,f,r=0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}"/>`;
+  const C = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const P = (d,f) => `<path d="${d}" fill="${f}"/>`;
+  const wins = (x,y,c,r,f) => { let o=''; for(let i=0;i<c;i++) for(let j=0;j<r;j++) o+=R(x+i*26,y+j*30,14,17,f); return o; };
+  const s = {
+    harbour: () => R(0,0,640,360,'#f7c98b')+C(470,120,46,'#fff0cf')+P('M0 190 L120 140 L240 190 L400 150 L640 190 V230 H0Z','#6d8fa6')+R(0,215,640,145,'#1f5f86')+R(0,262,640,5,'#3b7ea6')+R(0,312,640,5,'#3b7ea6')+P('M190 238 H410 L380 282 H222Z','#a83a2c')+R(262,196,86,42,'#fff')+R(274,208,16,14,'#1f5f86')+R(300,208,16,14,'#1f5f86')+R(326,208,14,14,'#1f5f86')+R(318,150,9,46,'#13232f'),
+    tram: () => R(0,0,640,360,'#cfe4ef')+R(40,60,150,220,'#8fb0c4')+wins(60,82,4,6,'#eaf4f9')+R(460,30,150,250,'#7d9fb5')+wins(482,54,4,7,'#eaf4f9')+R(0,280,640,80,'#4a5b68')+R(0,300,640,4,'#a9bbc7')+R(0,64,640,3,'#13232f')+R(140,150,360,130,'#ffc145',14)+R(162,172,70,52,'#13232f',4)+R(246,172,70,52,'#13232f',4)+R(330,172,70,52,'#13232f',4)+R(414,172,62,96,'#fff',4)+C(210,284,15,'#13232f')+C(430,284,15,'#13232f')+R(300,66,4,84,'#13232f'),
+    market: () => R(0,0,640,360,'#fbe3c0')+R(0,270,640,90,'#c9a97e')+[0,1,2].map(i=>{const x=40+i*196,c=['#b3261e','#0f4c81','#1d7a4f'][i];return R(x,190,164,90,'#7a4f2e')+[0,1,2,3].map(n=>R(x+n*41,120,41,44,n%2?'#fff':c)).join('')+[0,1,2,3,4].map(n=>C(x+22+n*30,186,14,['#e8743b','#8ab833','#d43d3d'][(i+n)%3])).join('')}).join(''),
+    pitch: () => R(0,0,640,360,'#11324a')+R(0,60,640,90,'#29506c')+Array.from({length:60},(_,i)=>C(16+(i%20)*32,78+Math.floor(i/20)*25,8,['#ffc145','#fff','#d9553f'][i*7%3])).join('')+R(0,150,640,210,'#2f8f4e')+P('M0 200 H640 V250 H0Z','#37a05a')+P('M0 300 H640 V360 H0Z','#37a05a')+R(230,120,180,6,'#fff')+R(230,120,6,92,'#fff')+R(404,120,6,92,'#fff')+C(320,290,20,'#fff')+C(320,290,7,'#13232f'),
+    stage: () => R(0,0,640,360,'#2b1b3d')+P('M320 0 L170 300 H470Z','#5b3f78')+R(0,290,640,70,'#7a4f2e')+P('M0 0 H120 Q90 170 60 300 H0Z','#a8324a')+P('M640 0 H520 Q550 170 580 300 H640Z','#a8324a')+C(320,150,24,'#f2c9a1')+P('M286 290 Q290 180 320 178 Q350 180 354 290Z','#ffc145'),
+    clinic: () => R(0,0,640,360,'#d7ecec')+R(0,280,640,80,'#8fb59f')+R(150,90,340,200,'#fff')+R(150,90,340,24,'#1b8a8a')+wins(176,136,3,4,'#a5d3d3')+wins(396,136,3,4,'#a5d3d3')+R(276,200,88,90,'#1b8a8a')+R(309,128,22,58,'#d43d3d')+R(291,146,58,22,'#d43d3d'),
+    school: () => R(0,0,640,360,'#c4e3f5')+C(540,70,34,'#ffd97a')+R(0,285,640,75,'#79a85f')+R(90,140,460,150,'#c8674a')+P('M240 140 L320 74 L400 140Z','#8c3f2b')+wins(114,164,5,3,'#f7efe2')+wins(418,164,5,3,'#f7efe2')+R(288,206,64,84,'#0a3459')+C(320,114,14,'#fff'),
+    rain: () => R(0,0,640,360,'#5d7486')+C(200,90,54,'#dbe5eb')+C(270,70,66,'#dbe5eb')+C(350,92,56,'#dbe5eb')+R(196,96,170,50,'#dbe5eb')+Array.from({length:42},(_,i)=>R(40+(i*47)%580,170+(i*31)%120,4,20,'#a9d0e8')).join('')+R(0,310,640,50,'#33475a')+P('M420 230 Q490 150 560 230Z','#ffc145')+R(488,228,5,70,'#13232f')
+  };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">${(s[k]||s.harbour)()}</svg>`;
+}
+
+const seed = () => [
+  {id:'a1',cat:'City',title:'Harbour ferry returns after nine-month refit',sum:'The first crossing leaves at 6:40 on Monday, with twice the space for bikes.',pic:'harbour',video:'harbour.mp4',by:'Nora Field',at:ago(1),lead:true,live:true,body:'The Port Alder ferry goes back into service on Monday after nine months in dry dock.\n\nThe refit replaced both engines and opened up the lower deck, which now holds 60 bikes instead of 28. The timetable stays the same, with a crossing every 40 minutes.\n\nTickets bought before the closure are still valid until the end of March.'},
+  {id:'a2',cat:'City',title:'Night trams run until 2 am from Friday',sum:'Line 4 is first. Lines 1 and 7 follow in February.',pic:'tram',by:'Sam Okoro',at:ago(3),live:true,body:'Line 4 will run every 30 minutes until 2 am on Fridays and Saturdays.\n\nThe city wants to see three months of passenger numbers before it extends the service to weekdays.'},
+  {id:'a3',cat:'Business',title:'Market hall traders sign five-year leases',sum:'All 34 stalls stay, and rents are fixed for the first two years.',pic:'market',by:'Nora Field',at:ago(6),live:true,body:'Every trader in the market hall has signed a new lease, the traders’ association said.\n\nRents are fixed for two years and then rise with inflation. The roof repair starts in spring and will be done in sections so the hall can stay open.'},
+  {id:'a4',cat:'Sport',title:'Alder Rovers win the derby in stoppage time',sum:'A 93rd-minute header settles it, 2-1, in front of a full east stand.',pic:'pitch',by:'Leo Marsh',at:ago(9),live:true,body:'Rovers left it late. The winner came from a corner in the 93rd minute, seconds after the visitors had hit the post.\n\nThe result moves them up to fourth, two points off the promotion places.'},
+  {id:'a5',cat:'Culture',title:'Old Rope Theatre opens its season with a local play',sum:'“Low Water” was written by a former dock worker and runs for three weeks.',pic:'stage',by:'Ida Lund',at:ago(20),live:true,body:'The Old Rope Theatre opens on Thursday with “Low Water”, a play set on the Alder docks in 1984.\n\nThe cast is local, and there are 40 low-price tickets for every show.'},
+  {id:'a6',cat:'Health',title:'New clinic takes walk-in patients on Saturdays',sum:'The Mill Road clinic opens from 9 to 3, no appointment needed.',pic:'clinic',by:'Sam Okoro',at:ago(27),live:true,body:'The Mill Road clinic now opens on Saturdays from 9 am to 3 pm.\n\nIt treats minor injuries and infections. Anything urgent still goes to the general hospital.'},
+  {id:'a7',cat:'City',title:'Hill School gets its new gym a term early',sum:'Pupils move in after the winter break.',pic:'school',by:'Ida Lund',at:ago(31),live:true,body:'The new gym at Hill School is finished a full term ahead of plan.\n\nIt will be open to local clubs on weekday evenings.'},
+  {id:'a8',cat:'City',title:'Heavy rain expected through the weekend',sum:'Draft: waiting for the new forecast.',pic:'rain',by:'Nora Field',at:ago(.5),live:false,body:'Forecasters expect heavy rain from Friday night.'}
+];
+
+let mem = null;
+function load(){ if(mem) return mem; try{ mem = JSON.parse(localStorage.getItem(KEY)); }catch{} if(!Array.isArray(mem)) mem = seed(); return mem; }
+function save(list){ mem = list; try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch{ return false; } }
+const live = () => load().filter(a => a.live).sort((a,b) => b.at - a.at);
+const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,70) || 'story';
+const pic = a => /^data:image\//.test(a.pic||'') ? `<img src="${esc(a.pic)}" alt="${esc(a.alt||'')}">` : scene(a.pic);
+const yt = u => (String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+function when(t){ const m = Math.max(1, Math.round((Date.now()-t)/6e4)); if(m<60) return m+' min ago'; const h=Math.round(m/60); if(h<24) return h+(h===1?' hour ago':' hours ago'); return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3500); }
+
+const card = (a,h='h3') => `<a class="story" href="#/story/${a.id}/${slug(a.title)}"><div class="pic">${pic(a)}${a.video?'<span class="clip">Video</span>':''}</div><span class="tag">${esc(a.cat)}</span><${h}>${esc(a.title)}</${h}>${h==='h2'?`<p>${esc(a.sum)}</p>`:''}<span class="when">${when(a.at)}</span></a>`;
+
+function home(){
+  const all = live(); if(!all.length) return '<p class="none">Nothing published yet. Open the editor desk to publish the first story.</p>';
+  const lead = all.find(a=>a.lead) || all[0], rest = all.filter(a=>a!==lead);
+  return `<div class="top"><div class="lead">${card(lead,'h2')}</div><section class="latest"><h2>Latest</h2><ol>${rest.slice(0,5).map(a=>`<li><a href="#/story/${a.id}/${slug(a.title)}"><span class="tag">${esc(a.cat)}</span><b>${esc(a.title)}</b><span class="when">${when(a.at)}</span></a></li>`).join('')}</ol></section></div>
+  <section class="row"><h2>More stories</h2><div class="grid">${rest.map(a=>card(a)).join('')}</div></section>`;
+}
+const group = (h,l,none) => `<section><div class="bar"><h1>${esc(h)}</h1></div>${l.length?`<div class="grid">${l.map(a=>card(a)).join('')}</div>`:`<p class="none">${none}</p>`}</section>`;
+function story(id){
+  const a = load().find(x=>x.id===id); if(!a || !a.live) return '<p class="none">This story is not published.</p>';
+  const v = yt(a.video), more = live().filter(x=>x.id!==id && x.cat===a.cat).slice(0,3);
+  const media = v ? `<iframe src="https://www.youtube-nocookie.com/embed/${v}" title="Video" allowfullscreen></iframe>` : a.video==='harbour.mp4' ? '<video src="harbour.mp4" controls playsinline preload="metadata"></video>' : `<div class="pic">${pic(a)}</div>`;
+  return `<article class="art"><a class="tag" href="#/section/${esc(a.cat)}">${esc(a.cat)}</a><h1>${esc(a.title)}</h1><p class="sum">${esc(a.sum)}</p><p class="cap">By ${esc(a.by||'the newsroom')}, ${when(a.at)}</p>${media}<div class="body">${a.body.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div></article>${more.length?`<section class="row"><h2>More from ${esc(a.cat)}</h2><div class="grid">${more.map(a=>card(a)).join('')}</div></section>`:''}`;
+}
+function desk(){
+  const l=[...load()].sort((a,b)=>b.at-a.at);
+  return `<div class="bar"><h1>Stories</h1><div class="acts"><button class="btn alt" id="reset">Reset demo</button><a class="btn" href="#/desk/new">Write a story</a></div></div>
+  <div class="list">${l.map(a=>`<a class="item" href="#/desk/${a.id}"><div class="pic">${pic(a)}</div><span><b>${esc(a.title)}</b><span class="when">${esc(a.cat)}${a.lead&&a.live?', top story':''}</span></span><span class="when">${when(a.at)}</span><span class="st ${a.live?'':'draft'}">${a.live?'Published':'Draft'}</span></a>`).join('')}</div>`;
+}
+let cur;
+function editor(id){
+  const old = load().find(a=>a.id===id); if(!old && id!=='new') return '<p class="none">That story was deleted.</p>';
+  cur = old ? {...old} : {id:'n'+Date.now().toString(36),cat:'City',title:'',sum:'',body:'',by:'',pic:'harbour',video:'',live:false,at:Date.now()};
+  const a = cur;
+  return `<div class="bar"><h1>${old?'Edit story':'New story'}</h1><a class="btn alt" href="#/desk">All stories</a></div>
+  <form class="edit" id="ed" novalidate><div class="form">
+    <div class="f"><label for="title">Headline</label><input id="title" value="${esc(a.title)}" maxlength="140"></div>
+    <div class="f"><label for="sum">Summary</label><textarea id="sum" rows="2" maxlength="220">${esc(a.sum)}</textarea><small>Shown under the headline and in Google.</small></div>
+    <div class="f"><label for="body">Story</label><textarea id="body" rows="13">${esc(a.body)}</textarea><small>Leave an empty line between paragraphs.</small></div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="acts"><button class="btn" type="submit">${a.live?'Update story':'Publish'}</button><button class="btn alt" type="button" id="draft">${a.live?'Unpublish':'Save draft'}</button>${old?'<button class="btn del" type="button" id="del">Delete</button>':''}</div>
+  </div><div class="side">
+    <div class="box"><div class="f"><label for="cat">Section</label><select id="cat">${CATS.map(c=>`<option${c===a.cat?' selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="f"><label for="by">Written by</label><input id="by" value="${esc(a.by)}"></div>
+    <label class="chk"><input type="checkbox" id="lead"${a.lead?' checked':''}> Top story on the home page</label></div>
+    <div class="box"><h2>Photo and video</h2><div class="pic" id="prev">${pic(a)}</div>
+    <div class="f"><label for="file">Change photo</label><input id="file" type="file" accept="image/*"></div>
+    <div class="f"><label for="video">YouTube link</label><input id="video" value="${esc(a.video==='harbour.mp4'?'':a.video)}" placeholder="https://youtu.be/…">${a.video==='harbour.mp4'?'<small>This story has an uploaded video. A link here replaces it.</small>':''}</div></div>
+    <div class="box"><h2>How it looks in Google</h2><div class="g" id="goo"></div></div>
+  </div></form>`;
+}
+function read(){ for(const k of ['title','sum','body','cat','by']) cur[k]=$('#'+k).value.trim(); cur.lead=$('#lead').checked; const v=$('#video').value.trim(); if(v||cur.video!=='harbour.mp4') cur.video=v; }
+function google(){ const t=$('#title').value.trim()||'Your headline', s=$('#sum').value.trim()||'Your summary'; const cut=(x,n)=>x.length>n?x.slice(0,n-1).trim()+'…':x;
+  $('#goo').innerHTML=`<i>portaldertoday.example › ${esc($('#cat').value.toLowerCase())} › ${esc(slug(t))}</i><b>${esc(cut(t,60))}</b><span>${esc(cut(s,155))}</span>`; }
+function store(liveNow){
+  read(); const e=$('#err'); e.hidden=true;
+  const bad = !cur.title ? 'Add a headline first.' : liveNow && !cur.body ? 'Write the story before you publish it.' : cur.video && cur.video!=='harbour.mp4' && !yt(cur.video) ? 'That video link is not from YouTube. Paste the link from the Share button.' : '';
+  if(bad){ e.textContent=bad; e.hidden=false; return; }
+  if(liveNow && !cur.live) cur.at=Date.now();
+  const was=cur.live; cur.live=liveNow;
+  let l=load().filter(a=>a.id!==cur.id); if(cur.lead&&liveNow) l=l.map(a=>({...a,lead:false})); l.push({...cur});
+  const ok=save(l);
+  location.hash = liveNow ? `#/story/${cur.id}/${slug(cur.title)}` : '#/desk';
+  toast(!ok ? 'Saved for this visit only, your browser storage is full' : liveNow ? (was?'Story updated':'Published') : was?'Story unpublished':'Draft saved');
+}
+function photo(f){ if(!f) return; const u=URL.createObjectURL(f), i=new Image();
+  i.onload=()=>{ const s=Math.min(1,1200/i.width), c=document.createElement('canvas'); c.width=i.width*s; c.height=i.height*s; c.getContext('2d').drawImage(i,0,0,c.width,c.height); cur.pic=c.toDataURL('image/jpeg',.78); $('#prev').innerHTML=pic(cur); URL.revokeObjectURL(u); };
+  i.onerror=()=>{ const e=$('#err'); e.textContent='That file is not a photo the browser can open. Try a JPG or PNG.'; e.hidden=false; }; i.src=u; }
+
+function draw(){
+  const [r='',x='',y=''] = decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/'), isDesk = r==='desk';
+  $('#site').hidden = isDesk;
+  $('#hint').textContent = isDesk ? 'Editor desk. In the real site your team signs in here.' : 'Demo site. Every story here is invented.';
+  $('#swap').textContent = isDesk ? 'See the site' : 'Open the editor desk'; $('#swap').href = isDesk ? '#/' : '#/desk';
+  $('#cats').innerHTML = `<a href="#/"${!r?' aria-current="page"':''}>Home</a>`+CATS.map(c=>`<a href="#/section/${c}"${r==='section'&&x===c?' aria-current="page"':''}>${c}</a>`).join('');
+  if(r!=='search') $('#q').value='';
+  let title='Port Alder Today', html;
+  if(isDesk){ html = x ? editor(x) : desk(); title='Editor desk'; }
+  else if(r==='story'){ html=story(x); const a=load().find(q=>q.id===x); if(a&&a.live) title=a.title; }
+  else if(r==='section'){ html=group(x,live().filter(a=>a.cat===x),'No stories in this section yet.'); title=x; }
+  else if(r==='search'){ const n=x.toLowerCase(); html=group(`Results for “${x}”`,live().filter(a=>(a.title+a.sum+a.body).toLowerCase().includes(n)),'No story matches. Try a shorter word.'); title='Search'; }
+  else html=home();
+  $('#app').innerHTML=html; document.title=title; scrollTo(0,0);
+  if($('#ed')){ google(); $('#ed').addEventListener('input',()=>{ google(); $('#err').hidden=true; }); $('#ed').addEventListener('submit',e=>{e.preventDefault();store(true)}); $('#draft').onclick=()=>store(false); $('#file').onchange=e=>photo(e.target.files[0]);
+    const d=$('#del'); if(d) d.onclick=()=>{ if(d.dataset.sure){ save(load().filter(a=>a.id!==cur.id)); location.hash='#/desk'; toast('Story deleted'); } else { d.dataset.sure=1; d.textContent='Delete for good?'; } }; }
+  if($('#reset')) $('#reset').onclick=()=>{ save(seed()); draw(); toast('Demo stories are back'); };
+}
+$('#find').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#q').value.trim(); if(v) location.hash='#/search/'+encodeURIComponent(v); });
+addEventListener('hashchange',draw); draw();
+</script>
+</body>
+</html>
