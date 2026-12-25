@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo of connections and scheduled jobs that keep watch over themselves: they retry, hold what is waiting and tell the team. The company and all data are invented.">
+<title>Skerry Boats connections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the list of connections is the page. Beside it, the phone of whoever is on duty and what happened, minute by minute. */
+:root{
+  --water:#e4ecf3; --card:#ffffff; --ink:#12233b; --soft:#4f6078; --line:#cdd8e3;
+  --navy:#173a66; --navy-dark:#0f2a4d; --red:#b3261e; --red-pale:#fbe5e2; --buoy:#f2a71b; --buoy-pale:#fdf0d3; --ok:#1c6b4a;
+  --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--water);color:var(--ink);font:400 16px/1.5 var(--font)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.intro{padding-block:28px 20px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(25px,3.4vw,35px);line-height:1.14;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:21ch}
+.intro p{max-width:54ch;color:var(--soft)}
+.stage{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px;align-items:start;padding-bottom:24px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;min-width:0}
+.top{display:flex;align-items:center;gap:8px 20px;padding:16px 20px;background:var(--navy);color:#fff}
+.top h2{font-size:18px;line-height:1.3;font-weight:700}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.top.bad{background:var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:4px 20px;align-items:center;padding:16px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row h3{font-size:17px;font-weight:600;line-height:1.3}
+.row .what{color:var(--soft);font-size:15px}
+.row .now{font-size:15px;font-weight:500;color:var(--ok);font-variant-numeric:tabular-nums}
+.row button{grid-column:2;grid-row:1/4;align-self:center}
+.row.down{background:var(--red-pale)}
+.row.down .now{color:var(--red)}
+.row.late{background:var(--buoy-pale)}
+.row.late .now{color:#7a4c00}
+.btn{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:10px 12px;font-weight:600;min-height:44px}
+.btn:hover{background:var(--water)}
+.btn.fix{background:var(--navy);color:#fff}
+.btn.fix:hover{background:var(--navy-dark)}
+.side{display:grid;gap:20px;min-width:0}
+.side h2{font-size:17px;font-weight:700;line-height:1.3;padding:16px 18px 0}
+.side small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.phone{padding:12px 18px 18px;display:grid;gap:10px;min-height:150px;align-content:start}
+.sms{border-radius:12px 12px 12px 3px;padding:10px 14px;background:var(--red-pale);font-size:15px;overflow-wrap:anywhere}
+.sms.good{background:#dff0e8}
+.sms time{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);font-size:15px}
+.log{padding:10px 18px 18px;height:262px;overflow-y:auto;display:grid;gap:8px;align-content:start;font-size:15px}
+.log li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px}
+.log time{color:var(--soft);font-variant-numeric:tabular-nums}
+footer{color:var(--soft);font-size:15px;padding-bottom:36px}
+footer p{max-width:76ch}
+footer a{color:var(--navy)}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.log{height:220px}}
+@media (max-width:480px){.wrap{padding-inline:16px}.row{grid-template-columns:minmax(0,1fr) 88px;gap:4px 12px;padding:14px 16px}.top{padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="intro">
+<h1>When a connection breaks, the team hears it first</h1>
+<p>Break anything below and watch. Messages wait instead of getting lost, and the person on duty is told before a customer notices. Skerry Boats is an invented boat rental.</p>
+</div>
+<main class="stage">
+<section class="card" aria-labelledby="sum">
+<div class="top" id="top"><h2 id="sum" aria-live="polite">Everything is running</h2><span class="clock" id="clock">09:00</span></div>
+<ul id="list"></ul>
+</section>
+<div class="side">
+<section class="card"><h2>Ines, on duty today<small>What reaches the phone</small></h2><div class="phone" id="phone" aria-live="polite"></div></section>
+<section class="card"><h2>What happened</h2><ol class="log" id="log" tabindex="0" aria-label="What happened"></ol></section>
+</div>
+</main>
+<footer><p>One second here is one minute there. It follows simple rules in your browser, with no server and no real messages. <a href="../">More demos by João Victor Maynard</a></p></footer>
+</div>
+<script>
+const START = 9 * 60, RETRY = [1, 2, 4, 8], ALERT_AFTER = 2;
+const conns = [
+  {id: 'wa', name: 'WhatsApp', what: 'Booking questions and reminders', every: 2, one: 'message', many: 'messages'},
+  {id: 'pay', name: 'Card payment service', what: 'Payments confirmed on the booking', every: 5, one: 'payment', many: 'payments'},
+  {id: 'lock', name: 'Boat lock system', what: 'Door codes sent before each trip', every: 4, one: 'code', many: 'codes'},
+  {id: 'cal', name: 'Booking calendar', what: 'Dates copied from the partner sites', every: 3, one: 'date', many: 'dates'},
+  {id: 'job', name: 'Weather check', what: 'Runs every 6 minutes and says when it is done', every: 6, job: true},
+].map((c, i) => ({...c, up: true, waiting: 0, fails: 0, next: 0, last: START - i, told: false, brokeAt: 0}));
+
+let now = START;
+const texts = [], events = [];
+const $ = id => document.getElementById(id);
+const hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const count = c => c.waiting + ' ' + (c.waiting === 1 ? c.one : c.many);
+const wait = m => m === 1 ? '1 minute' : m + ' minutes';
+
+function note(text) { events.unshift({at: now, text}); events.length = Math.min(events.length, 60); }
+function tell(text, good) { texts.unshift({at: now, text, good}); texts.length = Math.min(texts.length, 3); }
+
+function tryAgain(c) {
+  if (c.up) {
+    const sent = c.waiting;
+    note(`${c.name}: connected again. ${sent ? count(c) + ' went out, each one once.' : 'Nothing was waiting.'}`);
+    if (c.told) tell(`${c.name} is working again. ${sent ? count(c) + ' had to wait and ' + (sent === 1 ? 'has' : 'have') + ' gone out.' : 'Nothing was waiting.'}`, true);
+    Object.assign(c, {waiting: 0, fails: 0, told: false, last: now});
+    return;
+  }
+  const pause = RETRY[Math.min(c.fails, RETRY.length - 1)];
+  c.fails++;
+  c.next = now + pause;
+  note(`${c.name}: no answer. Next try in ${wait(pause)}.`);
+  if (c.fails === ALERT_AFTER) {
+    c.told = true;
+    note(`${c.name}: told Ines.`);
+    tell(`${c.name} stopped at ${hhmm(c.brokeAt)}. ${c.waiting ? count(c) + ' waiting, nothing lost.' : 'Nothing is waiting yet.'} I'll keep trying.`);
+  }
+}
+
+function minute() {
+  now++;
+  for (const c of conns) {
+    if (c.job) {
+      const due = c.last + c.every;
+      if (c.up && now >= due) {
+        if (c.told) { tell(`${c.name} ran again at ${hhmm(now)}.`, true); note(`${c.name}: ran again.`); }
+        c.last = now; c.told = false;
+      } else if (!c.up && !c.told && now >= due + 2) {
+        c.told = true;
+        note(`${c.name}: no error, but it should have finished at ${hhmm(due)}. Told Ines.`);
+        tell(`${c.name} should have finished at ${hhmm(due)} and didn't. It gave no error, so please have a look.`);
+      }
+      continue;
+    }
+    const arrives = now % c.every === 0;
+    if (c.up && !c.fails) { if (arrives) c.last = now; continue; }
+    if (arrives) c.waiting++;
+    if (now >= c.next) tryAgain(c);
+  }
+  draw();
+}
+
+function toggle(c) {
+  c.up = !c.up;
+  if (c.up) {
+    note(`${c.name}: fixed by you.`);
+    if (!c.job && c.fails) c.next = now + 1;
+  } else {
+    c.brokeAt = now;
+    note(`${c.name}: broken by you.`);
+    if (!c.job) c.next = now + 1;
+  }
+  draw();
+}
+
+function stateOf(c) {
+  if (c.job) {
+    if (c.told) return ['late', `Late since ${hhmm(c.last + c.every)}, no error given`];
+    return ['', `Finished at ${hhmm(c.last)}, next at ${hhmm(c.last + c.every)}`];
+  }
+  if (!c.up || c.fails) {
+    const q = c.waiting ? count(c) + ' waiting' : 'nothing waiting yet';
+    return ['down', c.up ? `Reconnecting, ${q}` : `Not connected, ${q}`];
+  }
+  return ['', `Working, last ${c.one} at ${hhmm(c.last)}`];
+}
+
+const rows = {};
+for (const c of conns) {
+  const li = document.createElement('li');
+  li.className = 'row';
+  li.innerHTML = '<h3></h3><p class="what"></p><p class="now"></p><button class="btn" type="button"></button>';
+  li.querySelector('h3').textContent = c.name;
+  li.querySelector('.what').textContent = c.what;
+  li.querySelector('button').onclick = () => toggle(c);
+  $('list').append(li);
+  rows[c.id] = li;
+}
+
+function fill(box, items, make, empty) {
+  box.replaceChildren(...(items.length ? items.map(make) : [Object.assign(document.createElement(box.tagName === 'OL' ? 'li' : 'p'), {className: 'empty', textContent: empty})]));
+}
+let seen = '';
+function draw() {
+  $('clock').textContent = hhmm(now);
+  let bad = 0, who = '';
+  for (const c of conns) {
+    const [cls, text] = stateOf(c), li = rows[c.id], b = li.querySelector('button');
+    li.className = 'row ' + cls;
+    li.querySelector('.now').textContent = text;
+    b.textContent = c.up ? 'Break it' : 'Fix it';
+    b.className = 'btn' + (c.up ? '' : ' fix');
+    b.setAttribute('aria-label', (c.up ? 'Break ' : 'Fix ') + c.name);
+    if (cls) { bad++; who = c.name; }
+  }
+  const sum = bad === 0 ? 'Everything is running' : bad === 1 ? `${who} needs attention` : `${bad} connections need attention`;
+  if ($('sum').textContent !== sum) $('sum').textContent = sum;
+  $('top').className = 'top' + (bad ? ' bad' : '');
+  const key = events.length + '|' + (events[0] ? events[0].at + events[0].text : '') + texts.length + (texts[0] ? texts[0].text : '');
+  if (key === seen) return;
+  seen = key;
+  fill($('phone'), texts, t => {
+    const d = document.createElement('div'), h = document.createElement('time');
+    d.className = 'sms' + (t.good ? ' good' : ''); h.textContent = hhmm(t.at);
+    d.append(h, t.text); return d;
+  }, 'No messages. Nothing needs you right now.');
+  fill($('log'), events, e => {
+    const li = document.createElement('li'), h = document.createElement('time'), s = document.createElement('span');
+    h.textContent = hhmm(e.at); s.textContent = e.text; li.append(h, s); return li;
+  }, 'Quiet so far. Break something to see it fill up.');
+}
+draw();
+setInterval(minute, 1000);
+</script>
+</body>
+</html>
