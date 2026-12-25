@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo of a shop's support assistant that answers from its help pages and passes the chat to a person. The shop and all data are invented.">
+<title>Pedalborg support desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the customer's chat on the left, the team's view of the same chat on the right. Phones switch between the two. */
+:root{
+  --road:#e6ebea; --card:#ffffff; --ink:#17211f; --soft:#566461; --line:#cfd8d6;
+  --green:#0b5a4c; --green-pale:#dcece7; --amber:#ffb020; --amber-pale:#fff1d2; --red:#b2281e; --red-pale:#fbe3e0;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--road);color:var(--ink);font:400 16px/1.5 var(--font)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+
+.intro{padding-block:26px 18px;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}
+.intro h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:22ch}
+.intro p{max-width:56ch;color:var(--soft)}
+.tabs{display:none}
+
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;padding-bottom:28px;align-items:stretch}
+.pane{background:var(--card);border-radius:14px;display:flex;flex-direction:column;min-width:0;height:640px;overflow:hidden}
+.bar{padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:17px;font-weight:700;line-height:1.3}
+.bar small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.bar button{margin-left:auto}
+.shop .bar{background:var(--green);color:#fff;border:0}
+.shop .bar small{color:#cfe5de}
+
+.chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-line}
+.msg.customer{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:var(--road);border-bottom-left-radius:4px}
+.msg.person{align-self:flex-start;background:var(--amber-pale);border-bottom-left-radius:4px}
+.msg b{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.src{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.note{align-self:center;text-align:center;font-size:14px;color:var(--soft);max-width:36ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 12px;scrollbar-width:thin}
+.chips button{flex:none;background:none;border:1px solid var(--green);color:var(--green);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:500}
+.chips button:hover{background:var(--green-pale)}
+.send{display:flex;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--line)}
+.send input{flex:1;min-width:0;border:1px solid #8a9995;border-radius:8px;padding:10px 12px;background:#fff}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;background:var(--green);color:#fff;white-space:nowrap}
+.btn:not(:disabled):hover{background:#084639}
+.btn.second{background:none;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.btn.second:not(:disabled):hover{background:var(--green-pale)}
+
+.state{padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--green-pale)}
+.state p{flex:1 1 240px;font-weight:600}
+.state[data-mode=waiting]{background:var(--amber)}
+.state[data-mode=person]{background:var(--amber-pale)}
+.desk .body{flex:1;overflow-y:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-content:start}
+.desk h3{font-size:15px;font-weight:700;margin-bottom:8px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+dt{color:var(--soft)}
+dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);font-size:15px}
+.ask{margin-bottom:16px;padding:14px;border-radius:10px;background:var(--amber-pale)}
+.ask p{margin-bottom:10px;font-size:15px}
+.ask div{display:flex;flex-wrap:wrap;gap:8px}
+.log{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.log li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px}
+.log time{color:var(--soft);font-size:13px;line-height:1.75;font-variant-numeric:tabular-nums}
+.log .stop{font-weight:600;color:var(--red)}
+.rule{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.rule label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rule input{width:84px;border:1px solid #8a9995;border-radius:8px;padding:6px 8px;font-variant-numeric:tabular-nums}
+
+.about{background:var(--card);padding-block:28px 40px}
+.about .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.about h2{font-size:17px;margin-bottom:6px}
+.about p{color:var(--soft);max-width:44ch}
+.about a{color:var(--green);font-weight:600}
+
+@media (max-width:860px){
+  .wrap{padding-inline:16px}
+  .tabs{display:flex;gap:4px;background:#cbd5d2;border-radius:10px;padding:4px;margin-bottom:12px}
+  .tabs button{flex:1;border:0;background:none;border-radius:7px;padding:9px;font-weight:600}
+  .tabs button[aria-pressed=true]{background:#fff}
+  .tabs i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:6px}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .stage[data-show=shop] .desk,.stage[data-show=desk] .shop{display:none}
+  .pane{height:min(640px,calc(100dvh - 90px))}
+  .desk .body,.about .wrap{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="wrap intro">
+  <h1>A support assistant that knows when to stop</h1>
+  <p>Write as a customer and watch what the shop's team sees. You can take the chat over at any moment. Pedalborg is an invented bike shop.</p>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button type="button" data-view="shop" aria-pressed="true">Customer</button>
+    <button type="button" data-view="desk" aria-pressed="false">Team<i id="dot" hidden></i></button>
+  </div>
+  <div class="stage" id="stage" data-show="shop">
+    <section class="pane shop" aria-label="Customer chat">
+      <div class="bar"><h2>Pedalborg<small id="who">Assistant, replies right away</small></h2></div>
+      <div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
+      <div class="chips" id="chips" aria-label="Things to try"></div>
+      <form class="send" id="ask"><input id="q" aria-label="Write as the customer" placeholder="Write as the customer" autocomplete="off" maxlength="400"><button class="btn">Send</button></form>
+    </section>
+
+    <section class="pane desk" aria-label="Team desk">
+      <div class="bar"><h2>Team desk<small>Chat with Maren, from the website</small></h2><button type="button" class="btn second" id="reset">Start over</button></div>
+      <div class="state" id="state" data-mode="assistant"><p id="stateText" role="status"></p><button type="button" class="btn" id="take"></button></div>
+      <div class="body">
+        <div>
+          <h3>Ticket</h3>
+          <div id="ticket"></div>
+          <div class="rule"><label for="limit">Refunds above € <input id="limit" type="number" min="0" max="5000" step="10" value="150"> need a person</label></div>
+        </div>
+        <div>
+          <h3>What the assistant did</h3>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+      <form class="send" id="reply"><input id="r" aria-label="Reply as the team" placeholder="Take over to reply" autocomplete="off" maxlength="400" disabled><button class="btn" id="rb" disabled>Reply</button></form>
+    </section>
+  </div>
+</main>
+
+<footer class="about">
+  <div class="wrap">
+    <div><h2>What's real here</h2><p>The search over the help pages, the order lookup, the refund limit and the handover all run in your browser. Nothing you type leaves this page.</p></div>
+    <div><h2>What a real one adds</h2><p>There is no language model or server in this demo. In a real project a model writes the answers, and chats come in from WhatsApp or your site and go into your own ticket system.</p></div>
+    <div><h2>Who made it</h2><p>João Victor Maynard, a developer in Berlin. I built the support assistant used by the team at AMS, a software company in Brazil. <a href="https://victormaynard.com">Short videos of it</a></p></div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+const short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+const euro = n => '€' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 });
+
+const PAGES = [
+  ['Delivery times and cost', 'Parts ship the same day if you order before 14:00. Germany takes 1 to 3 working days, the rest of the EU 3 to 6. Delivery is free from €60, below that it costs €4.90.', 'delivery shipping ship deliver long cost free arrive send post country germany france austria netherlands belgium spain italy poland denmark sweden portugal'],
+  ['Returning something', 'You have 30 days to send parts back, unused and in their box. Give me the order number and I can start the return for you.', 'return send back unused box days exchange'],
+  ['Pedal torque', 'Tighten pedals to 35 to 40 Nm. The left pedal has a reversed thread, so it tightens anticlockwise. Put a little grease on both threads first.', 'pedal pedals tight tighten torque nm thread install left right'],
+  ['Choosing an inner tube', 'Read the numbers on the side of your tyre, for example 40-622. The tube needs the same second number, and the first one has to be inside the range printed on the tube box.', 'inner tube size tyre tire number fit 622 valve'],
+  ['Tyre pressure', 'City tyres around 40 mm wide feel right at 3 to 4 bar, gravel tyres at 2 to 3. Never go above the maximum printed on the tyre.', 'pressure bar psi pump air tyre tire inflate'],
+  ['Changing brake pads', 'Change disc brake pads when less than 1 mm is left. After fitting new ones, brake hard about 20 times from a slow ride so they bed in.', 'brake brakes pad pads disc change worn squeal noise bed'],
+  ['When to change the chain', 'Most chains last 2,000 to 4,000 km. Measure with a chain checker and replace it at 0.75 % wear, otherwise it wears out the cassette too.', 'chain wear replace change cassette km last skipping'],
+  ['E-bike battery care', 'Store the battery indoors at 10 to 20 °C and between 30 and 60 % charge. In winter, take it off the bike and let it warm up before charging.', 'battery ebike e-bike charge charging winter store cold range'],
+  ['Payment options', 'We take card, PayPal, SEPA transfer and invoice. Invoices are due within 14 days.', 'pay payment card paypal invoice sepa transfer klarna'],
+  ['Warranty', 'Parts have a two year warranty against defects. Worn pads, chains and tyres are not covered, because wear is normal. Keep the order number, it is your proof of purchase.', 'warranty guarantee defect defective broke years covered'],
+  ['Opening hours of the workshop', 'The workshop is open Tuesday to Saturday, 10:00 to 18:00. Book a slot first, walk-ins usually wait two or three days.', 'open opening hours workshop repair visit saturday book appointment'],
+  ['Changing the delivery address', 'You can change the address until the parcel leaves us, usually by 14:00 on the same day. After that only the carrier can redirect it.', 'address change wrong move redirect delivery']
+].map(([title, text, tags]) => ({ title, text, tags }));
+
+const ORDERS = {
+  4821: { item: 'Two gravel tyres, 40 mm', total: 78, placed: day(-3), status: 'left us two days ago and should arrive by ' + short(day(1)) },
+  4790: { item: 'Brake pads and a chain', total: 46.5, placed: day(-12), status: 'was delivered on ' + short(day(-9)) },
+  4655: { item: 'E-bike battery, 500 Wh', total: 489, placed: day(-16), status: 'was delivered on ' + short(day(-12)) },
+  4310: { item: 'City saddle', total: 59, placed: day(-71), status: 'was delivered on ' + short(day(-67)) }
+};
+const TRY = ["Where's my order 4821?", 'I want to return order 4790', 'Refund for order 4655 please', 'How tight should pedals be?', 'Does the Fjord 2 frame take a dropper post?', 'My brakes failed and I crashed', 'Can I talk to a person?'];
+
+/* Search: words are cut to a rough stem, rare words count more, and a page needs enough matching words to be used. */
+const STOP = new Set('a an and are as at be been but by can could do does for from had has have hello hey hi how i if in is it its me my of on or our please should so than thank thanks that the their there they this to was we what when where which who why will with would you your am much many long need want get got about take takes sell'.split(' '));
+const stem = w => w.replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, m => w.length - m.length > 2 ? '' : m).replace(/e$/, '');
+const words = t => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(stem);
+const index = PAGES.map(p => ({ p, set: new Set(words(p.title + ' ' + p.tags)) }));
+const rarity = {};
+index.forEach(({ set }) => set.forEach(w => { rarity[w] = (rarity[w] || 0) + 1; }));
+function search(text) {
+  const q = [...new Set(words(text))];
+  if (!q.length) return null;
+  const all = q.reduce((s, w) => s + Math.log(1 + PAGES.length / (rarity[w] || 1)), 0);
+  const best = index.map(({ p, set }) => ({ p, score: q.reduce((s, w) => s + (set.has(w) ? Math.log(1 + PAGES.length / rarity[w]) : 0), 0) / all })).sort((a, b) => b.score - a.score)[0];
+  return best;
+}
+
+let s, timer;
+function fresh() {
+  clearTimeout(timer);
+  s = { mode: 'assistant', msgs: [], log: [], ticket: null, order: null, want: null, approve: null, busy: false };
+  add('assistant', "Hi Maren, I'm the shop's assistant. Ask me about an order, a return or a part. If I can't help, I'll get someone from the team.");
+  note('Said hello and explained that a person is available');
+  draw();
+}
+const add = (from, text, src) => s.msgs.push({ from, text, src });
+const note = (text, stop) => s.log.unshift({ text, stop, at: new Date() });
+function ticket(reason, urgent) { s.ticket = Object.assign(s.ticket || {}, { reason, urgent: !!urgent || !!(s.ticket && s.ticket.urgent) }); }
+
+function handOver(reason, line, urgent) {
+  s.mode = 'waiting'; s.want = null;
+  ticket(reason, urgent);
+  add('assistant', line);
+  note('Stopped and called the team. ' + reason, true);
+}
+
+function answer(text) {
+  const t = text.toLowerCase();
+  if (/\b(crash|crashed|accident|hurt|injur\w*|hospital|unsafe|fire|smoke|burn\w*)\b/.test(t))
+    return handOver('Possible injury or safety problem.', "I'm sorry, that sounds serious. Please don't ride the bike. I'm not going to guess here, someone from the team is taking this chat now.", true);
+  if (/\b(human|person|someone|somebody|agent|employee|representative)\b/.test(t) || /(talk|speak) to/.test(t))
+    return handOver('The customer asked for a person.', "Of course. I've passed on what you wrote so far, so you won't have to repeat it. Someone will reply here.");
+  if (/\b(lawyer|scam|fraud|ridiculous|terrible|worst|angry|unacceptable)\b/.test(t))
+    return handOver('The customer is upset.', "I understand, and I'd rather not make it worse. I'm getting someone from the team for you.");
+
+  const num = (t.match(/\b\d{4}\b/) || [])[0];
+  if (/\b(refund|money back|return|send (it|them|this) back|cancel)\b/.test(t)) s.want = 'refund';
+  else if (/\border\b/.test(t) && /\b(where|status|track|when|late|arrive\w*)\b/.test(t) || /\bwhere('s| is) my\b/.test(t)) s.want = 'status';
+  if (num && ORDERS[num]) { s.order = num; note('Looked up order ' + num); }
+  else if (num && (s.want || /\border\b/.test(t))) {
+    note('Order ' + num + ' was not found');
+    return add('assistant', `I can't find order ${num}. Could you check the number in your confirmation email? For this demo, 4821, 4790, 4655 and 4310 exist.`);
+  }
+  const how = /\b(how|policy|days|rules|can i)\b/.test(t) && !num;
+  if (s.want && !how) {
+    if (!s.order) { note('Asked for the order number'); return add('assistant', 'Sure. What is the order number? It has four digits.'); }
+    return s.want === 'refund' ? refund() : status();
+  }
+  if (num && s.order) return status();
+  if (how) s.want = null;
+  if (/^(thanks|thank you|thx|great|ok|okay|perfect|bye)\b/.test(t)) return add('assistant', "You're welcome. I'm here if anything else comes up.");
+  if (/^(hi|hello|hey|good (morning|evening|afternoon))\W*$/.test(t)) return add('assistant', 'Hello! What can I help you with?');
+
+  const hit = search(text);
+  if (hit && hit.score >= .45) {
+    note(`Found the answer in "${hit.p.title}"`);
+    return add('assistant', hit.p.text, hit.p.title);
+  }
+  handOver('No help page answers this question.', "I can't find that in our help pages, and I don't want to guess. I'm asking someone from the team, they'll reply here.");
+}
+function status() {
+  const o = ORDERS[s.order]; s.want = null;
+  note('Read the delivery status');
+  add('assistant', `Order ${s.order} (${o.item}) ${o.status}.`);
+}
+function refund() {
+  const o = ORDERS[s.order], limit = Number($('limit').value) || 0; s.want = null;
+  if (o.refunded) return add('assistant', `The refund for order ${s.order} is already on its way.`);
+  if (Date.now() - o.placed > 30 * 864e5)
+    return handOver(`Return asked after 30 days, order ${s.order}.`, `Order ${s.order} is older than 30 days, so I can't start this return myself. The team can look at it, I've asked them.`);
+  if (o.total > limit) {
+    s.approve = s.order;
+    return handOver(`Refund of ${euro(o.total)} is above the ${euro(limit)} limit.`, `I've prepared the return for order ${s.order} (${o.item}, ${euro(o.total)}). A refund of this size needs a person to confirm it, so I've asked the team.`);
+  }
+  o.refunded = true;
+  ticket(`Return for order ${s.order}, done by the assistant.`);
+  note(`Started the return and refund of ${euro(o.total)}, below the limit of ${euro(limit)}`);
+  add('assistant', `Done. I've started the return for order ${s.order} (${o.item}). You'll get the label by email, and ${euro(o.total)} goes back to you once the parcel arrives.`);
+}
+
+function customer(text) {
+  text = text.trim(); if (!text || s.busy) return false;
+  add('customer', text);
+  if (s.mode !== 'assistant') { note('Stayed quiet, a person has this chat'); draw(); return true; }
+  s.busy = true; draw();
+  timer = setTimeout(() => { s.busy = false; answer(text); draw(); }, 650);
+  return true;
+}
+function take() {
+  if (s.mode === 'person') {
+    s.mode = 'assistant'; s.approve = null;
+    note('Got the chat back from the team');
+    add('note', 'The assistant is back in the chat');
+  } else {
+    clearTimeout(timer); s.busy = false;
+    s.mode = 'person'; ticket(s.ticket ? s.ticket.reason : 'Taken over by the team.');
+    note('Stopped, a person took over', true);
+    add('note', 'Ines from the team joined the chat');
+  }
+  draw(); if (s.mode === 'person') $('r').focus();
+}
+function decide(yes) {
+  const n = s.approve, o = ORDERS[n]; s.approve = null;
+  if (yes) {
+    o.refunded = true; s.mode = 'assistant';
+    ticket(`Refund of ${euro(o.total)} approved by Ines.`);
+    note('Ines approved the refund, so the assistant finished the return');
+    add('assistant', `Good news, the team confirmed it. The label for order ${n} is on its way to your email, and ${euro(o.total)} goes back to you once the parcel arrives.`);
+  } else { take(); return; }
+  draw();
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+function approval() {
+  const a = el('div', 'ask'), d = el('div'), y = el('button', 'btn', 'Approve refund'), n = el('button', 'btn second', 'Talk to the customer');
+  a.append(el('p', '', `The return is ready. Refund ${euro(ORDERS[s.approve].total)} for order ${s.approve}?`));
+  y.type = n.type = 'button'; y.onclick = () => decide(true); n.onclick = () => decide(false);
+  d.append(y, n); a.append(d);
+  return a;
+}
+function draw() {
+  const chat = $('chat'); chat.replaceChildren();
+  s.msgs.forEach(m => {
+    if (m.from === 'note') return chat.append(el('p', 'note', m.text));
+    const b = el('div', 'msg ' + m.from);
+    if (m.from !== 'customer') b.append(el('b', '', m.from === 'person' ? 'Ines, Pedalborg team' : 'Assistant'));
+    b.append(document.createTextNode(m.text));
+    if (m.src) b.append(el('span', 'src', 'From the help page "' + m.src + '"'));
+    chat.append(b);
+  });
+  if (s.busy) chat.append(el('p', 'note', 'Assistant is looking it up'));
+  chat.scrollTop = chat.scrollHeight;
+
+  const mode = s.mode, person = mode === 'person';
+  $('who').textContent = { assistant: 'Assistant, replies right away', waiting: 'Waiting for someone from the team', person: 'Ines from the team is here' }[mode];
+  $('state').dataset.mode = mode;
+  $('stateText').textContent = { assistant: 'The assistant is answering', waiting: s.ticket && s.ticket.urgent ? 'Urgent: this customer needs a person' : 'This customer is waiting for a person', person: 'You have this chat, the assistant is quiet' }[mode];
+  $('take').textContent = person ? 'Give it back' : 'Take over';
+  $('r').disabled = $('rb').disabled = !person;
+  $('r').placeholder = person ? 'Reply as Ines' : 'Take over to reply';
+  $('dot').hidden = mode !== 'waiting';
+
+  const box = $('ticket'); box.replaceChildren();
+  if (s.approve) box.append(approval());
+  if (!s.ticket && !s.order) box.append(el('p', 'empty', 'No ticket yet. One opens when the assistant needs you or changes an order.'));
+  else {
+    const dl = el('dl'), row = (k, v) => dl.append(el('dt', '', k), el('dd', '', v));
+    row('Customer', 'Maren Holt');
+    if (s.ticket) { row('Reason', s.ticket.reason); row('Priority', s.ticket.urgent ? 'Urgent' : 'Normal'); }
+    if (s.order) { const o = ORDERS[s.order]; row('Order', s.order + ', ' + o.item); row('Value', euro(o.total)); row('Placed', short(o.placed)); }
+    const last = [...s.msgs].reverse().find(m => m.from === 'customer');
+    if (last) row('Last message', last.text);
+    box.append(dl);
+  }
+  const log = $('log'); log.replaceChildren();
+  s.log.forEach(l => { const li = el('li'); li.append(el('time', '', l.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })), el('span', l.stop ? 'stop' : '', l.text)); log.append(li); });
+}
+
+TRY.forEach(t => { const b = el('button', '', t); b.type = 'button'; b.onclick = () => customer(t); $('chips').append(b); });
+$('ask').onsubmit = e => { e.preventDefault(); if (customer($('q').value)) $('q').value = ''; };
+$('reply').onsubmit = e => { e.preventDefault(); const v = $('r').value.trim(); if (!v || s.mode !== 'person') return; add('person', v); $('r').value = ''; draw(); };
+$('take').onclick = take;
+$('reset').onclick = () => { Object.values(ORDERS).forEach(o => delete o.refunded); $('limit').value = 150; fresh(); };
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
+  $('stage').dataset.show = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('chat').scrollTop = $('chat').scrollHeight;
+});
+fresh();
+</script>
+</body>
+</html>
