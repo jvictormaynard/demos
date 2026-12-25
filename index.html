@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Three small demos you can try and four products João Victor Maynard has built, with prices and contact.">
+<title>João Victor Maynard, freelance developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* One reading column of text beside wide screenshots. The screenshots bring the colour, the page stays quiet. */
+:root{--bg:#f3f5f8;--ink:#171b24;--soft:#525c6d;--line:#d3d9e2;--link:#1746b8}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--ink:#e9ecf2;--soft:#a3adbd;--line:#2d3441;--link:#9db8ff;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:72px 24px 96px}
+header{display:grid;gap:20px;padding-bottom:64px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance;max-width:30ch}
+header p{font-size:20px;line-height:1.5;color:var(--soft);max-width:52ch}
+h2{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em;padding-bottom:24px}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+section+section{padding-top:80px}
+.about{max-width:60ch;color:var(--soft);margin-top:-12px;padding-bottom:28px}
+.demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;align-items:center}
+.demo+.demo{margin-top:48px}
+.demo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.demo p{color:var(--soft);padding:8px 0 14px}
+.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 36px;padding:18px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows p{color:var(--soft);max-width:60ch}
+.how{display:grid;gap:14px;max-width:60ch}
+.mail{font-size:22px;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:720px){.wrap{padding:44px 20px 64px}header{padding-bottom:44px}section+section{padding-top:60px}.demo,.rows li{grid-template-columns:minmax(0,1fr)}.demo{gap:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1>João Victor Maynard,<br>freelance developer in Berlin</h1>
+<p>I build support assistants, internal tools and automations, and I take on small projects with a fixed price. Here are three demos you can click through and four products I've built.</p>
+</header>
+
+<section>
+<h2>Try one</h2>
+<p class="about">The companies and data are invented. The demos follow simple rules in your browser, with no AI model or server behind them.</p>
+<article class="demo">
+<a href="order-intake/" tabindex="-1" aria-hidden="true"><img src="img/order-intake.webp" width="1184" height="740" alt=""></a>
+<div><h3>Orders that arrive by e-mail</h3><p>Clear orders go to stock, invoicing and the warehouse. Anything odd waits for a person, with the reason. Take a system offline and see what happens.</p><a href="order-intake/">Open the order demo</a></div>
+</article>
+<article class="demo">
+<a href="support-handoff/" tabindex="-1" aria-hidden="true"><img src="img/support-handoff.webp" width="1184" height="740" alt=""></a>
+<div><h3>A support chat that calls a person</h3><p>It answers from the shop's help pages, looks up orders and stops at the refund limit. The team can take the chat over at any point.</p><a href="support-handoff/">Open the support demo</a></div>
+</article>
+<article class="demo">
+<a href="news-portal/" tabindex="-1" aria-hidden="true"><img src="img/news-portal.webp" width="1184" height="740" alt=""></a>
+<div><h3>A news site and its editor desk</h3><p>Write a story, add a photo or a video, publish it and see it on the front page.</p><a href="news-portal/">Open the news demo</a></div>
+</article>
+</section>
+
+<section>
+<h2>Products I've built</h2>
+<ul class="rows">
+<li><h3><a href="https://victormaynard.com/eva">Eva</a></h3><p>An agent that works on customers' Windows machines while a support person watches, and can stop it or take over. The AMS support team uses it.</p></li>
+<li><h3><a href="https://victormaynard.com/support">AMS support assistant</a></h3><p>Answers customers from about 6,000 help articles and past tickets, then hands the conversation to the team when it should.</p></li>
+<li><h3><a href="https://victormaynard.com/lana">Lana</a></h3><p>Booking and customer messages for service businesses in Brazil, over WhatsApp, web and a phone app.</p></li>
+<li><h3><a href="https://github.com/jvictormaynard/clarify">Clarify</a></h3><p>Dictation for Windows and iPhone. The code is public, so you can read how I work.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Projects with a price</h2>
+<ul class="rows">
+<li><h3>From US$900</h3><p><a href="https://contra.com/s/QrkoZNYX-support-chatbot-that-hands-over-to-a-person">Support chatbot that hands over to a person</a>, two weeks</p></li>
+<li><h3>From US$1,100</h3><p><a href="https://contra.com/s/rWUmLl2c-turn-order-and-request-e-mails-into-entries-in-your-system">Order and request e-mails into your system</a>, two weeks</p></li>
+<li><h3>US$600</h3><p><a href="https://contra.com/s/lUNO3QBL-get-your-repo-ready-for-claude-code-and-codex">Your repo ready for Claude Code and Codex</a>, one week</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Have something in mind?</h2>
+<div class="how">
+<p>Tell me what happens today and which part takes the most time. I'll reply with a small first piece, a price and a date, and you see it working before we go further.</p>
+<p class="mail"><a href="mailto:victormaynard1106@gmail.com">victormaynard1106@gmail.com</a></p>
+<p>English or Portuguese. Also on <a href="https://www.linkedin.com/in/jvictormaynard/">LinkedIn</a>.</p>
+</div>
+</section>
+</main>
+</body>
+</html>
