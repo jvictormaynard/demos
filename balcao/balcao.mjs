@@ -77,6 +77,10 @@ export function responder(antes, texto, cat, idioma = 'pt') {
   if (partes.length > 1 && partes.every(x => acha(x, cat).length === 1 && /\d/.test(x))) {
     let r = { estado: antes }; const cods = [];
     for (const x of partes) { r = responder(r.estado, x, cat, idioma); cods.push(r.fonte); if (r.estado.motivo) break; }
+    if (!r.estado.motivo) {
+      const nome = cods.map(c => `${r.estado.pedido[c]} × ${cat.produtos.find(p => p.cod === c)[idioma]}`).join(idioma === 'es' ? ' y ' : ' e ').replace(/^\d+ × /, '');
+      r.fala = f.somei({ pt: nome, es: nome }, r.estado.pedido[cods[0]], total(r.estado, cat), cat.pedidoMinimo);
+    }
     return { ...r, fonte: cods.filter(Boolean).join(', ') || null };
   }
   const achados = acha(texto, cat);

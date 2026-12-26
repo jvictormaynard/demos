@@ -50,5 +50,5 @@ test('em espanhol', () => {
 });
 test('dois produtos na mesma mensagem entram os dois', () => {
   const r = fala(['quero 3 furadeiras e 2 máscaras']);
-  assert.deepEqual(r.estado.pedido, { 'FU-13': 3, 'MS-20': 2 }); assert.match(r.fala, /727,50/);
+  assert.deepEqual(r.estado.pedido, { 'FU-13': 3, 'MS-20': 2 }); assert.match(r.fala, /3 × Furadeira.* e 2 × Máscara.*727,50/);
 });
