@@ -1,0 +1,15 @@
+name: bilingual-news
+on:
+  push:
+    paths: ["bilingual-news/**", ".github/workflows/bilingual-news.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: bilingual-news } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
