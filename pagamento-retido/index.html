@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagamento retido</title>
+<meta name="description" content="O dinheiro do comprador só sai quando o pagamento está certo e os documentos valem. Tente liberar antes da hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Dois cofres em cima, as tentativas embaixo, e o extrato que nao se apaga ao lado. */
+:root{--bg:#f3f4f8;--ink:#171a2b;--soft:#565b73;--line:#d5d8e4;--card:#fff;--held:#2b3170;--gone:#1c7a4c;--no:#b3271e;--no-bg:#fdeceb;--ok-bg:#e6f4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f0a400;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 48px}
+h1{font-size:clamp(27px,3.8vw,42px);line-height:1.12;letter-spacing:-.022em;max-width:20ch;text-wrap:balance}
+.lead{margin-top:12px;max-width:60ch;color:var(--soft)}
+.deals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.deal{padding:20px 22px;border-radius:14px;background:var(--held);color:#fff;transition:background .25s}
+.deal.empty{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.deal.gone{background:var(--gone)}.deal.bad{background:var(--no)}
+.deal p{opacity:.9}
+.deal strong{display:block;margin:10px 0 2px;font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em}
+.deal b{font-weight:600}
+.deal small{display:block;margin-top:12px;font-size:15px;opacity:.9}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.box{background:var(--card);border-radius:14px;padding:20px 22px}
+h2{font-size:19px;line-height:1.3}
+h3{font-size:16px;margin-top:18px}
+.try button{display:block;width:100%;min-height:46px;margin-top:8px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left}
+.try button:hover:not(:disabled){border-color:var(--held);background:#f6f7fd}
+.try button:disabled{opacity:.5;cursor:default}
+#log{margin-top:12px}
+#log li{display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:10px 12px;border-radius:8px;background:var(--ok-bg)}
+#log li+li{margin-top:6px}
+#log li.no{background:var(--no-bg)}
+#log b{font-weight:600}
+#log span{color:var(--soft)}
+#log small{grid-column:2;font-size:14px;color:var(--soft)}
+.none{color:var(--soft);margin-top:12px}
+.try .again{width:auto;margin-top:18px;border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.try .again:hover:not(:disabled){background:var(--held);color:#fff}
+.after{margin-top:28px;max-width:66ch;color:var(--soft)}.after p+p{margin-top:8px}.after a{color:var(--held)}
+@media(max-width:760px){.deals,.work{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:24px}#reg{order:-1}#log{max-height:300px;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){.deal{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>O dinheiro só sai quando está tudo certo.</h1>
+<p class="lead">Dois negócios com pagamento retido. O parceiro de pagamentos repete avisos, manda fora de ordem, e alguém sempre tenta liberar antes da hora. Tente você.</p>
+<section class="deals" id="deals" aria-live="polite"></section>
+<div class="work">
+<section class="box try" id="try"><h2>O que acontece agora?</h2></section>
+<section class="box" id="reg"><h2>Registro</h2><p class="none" id="none">Abrindo o banco de dados…</p><ol id="log" reversed aria-live="polite"></ol></section>
+</div>
+<div class="after">
+<p>As empresas são inventadas e hoje, aqui, é 8 de janeiro de 2027. As regras são funções num Postgres que roda dentro desta página, sem servidor e sem dinheiro de verdade. No teste com um Postgres normal, doze pedidos ao mesmo tempo liberaram uma vez só.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/pagamento-retido">Regras e testes</a></p>
+</div>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const eur=c=>new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR",useGrouping:"always"}).format(c/100);
+const aviso=(id,n,tipo,v,h)=>["select * from receber_aviso($1,$2,$3,$4,$5)",[id,n,tipo,v,`2027-01-08T${h}Z`]];
+const libera=n=>["select * from liberar($1,'2027-01-08')",[n]];
+const TRY=[
+ ["Obras Pinhal",[
+  ["Chega o pagamento",aviso("av_501",1,"pago",480000,"09:00")],
+  ["O mesmo aviso chega outra vez",aviso("av_501",1,"pago",480000,"09:00")],
+  ["Liberar para o fornecedor",libera(1)],
+  ["Renovar a certidão fiscal",["select * from renovar(1,'Certidão fiscal','2027-04-05')",[]]],
+  ["Clicar em liberar duas vezes",libera(1),libera(1)]]],
+ ["Som & Luz",[
+  ["Chega primeiro o estorno das 10:00",aviso("av_702",2,"estornado",125000,"10:00")],
+  ["Só agora chega o pagamento das 09:00",aviso("av_701",2,"pago",125000,"09:00")],
+  ["Liberar para o fornecedor",libera(2)]]],
+ ["O próprio registro",[["Apagar o que ficou escrito",["delete from registro",[]]]]],
+];
+const SIT={"à espera":["à espera do pagamento","empty"],"pago":["retido","" ],"estornado":["voltou para o comprador","empty"],"valor diferente":["valor não confere","bad"]};
+let db,busy=false;
+async function open(){
+  const {PGlite}=await import("https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/index.js");
+  const d=await PGlite.create();
+  for(const f of ["regras","exemplo"]){const r=await fetch(f+".sql");if(!r.ok)throw new Error(f);await d.exec(await r.text())}
+  return d;
+}
+async function draw(){
+  const s=(await db.query("select * from situacao order by id")).rows,docs=(await db.query("select negocio,nome,to_char(valido_ate,'DD/MM') as ate,valido_ate<'2027-01-08' as mau from documento order by valido_ate")).rows;
+  $("deals").replaceChildren(...s.map(n=>{
+    const [t,c]=n.liberado?(n.pagamento==="estornado"?["liberado e estornado","bad"]:["liberado","gone"]):SIT[n.pagamento];
+    return el("article",{className:"deal "+c},el("p",{},el("b",{textContent:n.fornecedor}),` para ${n.comprador}`),el("strong",{textContent:eur(n.valor_cent)}),el("p",{textContent:t}),
+      el("small",{textContent:docs.filter(d=>d.negocio===n.id).map(d=>`${d.nome}: ${d.mau?"venceu em":"até"} ${d.ate}`).join(". ")}))}));
+  const r=(await db.query("select r.n,r.texto,r.feito,g.fornecedor from registro r left join negocio g on g.id=r.negocio order by n desc")).rows;
+  $("none").hidden=r.length>0;$("none").textContent="Ainda não aconteceu nada.";
+  $("log").replaceChildren(...r.map(x=>el("li",{className:x.feito?"":"no"},el("span",{textContent:x.n}),el("b",{textContent:x.texto}),el("small",{textContent:x.fornecedor||""}))));
+}
+async function run(qs){
+  if(busy)return;busy=true;
+  try{for(const [q,p] of qs)await db.query(q,p)}
+  catch(e){$("log").prepend(el("li",{className:"no"},el("span",{textContent:"×"}),el("b",{textContent:"Recusado pelo banco. "+e.message}),el("small",{textContent:"Nada foi apagado"})));busy=false;return}
+  await draw();busy=false;
+}
+for(const [t,list] of TRY){$("try").append(el("h3",{textContent:t}));for(const [label,...qs] of list)$("try").append(el("button",{type:"button",disabled:true,textContent:label,onclick:()=>run(qs)}))}
+$("try").append(el("button",{type:"button",className:"again",disabled:true,textContent:"Começar de novo",onclick:async()=>{if(busy)return;busy=true;db=await open();await draw();busy=false}}));
+try{db=await open();await draw();document.querySelectorAll("#try button").forEach(b=>b.disabled=false)}
+catch{$("none").textContent="O banco de dados não abriu neste navegador. As regras e os testes estão no link abaixo."}
+</script>
+</body>
+</html>
