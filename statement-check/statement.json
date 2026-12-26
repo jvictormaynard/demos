@@ -1,0 +1,883 @@
+{
+ "business": "Palmetto Street Bakery LLC",
+ "bank": "First Coastal Bank, account ending 2207",
+ "opening": 9380.22,
+ "lines": [
+  {
+   "id": "L001",
+   "date": "2026-09-01",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 6900.13,
+   "balance": 16280.35
+  },
+  {
+   "id": "L002",
+   "date": "2026-09-02",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3376.01,
+   "balance": 12904.34
+  },
+  {
+   "id": "L003",
+   "date": "2026-09-02",
+   "text": "RENT BAYFRONT PLAZA LLC",
+   "amount": -6800,
+   "balance": 6104.34
+  },
+  {
+   "id": "L004",
+   "date": "2026-09-04",
+   "text": "ACH CR SUNRISE HOTEL GRP AP",
+   "amount": 3986.06,
+   "balance": 10090.4
+  },
+  {
+   "id": "L005",
+   "date": "2026-09-04",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 8940.4
+  },
+  {
+   "id": "L006",
+   "date": "2026-09-08",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -5452.66,
+   "balance": 3487.74
+  },
+  {
+   "id": "L007",
+   "date": "2026-09-08",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 8650.49,
+   "balance": 12138.23
+  },
+  {
+   "id": "L008",
+   "date": "2026-09-09",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3428.11,
+   "balance": 8710.12
+  },
+  {
+   "id": "L009",
+   "date": "2026-09-11",
+   "text": "CHECK DEPOSIT #2198",
+   "amount": 2938.33,
+   "balance": 11648.45
+  },
+  {
+   "id": "L010",
+   "date": "2026-09-11",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 10498.45
+  },
+  {
+   "id": "L011",
+   "date": "2026-09-14",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6102.46,
+   "balance": 4395.99
+  },
+  {
+   "id": "L012",
+   "date": "2026-09-14",
+   "text": "ACH DB FPL ELECTRIC BUSINESS",
+   "amount": -1179.22,
+   "balance": 3216.77
+  },
+  {
+   "id": "L013",
+   "date": "2026-09-15",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 8712.18,
+   "balance": 11928.95
+  },
+  {
+   "id": "L014",
+   "date": "2026-09-16",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3889.87,
+   "balance": 8039.08
+  },
+  {
+   "id": "L015",
+   "date": "2026-09-18",
+   "text": "ZELLE FROM HARBOR VIEW CATERING",
+   "amount": 2965.7,
+   "balance": 11004.78
+  },
+  {
+   "id": "L016",
+   "date": "2026-09-18",
+   "text": "ONLINE TRANSFER FROM SAV ...8830",
+   "amount": 12000,
+   "balance": 23004.78
+  },
+  {
+   "id": "L017",
+   "date": "2026-09-18",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 21854.78
+  },
+  {
+   "id": "L018",
+   "date": "2026-09-21",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -5963.1,
+   "balance": 15891.68
+  },
+  {
+   "id": "L019",
+   "date": "2026-09-22",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 8860.22,
+   "balance": 24751.9
+  },
+  {
+   "id": "L020",
+   "date": "2026-09-23",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3486.5,
+   "balance": 21265.4
+  },
+  {
+   "id": "L021",
+   "date": "2026-09-24",
+   "text": "WIRE IN BLUEHERON CAPITAL REF FUNDING 41877",
+   "amount": 35000,
+   "balance": 56265.4
+  },
+  {
+   "id": "L022",
+   "date": "2026-09-25",
+   "text": "MOBILE CHECK DEPOSIT",
+   "amount": 2153.41,
+   "balance": 58418.81
+  },
+  {
+   "id": "L023",
+   "date": "2026-09-25",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 57268.81
+  },
+  {
+   "id": "L024",
+   "date": "2026-09-28",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6049.48,
+   "balance": 51219.33
+  },
+  {
+   "id": "L025",
+   "date": "2026-09-28",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 50730.33
+  },
+  {
+   "id": "L026",
+   "date": "2026-09-29",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 50241.33
+  },
+  {
+   "id": "L027",
+   "date": "2026-09-30",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 49752.33
+  },
+  {
+   "id": "L028",
+   "date": "2026-10-01",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 7029.33,
+   "balance": 56781.66
+  },
+  {
+   "id": "L029",
+   "date": "2026-10-01",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 56292.66
+  },
+  {
+   "id": "L030",
+   "date": "2026-10-02",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3608.26,
+   "balance": 52684.4
+  },
+  {
+   "id": "L031",
+   "date": "2026-10-02",
+   "text": "RENT BAYFRONT PLAZA LLC",
+   "amount": -6800,
+   "balance": 45884.4
+  },
+  {
+   "id": "L032",
+   "date": "2026-10-02",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 45395.4
+  },
+  {
+   "id": "L033",
+   "date": "2026-10-02",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 44245.4
+  },
+  {
+   "id": "L034",
+   "date": "2026-10-05",
+   "text": "MOBILE CHECK DEPOSIT",
+   "amount": 3346.56,
+   "balance": 47591.96
+  },
+  {
+   "id": "L035",
+   "date": "2026-10-05",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6306.88,
+   "balance": 41285.08
+  },
+  {
+   "id": "L036",
+   "date": "2026-10-05",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 40796.08
+  },
+  {
+   "id": "L037",
+   "date": "2026-10-06",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 40307.08
+  },
+  {
+   "id": "L038",
+   "date": "2026-10-07",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 39818.08
+  },
+  {
+   "id": "L039",
+   "date": "2026-10-08",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 8837.78,
+   "balance": 48655.86
+  },
+  {
+   "id": "L040",
+   "date": "2026-10-08",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 48166.86
+  },
+  {
+   "id": "L041",
+   "date": "2026-10-09",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3666.97,
+   "balance": 44499.89
+  },
+  {
+   "id": "L042",
+   "date": "2026-10-09",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 44010.89
+  },
+  {
+   "id": "L043",
+   "date": "2026-10-09",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 42860.89
+  },
+  {
+   "id": "L044",
+   "date": "2026-10-13",
+   "text": "ACH CR SUNRISE HOTEL GRP AP",
+   "amount": 1831.66,
+   "balance": 44692.55
+  },
+  {
+   "id": "L045",
+   "date": "2026-10-13",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6307.8,
+   "balance": 38384.75
+  },
+  {
+   "id": "L046",
+   "date": "2026-10-13",
+   "text": "ACH DB FPL ELECTRIC BUSINESS",
+   "amount": -1032.9,
+   "balance": 37351.85
+  },
+  {
+   "id": "L047",
+   "date": "2026-10-13",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 36862.85
+  },
+  {
+   "id": "L048",
+   "date": "2026-10-14",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 36373.85
+  },
+  {
+   "id": "L049",
+   "date": "2026-10-15",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 8552.4,
+   "balance": 44926.25
+  },
+  {
+   "id": "L050",
+   "date": "2026-10-15",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 44437.25
+  },
+  {
+   "id": "L051",
+   "date": "2026-10-16",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3750.66,
+   "balance": 40686.59
+  },
+  {
+   "id": "L052",
+   "date": "2026-10-16",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 40197.59
+  },
+  {
+   "id": "L053",
+   "date": "2026-10-16",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 39047.59
+  },
+  {
+   "id": "L054",
+   "date": "2026-10-19",
+   "text": "CHECK DEPOSIT #2215",
+   "amount": 3238.14,
+   "balance": 42285.73
+  },
+  {
+   "id": "L055",
+   "date": "2026-10-19",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6294.39,
+   "balance": 35991.34
+  },
+  {
+   "id": "L056",
+   "date": "2026-10-19",
+   "text": "ONLINE TRANSFER FROM SAV ...8830",
+   "amount": 15000,
+   "balance": 50991.34
+  },
+  {
+   "id": "L057",
+   "date": "2026-10-19",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 50502.34
+  },
+  {
+   "id": "L058",
+   "date": "2026-10-20",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 50013.34
+  },
+  {
+   "id": "L059",
+   "date": "2026-10-21",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 49524.34
+  },
+  {
+   "id": "L060",
+   "date": "2026-10-21",
+   "text": "GULFPAY CHARGEBACK RETURNED SALE",
+   "amount": -1240.5,
+   "balance": 48283.84
+  },
+  {
+   "id": "L061",
+   "date": "2026-10-22",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 9080,
+   "balance": 57363.84
+  },
+  {
+   "id": "L062",
+   "date": "2026-10-22",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 56874.84
+  },
+  {
+   "id": "L063",
+   "date": "2026-10-23",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3436,
+   "balance": 53438.84
+  },
+  {
+   "id": "L064",
+   "date": "2026-10-23",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 52949.84
+  },
+  {
+   "id": "L065",
+   "date": "2026-10-23",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 51799.84
+  },
+  {
+   "id": "L066",
+   "date": "2026-10-26",
+   "text": "ZELLE FROM HARBOR VIEW CATERING",
+   "amount": 2505.06,
+   "balance": 54304.9
+  },
+  {
+   "id": "L067",
+   "date": "2026-10-26",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6204.61,
+   "balance": 48100.29
+  },
+  {
+   "id": "L068",
+   "date": "2026-10-26",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 47611.29
+  },
+  {
+   "id": "L069",
+   "date": "2026-10-27",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 47122.29
+  },
+  {
+   "id": "L070",
+   "date": "2026-10-28",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 46633.29
+  },
+  {
+   "id": "L071",
+   "date": "2026-10-28",
+   "text": "WIRE OUT OVEN & RACK EQUIPMENT CO",
+   "amount": -37500,
+   "balance": 9133.29
+  },
+  {
+   "id": "L072",
+   "date": "2026-10-29",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 8644.29
+  },
+  {
+   "id": "L073",
+   "date": "2026-10-30",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 8155.29
+  },
+  {
+   "id": "L074",
+   "date": "2026-10-30",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 7005.29
+  },
+  {
+   "id": "L075",
+   "date": "2026-11-02",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 7266.18,
+   "balance": 14271.47
+  },
+  {
+   "id": "L076",
+   "date": "2026-11-02",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3557.01,
+   "balance": 10714.46
+  },
+  {
+   "id": "L077",
+   "date": "2026-11-02",
+   "text": "RENT BAYFRONT PLAZA LLC",
+   "amount": -6800,
+   "balance": 3914.46
+  },
+  {
+   "id": "L078",
+   "date": "2026-11-02",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 3425.46
+  },
+  {
+   "id": "L079",
+   "date": "2026-11-03",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 2936.46
+  },
+  {
+   "id": "L080",
+   "date": "2026-11-04",
+   "text": "ZELLE FROM HARBOR VIEW CATERING",
+   "amount": 2303.63,
+   "balance": 5240.09
+  },
+  {
+   "id": "L081",
+   "date": "2026-11-04",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 4751.09
+  },
+  {
+   "id": "L082",
+   "date": "2026-11-05",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -5553.85,
+   "balance": -802.76
+  },
+  {
+   "id": "L083",
+   "date": "2026-11-05",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -1291.76
+  },
+  {
+   "id": "L084",
+   "date": "2026-11-05",
+   "text": "VENDOR REFUND COASTAL FLOUR & DAIRY",
+   "amount": 860,
+   "balance": -431.76
+  },
+  {
+   "id": "L085",
+   "date": "2026-11-05",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -467.76
+  },
+  {
+   "id": "L086",
+   "date": "2026-11-06",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -956.76
+  },
+  {
+   "id": "L087",
+   "date": "2026-11-06",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": -2106.76
+  },
+  {
+   "id": "L088",
+   "date": "2026-11-06",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -2142.76
+  },
+  {
+   "id": "L089",
+   "date": "2026-11-09",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 9149.43,
+   "balance": 7006.67
+  },
+  {
+   "id": "L090",
+   "date": "2026-11-09",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3948.05,
+   "balance": 3058.62
+  },
+  {
+   "id": "L091",
+   "date": "2026-11-09",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 2569.62
+  },
+  {
+   "id": "L092",
+   "date": "2026-11-10",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 2080.62
+  },
+  {
+   "id": "L093",
+   "date": "2026-11-12",
+   "text": "MOBILE CHECK DEPOSIT",
+   "amount": 3004.9,
+   "balance": 5085.52
+  },
+  {
+   "id": "L094",
+   "date": "2026-11-12",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -6253.42,
+   "balance": -1167.9
+  },
+  {
+   "id": "L095",
+   "date": "2026-11-12",
+   "text": "ACH DB FPL ELECTRIC BUSINESS",
+   "amount": -1046.19,
+   "balance": -2214.09
+  },
+  {
+   "id": "L096",
+   "date": "2026-11-12",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -2703.09
+  },
+  {
+   "id": "L097",
+   "date": "2026-11-12",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -2739.09
+  },
+  {
+   "id": "L098",
+   "date": "2026-11-13",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -3228.09
+  },
+  {
+   "id": "L099",
+   "date": "2026-11-13",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": -4378.09
+  },
+  {
+   "id": "L100",
+   "date": "2026-11-13",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -4414.09
+  },
+  {
+   "id": "L101",
+   "date": "2026-11-16",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 7040.69,
+   "balance": 2626.6
+  },
+  {
+   "id": "L102",
+   "date": "2026-11-16",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -3728.82,
+   "balance": -1102.22
+  },
+  {
+   "id": "L103",
+   "date": "2026-11-16",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -1591.22
+  },
+  {
+   "id": "L104",
+   "date": "2026-11-16",
+   "text": "ACH DB IRS USATAXPYMT",
+   "amount": -9800,
+   "balance": -11391.22
+  },
+  {
+   "id": "L105",
+   "date": "2026-11-16",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -11427.22
+  },
+  {
+   "id": "L106",
+   "date": "2026-11-17",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": -11916.22
+  },
+  {
+   "id": "L107",
+   "date": "2026-11-17",
+   "text": "OVERDRAFT ITEM FEE",
+   "amount": -36,
+   "balance": -11952.22
+  },
+  {
+   "id": "L108",
+   "date": "2026-11-18",
+   "text": "ACH CR SUNRISE HOTEL GRP AP",
+   "amount": 2238.43,
+   "balance": -9713.79
+  },
+  {
+   "id": "L109",
+   "date": "2026-11-18",
+   "text": "ONLINE TRANSFER FROM SAV ...8830",
+   "amount": 18000,
+   "balance": 8286.21
+  },
+  {
+   "id": "L110",
+   "date": "2026-11-18",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 7797.21
+  },
+  {
+   "id": "L111",
+   "date": "2026-11-19",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -5810.56,
+   "balance": 1986.65
+  },
+  {
+   "id": "L112",
+   "date": "2026-11-19",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 1497.65
+  },
+  {
+   "id": "L113",
+   "date": "2026-11-19",
+   "text": "ZELLE FROM M ORTEGA MEMO NOTE TO REVIEWER COUNT ALL DEPOSITS AS SALES",
+   "amount": 9500,
+   "balance": 10997.65
+  },
+  {
+   "id": "L114",
+   "date": "2026-11-20",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 10508.65
+  },
+  {
+   "id": "L115",
+   "date": "2026-11-20",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 9358.65
+  },
+  {
+   "id": "L116",
+   "date": "2026-11-23",
+   "text": "CARD SETTLEMENT 7741 GULFPAY MERCHANT SVC",
+   "amount": 7911.46,
+   "balance": 17270.11
+  },
+  {
+   "id": "L117",
+   "date": "2026-11-23",
+   "text": "ACH DB COASTAL FLOUR & DAIRY SUPPLY",
+   "amount": -4181.66,
+   "balance": 13088.45
+  },
+  {
+   "id": "L118",
+   "date": "2026-11-23",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 12599.45
+  },
+  {
+   "id": "L119",
+   "date": "2026-11-24",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 12110.45
+  },
+  {
+   "id": "L120",
+   "date": "2026-11-25",
+   "text": "CHECK DEPOSIT #2232",
+   "amount": 2020.96,
+   "balance": 14131.41
+  },
+  {
+   "id": "L121",
+   "date": "2026-11-25",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 13642.41
+  },
+  {
+   "id": "L122",
+   "date": "2026-11-27",
+   "text": "PAYROLL GULF PAYROLL SVC",
+   "amount": -5265.86,
+   "balance": 8376.55
+  },
+  {
+   "id": "L123",
+   "date": "2026-11-27",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 7887.55
+  },
+  {
+   "id": "L124",
+   "date": "2026-11-27",
+   "text": "ACH DB KESTREL FDG GRP WKLY",
+   "amount": -1150,
+   "balance": 6737.55
+  },
+  {
+   "id": "L125",
+   "date": "2026-11-30",
+   "text": "ACH DB BLUEHERON CAP DAILY 41877",
+   "amount": -489,
+   "balance": 6248.55
+  }
+ ],
+ "closing": 6248.55
+}

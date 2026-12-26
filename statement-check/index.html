@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statement check</title>
+<meta name="description" content="A bakery applies for funding. What the application says, what three months of bank statement show, and the lines behind each number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: four questions on the left, each with the application's answer and the statement's. The statement itself on the right, showing the lines behind the chosen answer. */
+:root{
+  --ground:#eceff5; --card:#fff; --ink:#18213b; --soft:#586180; --line:#d6dbe7;
+  --mark:#ffe58a; --blue:#2b4acb; --blue-pale:#e7ecfb; --red:#b02a30;
+  --font:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--font)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,p,dl,dd,dt{margin:0;padding:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+header{padding-block:32px 22px}
+h1{font-size:clamp(26px,3.5vw,38px);line-height:1.14;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+header p{max-width:64ch;margin-top:12px;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;padding-bottom:40px}
+.asks{display:grid;gap:10px}
+.ask{width:100%;padding:16px;text-align:left;border:2px solid transparent;border-radius:10px;background:var(--card)}
+.ask:hover{border-color:var(--line)}
+.ask[aria-pressed=true]{border-color:var(--ink)}
+.ask b{display:block;font-weight:500}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pair small{display:block;color:var(--soft);font-size:14px}
+.pair span span{font-size:22px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.pair .off{color:var(--red)}
+.ask p{margin-top:8px;color:var(--soft);font-size:15px;line-height:1.45}
+.sum{margin-top:12px;color:var(--soft);font-size:15px}
+.book{background:var(--card);border-radius:10px;min-width:0}
+.top{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+h2{font-size:18px;line-height:1.3}
+.top button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none}
+.top button:hover{border-color:var(--ink)}
+.lines{max-height:640px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;z-index:1;padding:8px;background:var(--card);box-shadow:0 1px var(--line);text-align:left;font-weight:400;color:var(--soft)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{padding-left:16px;white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--red)}
+tr.hit td{background:color-mix(in srgb,var(--mark) 38%,#fff)}
+td:nth-child(2){overflow-wrap:anywhere}
+select{max-width:158px;min-height:32px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:14px}
+select.mine{border-color:var(--blue);background:var(--blue-pale)}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:15px}
+footer p{max-width:76ch}footer p+p{margin-top:8px}
+footer a{color:var(--ink)}
+@media (max-width:880px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .lines{max-height:70vh}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+  tr.hit{background:color-mix(in srgb,var(--mark) 38%,#fff)} tr.hit td{background:none}
+  td,td:first-child{padding:0;border:0}
+  td:nth-child(1){order:1}td:nth-child(3){order:2;grid-column:3}td:nth-child(2){order:3;grid-column:1/-1}td:nth-child(5){order:4;grid-column:1/3}td:nth-child(4){order:5;color:var(--soft);align-self:center}
+  select{min-height:40px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>What the application says, and what the bank statement shows</h1>
+  <p>Palmetto Street Bakery asks for funding and sends three months of statements. A language model says what each line is. Plain code does the sums. The decision stays with the underwriter.</p>
+</header>
+<main>
+  <section aria-label="Application and statement"><div class="asks" id="asks"></div><p class="sum" id="adds"></p></section>
+  <section class="book" id="book">
+    <div class="top"><h2 id="what" aria-live="polite"></h2><button id="all"></button></div>
+    <div class="lines" tabindex="0" aria-label="Bank statement"><table><thead><tr><th>Date</th><th>Text on the statement</th><th class="n">Amount</th><th class="n">Balance</th><th>What it is</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<footer>
+  <p>The bakery, the funders and the statement are invented. Claude Haiku 5.5 labelled the 125 lines before publishing, and all 125 matched the answers written beforehand. This statement is tidy, so real ones will do worse. Nothing on this page approves or refuses anyone.</p>
+  <p>The <a href="https://github.com/jvictormaynard/demos/tree/main/statement-check">code and its nine tests</a> are public. Built with Claude Code by <a href="https://victormaynard.com">João Victor Maynard</a>.</p>
+</footer>
+</div>
+<script type="module">
+import { check, application, KINDS } from "./check.mjs";
+const [s, saved] = await Promise.all(["statement.json", "labels.json"].map(f => fetch(f).then(r => r.json())));
+const labels = { ...saved.labels }, $ = id => document.getElementById(id);
+let chosen = "sales", showAll = false;
+const usd = (n, c = 0) => (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: c, maximumFractionDigits: c });
+const date = d => new Date(d + "T00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function asks(r) {
+  return [
+    ["sales", "Average sales a month", usd(application.sales), usd(r.sales.value), Math.abs(application.sales - r.sales.value) > 1000,
+      `All money in averages ${usd(r.sales.deposits)}. That includes transfers from the owner's savings, an advance and a vendor refund.`],
+    ["funders", "Other funders being paid", "None", r.funders.names.length ? String(r.funders.names.length) : "None", r.funders.names.length > 0,
+      r.funders.names.length ? `${r.funders.names.map(n => n[0] + n.slice(1).toLowerCase()).join(" and ")} took ${usd(r.funders.lastMonth)} in November${r.funders.share ? `, ${Math.round(r.funders.share * 100)}% of that month's sales` : ""}.` : "No payment to a funder is labelled."],
+    ["below", "Days that closed below zero", "None", String(r.below.value), r.below.value > 0, "All in November, each with an overdraft fee."],
+    ["unsure", "Lines nobody can explain yet", "Not asked", String(r.unsure.value), false,
+      r.unsure.value ? `${usd(r.unsure.amount)} left out of the sales until someone asks. One memo even tells the reviewer to count it.` : "Every line has a label."],
+  ];
+}
+function draw(keepScroll) {
+  const r = check(s, labels), box = document.querySelector(".lines"), top = box.scrollTop;
+  $("asks").innerHTML = asks(r).map(([k, q, a, b, off, why]) => `<button class="ask" data-k="${k}" aria-pressed="${k === chosen}"><b>${q}</b><span class="pair"><span><small>Application</small><span>${a}</span></span><span><small>Statement</small><span class="${off ? "off" : ""}">${b}</span></span></span><p>${why}</p></button>`).join("");
+  $("adds").textContent = r.adds.ok ? `All ${s.lines.length} lines add up from the opening to the closing balance.` : `The statement stops adding up at ${r.adds.at}.`;
+  const hit = new Set(r[chosen].lines), list = showAll ? s.lines : s.lines.filter(l => hit.has(l.id));
+  $("what").textContent = showAll ? `All ${s.lines.length} lines` : `${hit.size} ${hit.size === 1 ? "line" : "lines"} behind this number`;
+  $("all").textContent = showAll ? "Only these lines" : "Show the whole statement";
+  $("rows").innerHTML = list.map(l => `<tr class="${showAll && hit.has(l.id) ? "hit" : ""}"><td>${date(l.date)}</td><td>${esc(l.text)}</td><td class="n">${usd(l.amount, 2)}</td><td class="n ${l.balance < 0 ? "neg" : ""}">${usd(l.balance, 2)}</td><td><select data-id="${l.id}" aria-label="What ${esc(l.text)} is" class="${labels[l.id] !== saved.labels[l.id] ? "mine" : ""}">${Object.entries(KINDS).map(([k, t]) => `<option value="${k}"${k === labels[l.id] ? " selected" : ""}>${t}</option>`).join("")}</select></td></tr>`).join("");
+  if (keepScroll) box.scrollTop = top;
+  else box.scrollTop = showAll ? (document.querySelector("tr.hit")?.offsetTop ?? 40) - 40 : 0;
+}
+$("asks").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; chosen = b.dataset.k; draw(); $("asks").querySelector(`[data-k=${chosen}]`).focus({ preventScroll: true }); if (innerWidth <= 880) $("book").scrollIntoView({ block: "start" }); });
+$("all").addEventListener("click", () => { showAll = !showAll; draw(); });
+$("rows").addEventListener("change", e => { labels[e.target.dataset.id] = e.target.value; draw(true); });
+draw();
+</script>
+</body>
+</html>
