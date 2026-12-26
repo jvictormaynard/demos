@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A stock spreadsheet moved into a real database, with the rows behind every number that changed.">
+<title>From a stock sheet to a database</title>
+<style>
+:root{--ground:#f3f6f4;--sheet:#fff;--ink:#15251d;--soft:#4f6359;--line:#c9d5ce;--head:#e4ebe7;--green:#0b6140;--rust:#a33a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 "Avenir Next","Segoe UI","Noto Sans",Ubuntu,system-ui,sans-serif}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}
+main{max-width:1000px;margin:0 auto;padding:48px 24px 64px}
+h1{font-size:clamp(31px,5.4vw,54px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance;max-width:24ch}
+.lead{max-width:60ch;color:var(--soft);font-size:18px;padding-top:16px}
+section{padding-top:52px}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h2+p{color:var(--soft);max-width:62ch;padding-top:6px}
+.asks{display:grid;gap:14px;padding-top:20px}
+.ask{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:18px 20px;min-width:0}
+.ask legend{font-weight:600;font-size:19px;padding:0;float:left;width:100%}
+.strip{clear:both;overflow-x:auto;padding:12px 0 4px}
+.cells{border-collapse:collapse;font-size:15px;width:100%;min-width:560px;background:var(--sheet)}
+.cells td,.cells th{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:pre;font-weight:400}
+.cells th{background:var(--head);color:var(--soft);text-align:center;width:52px}
+.asks .cells td:nth-child(4),.rows .cells td:nth-child(6){text-align:right}
+.cells .hit{box-shadow:inset 0 0 0 2px var(--rust)}
+.cells .why{color:var(--soft);white-space:normal;min-width:190px}
+.near{color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 10px;padding-top:12px}
+.opts label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:4px;padding:9px 14px;min-height:44px;cursor:pointer}
+.opts label:hover{border-color:var(--green)}
+.opts label:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+input[type=radio]{accent-color:var(--green);width:18px;height:18px;margin:0}
+#book{list-style:none;margin-top:20px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);overflow:hidden}
+.row,.cols{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 116px;gap:12px;align-items:baseline;padding:12px 20px}
+.cols{color:var(--soft);font-size:15px;background:var(--head)}
+.cols span:not(:first-child),.num{text-align:right;font-variant-numeric:tabular-nums}
+#book li+li{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover .name{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.name{font-weight:600}.name small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.num{font-size:20px}
+.gap{font-weight:600;color:var(--rust)}.same{color:var(--soft);font-size:16px;font-weight:400}
+.db{font-weight:600}
+.rows{padding:0 20px 16px;overflow-x:auto}
+.rows .chg{text-align:right;font-variant-numeric:tabular-nums}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:14px;align-items:end;padding-top:20px;max-width:720px}
+form label{font-weight:600;font-size:16px;display:grid;gap:6px;min-width:0}
+select,form input{font:inherit;color:inherit;background:var(--sheet);border:1px solid #8a9c92;border-radius:4px;min-height:46px;padding:8px 12px;width:100%}
+button{font:inherit;font-weight:600;min-height:46px;padding:9px 22px;border-radius:4px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+button:hover{background:#084b31}
+button[disabled]{opacity:.6;cursor:progress}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#said{padding-top:16px;font-size:19px;min-height:46px;max-width:60ch}
+#said.no{color:var(--rust)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:16px;display:grid;gap:10px;max-width:72ch}
+a{color:var(--green);text-underline-offset:3px}
+code{font:400 .92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+@media (max-width:640px){main{padding:32px 16px 48px}section{padding-top:42px}.ask{padding:16px}
+.row,.cols{grid-template-columns:minmax(0,1fr) 50px 62px 62px;gap:8px;padding:12px 14px}.cols{font-size:14px}.num{font-size:18px}.same{font-size:14px}.rows{padding:0 14px 14px}
+form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">The sheet says 75 hinges. Its own rows add up to 176.</h1>
+<p class="lead">This is a joinery workshop's stock sheet, moved into a real database inside this page. Some numbers change on the way. For each one you can open the rows that explain it. The workshop is invented.</p>
+
+<section>
+<h2 id="askhead">Three rows need an answer from the workshop</h2>
+<p>Each can be read two ways, so the code doesn't pick. A row stays out of the database until someone answers.</p>
+<div class="asks" id="asks"></div>
+</section>
+
+<section aria-live="polite">
+<h2 id="sum">Loading the sheet into Postgres</h2>
+<p id="sub">This takes a few seconds the first time.</p>
+<ul id="book" hidden></ul>
+</section>
+
+<section id="after" hidden>
+<h2>After the move, a bad entry can't get in</h2>
+<p>Take something out of stock. Try more than there is, or type “2 tubs” in the number box like someone did in row 131.</p>
+<form id="take">
+<label>Item<select name="code"></select></label>
+<label>How many go out<input name="qty" value="2 tubs" autocomplete="off"></label>
+<button>Take it</button>
+</form>
+<p id="said" role="status"></p>
+</section>
+
+<footer>
+<p>The sheet's formula is <code>=SUMIF(Moves!B$2:B$200, A2, Moves!C$2:C$200)</code>. It stops at row 200, but people kept adding rows. It also skips a number with a word next to it, and a code with a space at the end.</p>
+<p>The database is Postgres, running in your browser. Nothing is sent anywhere, and closing the page clears it. <a href="https://github.com/jvictormaynard/demos/tree/main/sheet-move">The code</a> has ten tests, and one of them puts a wrong number in the sheet to make sure it's caught. Built with Claude Code.</p>
+<p><a href="../">More examples</a> by João Victor Maynard.</p>
+</footer>
+</main>
+<script type="module">
+import { read, settle, load, compare } from "./move.js";
+const LIB = "https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/index.js";
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const plus = n => n > 0 ? `+${n}` : String(n).replace("-", "−");
+const text = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.text(); });
+const nice = d => new Date(d + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+const answers = {};
+let db, book, queue = Promise.resolve();
+
+const cells = (m, hit, extra = []) => el("tr", { className: hit === undefined ? "near" : "" },
+  el("th", { scope: "row", textContent: m.row }),
+  ...extra, ...m.raw.map((c, i) => el("td", { textContent: c, className: i === hit ? "hit" : "" })));
+
+const ASK = {
+  date: ["Which day was this?", 0, m => [m.row - 1, m.row, m.row + 1]],
+  item: ["Which batten was it?", 1, m => [m.row]],
+  twice: ["Did this happen twice?", -1, m => [m.row - 1, m.row]],
+};
+function drawAsks() {
+  for (const m of book.moves) for (const a of m.asks) {
+    const id = `${m.row}.${a.field}`, [title, col, near] = ASK[a.field];
+    const opts = a.options.map(o => ({ ...o, label: a.field === "date" ? nice(o.value) : o.label }));
+    if (a.field === "item") opts.push({ value: "out", label: "Leave the row out" });
+    $("asks").append(el("fieldset", { className: "ask" }, el("legend", { textContent: title }),
+      el("div", { className: "strip", tabIndex: 0, role: "group", ariaLabel: "Rows in the sheet" }, el("table", { className: "cells" }, el("tbody", {},
+        ...near(m).map(r => cells(book.moves[r - 2], r === m.row || a.field === "twice" ? col : undefined))))),
+      el("div", { className: "opts" }, ...opts.map(o => {
+        const i = el("input", { type: "radio", name: id, value: o.value });
+        i.addEventListener("change", () => { answers[id] = o.value; refresh(); });
+        return el("label", {}, i, o.label);
+      }))));
+  }
+}
+
+function drawBook(list) {
+  const open = new Set([...document.querySelectorAll("#book details[open]")].map(d => d.dataset.code));
+  const first = !$("book").children.length;
+  $("book").replaceChildren(
+    el("li", { className: "cols" }, ...["Item", "Sheet", "Database", "Change"].map(t => el("span", { textContent: t }))),
+    ...list.map(i => {
+      const line = [el("span", { className: "name" }, i.name, el("small", { textContent: i.code })),
+        el("span", { className: "num", textContent: i.shown }), el("span", { className: "num db", textContent: i.db }),
+        el("span", { className: "num " + (i.gap ? "gap" : "same"), textContent: i.gap ? plus(i.gap) : "same" })];
+      if (!i.reasons.length) return el("li", {}, el("div", { className: "row" }, ...line));
+      const d = el("details", { open: open.has(i.code) || (first && i.code === "HINGE-90") }, el("summary", { className: "row" }, ...line),
+        el("div", { className: "rows", tabIndex: 0, role: "group", ariaLabel: `Rows behind ${i.name}` }, el("table", { className: "cells" }, el("tbody", {},
+          ...i.reasons.map(r => cells(r, -1, [el("td", { className: "chg", textContent: plus(r.change) }), el("td", { className: "why", textContent: r.why })]))))));
+      d.dataset.code = i.code;
+      return el("li", {}, d);
+    }));
+  $("book").hidden = false;
+}
+
+const refresh = () => queue = queue.then(async () => {
+  const s = settle(book, answers);
+  await load(db, book, s);
+  const list = await compare(db, book, s);
+  const changed = list.filter(i => i.gap).length, waiting = s.filter(m => m.state === "waiting").length;
+  const rows = new Set(list.flatMap(i => i.reasons.map(r => r.row))).size, loose = list.filter(i => i.unexplained).length;
+  drawBook(list);
+  $("askhead").textContent = waiting ? `${["", "One row needs", "Two rows need", "Three rows need"][waiting]} an answer from the workshop` : "Every question is answered";
+  $("sum").textContent = loose ? `${loose} items have a change nobody can explain` : `${changed} of ${list.length} numbers change, and ${rows} rows explain all of it`;
+  $("sub").textContent = waiting ? "Open an item to see its rows. The waiting rows are listed too."
+    : "Nothing is left over, so the workshop can stop using the sheet. Open an item to see its rows.";
+  const sel = $("take").elements.code, was = sel.value || "GLUE-5";
+  sel.replaceChildren(...list.map(i => el("option", { value: i.code, textContent: `${i.name}, ${i.db} left` })));
+  sel.value = was;
+  $("said").textContent = "";
+  $("after").hidden = false;
+}).catch(fail);
+
+function fail(e) {
+  console.error(e);
+  $("sum").textContent = "The database didn't load";
+  $("sub").textContent = "The page needs an internet connection the first time. Try reloading it.";
+}
+
+$("take").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const { code: item, qty } = ev.target.elements, btn = ev.target.querySelector("button"), said = $("said");
+  btn.disabled = true;
+  await queue;
+  const typed = qty.value.trim();
+  const name = book.items.find(i => i.code === item.value).name;
+  try {
+    if (/^-/.test(typed)) throw new Error("Type how many go out, without a minus.");
+    const { rows } = await db.query("select record_move($1::text, -($2::text::int), 'You', 'Taken on this page') as n", [item.value, typed]);
+    said.className = "";
+    said.textContent = `Done. ${name}: ${rows[0].n} left.`;
+    item.selectedOptions[0].textContent = `${name}, ${rows[0].n} left`;
+  } catch (e) {
+    said.className = "no";
+    said.textContent = /invalid input syntax|out of range/.test(e.message) ? `Not saved. “${typed}” isn't a whole number.`
+      : /qty/.test(e.message) ? "Not saved. Zero isn't a movement." : `Not saved. ${e.message}`;
+  }
+  btn.disabled = false;
+});
+
+try {
+  const [items, moves, { PGlite }] = await Promise.all([text("example/items.csv"), text("example/moves.csv"), import(LIB)]);
+  book = read(items, moves);
+  drawAsks();
+  db = await PGlite.create();
+  refresh();
+} catch (e) { fail(e); }
+</script>
+</body>
+</html>

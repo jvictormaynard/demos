@@ -1,0 +1,237 @@
+Date,Item,Qty,Who,Note
+2026-01-05,OAK-18,60,Marta,Opening count
+2026-01-05,OAK-27,40,Marta,Opening count
+2026-01-05,BIRCH-12,90,Marta,Opening count
+2026-01-05,BIRCH-18,75,Marta,Opening count
+2026-01-05,PINE-40,120,Marta,Opening count
+2026-01-05,PINE-45,110,Marta,Opening count
+2026-01-05,HINGE-90,200,Marta,Opening count
+2026-01-05,RUNNER-45,80,Marta,Opening count
+2026-01-05,SCREW-35,45,Marta,Opening count
+2026-01-05,GLUE-5,24,Marta,Opening count
+2026-01-05,OIL-1,36,Marta,Opening count
+2026-01-05,EDGE-22,30,Marta,Opening count
+2026-01-17,OAK-27,-4,Marta,Library desks
+2026-01-18,OAK-27,-2,Marta,Window seats
+2026-01-19,OAK-27,-2,Dele,School lockers
+2026-01-20,OAK-27,-3,Marta,School lockers
+2026-01-21,GLUE-5,-4,Iain,Window seats
+2026-01-22,RUNNER-45,-4,Iain,Library desks
+2026-01-23,PINE-45,-4,Marta,School lockers
+2026-01-24,HINGE-90,-1,Dele,"Stair, no. 14"
+2026-01-25,OAK-27,-2,Marta,Pharmacy counter
+2026-01-26,GLUE-5,-1,Marta,Pharmacy counter
+2026-01-27,HINGE-90,-9,Iain,Pharmacy counter
+2026-01-28,RUNNER-45,-4,Dele,Pharmacy counter
+2026-01-29,EDGE-22,-3,Marta,School lockers
+2026-01-30,GLUE-5,-2,Iain,Pharmacy counter
+2026-01-31,BIRCH-18,-3,Marta,Pharmacy counter
+2026-02-01,PINE-40,-2,Marta,Alder Road kitchen
+2026-02-02,PINE-45,-5,Iain,Alder Road kitchen
+2026-02-03,HINGE-90,-5,Dele,Library desks
+2026-02-04,HINGE-90,-8,Marta,Pharmacy counter
+2026-02-05,EDGE-22,-1,Marta,Alder Road kitchen
+2026-02-06,OIL-1,-3,Marta,"Stair, no. 14"
+2026-02-07,PINE-45,-5,Dele,"Stair, no. 14"
+2026-02-08,BIRCH-18,-1,Iain,"Stair, no. 14"
+2026-02-09,GLUE-5,-2,Iain,"Stair, no. 14"
+2026-02-10,BIRCH-12,-1,Dele,Window seats
+2026-02-11,HINGE-90,-7,Marta,Pharmacy counter
+2026-02-12,PINE-40,-8,Iain,"Stair, no. 14"
+2026-02-13,GLUE-5,-4,Iain,Alder Road kitchen
+2026-02-14,BIRCH-12,-4,Iain,"Stair, no. 14"
+2026-02-15,BIRCH-18,-3,Marta,School lockers
+2026-02-16,OAK-18,-1,Marta,School lockers
+2026-02-17,OAK-27,-1,Iain,"Stair, no. 14"
+2026-02-18,BIRCH-18,-1,Dele,"Stair, no. 14"
+2026-02-19,BIRCH-18,-1,Iain,Pharmacy counter
+2026-02-20,HINGE-90,12 pcs,Iain,Delivery
+2026-02-21,OIL-1,-4,Iain,School lockers
+2026-02-22,OIL-1,-1,Iain,Window seats
+2026-02-23,OIL-1,-2,Iain,Window seats
+2026-02-24,GLUE-5,-3,Dele,Pharmacy counter
+2026-02-25,RUNNER-45,-1,Marta,Pharmacy counter
+2026-02-26,BIRCH-12,-2,Marta,Pharmacy counter
+2026-02-27,HINGE-90,-2,Dele,School lockers
+2026-02-28,PINE-40,-3,Iain,Alder Road kitchen
+2026-03-01,OAK-27,-4,Dele,School lockers
+2026-03-02,RUNNER-45,-2,Iain,Alder Road kitchen
+2026-03-03,PINE-45,-5,Marta,"Stair, no. 14"
+03/04/2026,OAK-27,-1,Marta,Pharmacy counter
+2026-03-05,HINGE-90,-8,Iain,Library desks
+2026-03-06,GLUE-5,12,Dele,Delivery
+2026-03-07,PINE-40,-3,Dele,Pharmacy counter
+2026-03-08,OAK-18,-2,Iain,"Stair, no. 14"
+2026-03-09,SCREW-35,-3,Dele,Pharmacy counter
+2026-03-10,PINE-40,-6,Iain,Library desks
+2026-03-11,EDGE-22,-4,Iain,"Stair, no. 14"
+2026-03-12,SCREW-35,-3,Dele,"Stair, no. 14"
+2026-03-13,SCREW-35,-4,Dele,Library desks
+2026-03-14,SCREW-35,-1,Iain,Window seats
+2026-03-15,HINGE-90,-6,Iain,Pharmacy counter
+2026-03-16,OIL-1,-3,Iain,Window seats
+2026-03-17,SCREW-35,-2,Marta,Alder Road kitchen
+2026-03-18,PINE-45,-9,Iain,Window seats
+2026-03-19,OAK-18,-4,Dele,"Stair, no. 14"
+2026-03-20,BIRCH-12,-2,Iain,Library desks
+2026-03-21,OAK-18 ,-4,Dele,Alder Road kitchen
+2026-03-22,RUNNER-45,-2,Iain,Pharmacy counter
+2026-03-23,BIRCH-12,-4,Dele,School lockers
+2026-03-24,EDGE-22,-1,Iain,"Stair, no. 14"
+2026-03-25,BIRCH-18,-2,Marta,Pharmacy counter
+2026-03-26,GLUE-5,-2,Marta,Pharmacy counter
+2026-03-27,PINE-40,-6,Dele,Pharmacy counter
+2026-03-28,OAK-18,-4,Marta,School lockers
+2026-03-29,BIRCH-18,-2,Dele,Alder Road kitchen
+2026-03-30,PINE-40,-8,Dele,Window seats
+2026-03-31,PINE-40,-1,Marta,Alder Road kitchen
+2026-04-01,OIL-1,-2,Dele,Window seats
+2026-04-02,EDGE-22,-2,Dele,Library desks
+2026-04-03,HINGE-90,-8,Marta,School lockers
+2026-04-04,RUNNER-45,-2,Marta,School lockers
+2026-04-05,OIL-1,-3,Iain,Window seats
+2026-04-06,PINE-4,-6,Dele,Alder Road kitchen
+2026-04-07,PINE-45,-4,Dele,Alder Road kitchen
+2026-04-08,OAK-18,-4,Dele,Pharmacy counter
+2026-04-09,PINE-45,-5,Marta,Library desks
+2026-04-10,SCREW-35,-2,Dele,Pharmacy counter
+2026-04-11,GLUE-5,-3,Marta,School lockers
+2026-04-12,EDGE-22,-3,Dele,Alder Road kitchen
+2026-04-13,OAK-18,-4,Iain,School lockers
+2026-04-14,BIRCH-18,-1,Iain,Alder Road kitchen
+2026-04-15,BIRCH-12,-3,Marta,Window seats
+2026-04-16,OAK-18,-4,Iain,Pharmacy counter
+2026-04-17,HINGE-90,-8,Marta,Alder Road kitchen
+2026-04-18,OAK-18,-2,Dele,"Stair, no. 14"
+2026-04-19,BIRCH-12,-2,Iain,Window seats
+2026-04-20,EDGE-22,-1,Dele,Pharmacy counter
+2026-04-21,RUNNER-45,-2,Iain,Library desks
+2026-04-22,PINE-40,-2,Marta,"Stair, no. 14"
+2026-04-23,SCREW-35,-2,Iain,"Stair, no. 14"
+2026-04-24,RUNNER-45,-2,Dele,Window seats
+2026-04-25,PINE-40,-1,Iain,School lockers
+2026-04-26,HINGE-90,-8,Iain,Window seats
+2026-04-27,HINGE-90,-4,Iain,Alder Road kitchen
+2026-04-28,RUNNER-45,-2,Marta,Alder Road kitchen
+2026-04-29,BIRCH-12,-1,Iain,Library desks
+2026-04-30,BIRCH-12,-2,Marta,"Stair, no. 14"
+2026-05-01,EDGE-22,-2,Marta,Alder Road kitchen
+2026-05-02,GLUE-5,-3,Marta,Library desks
+2026-05-03,BIRCH-18,-1,Marta,Pharmacy counter
+2026-05-04,OAK-18,-3,Dele,Pharmacy counter
+2026-05-05,PINE-45,-2,Iain,Alder Road kitchen
+2026-05-06,OAK-27,-3,Marta,"Stair, no. 14"
+2026-05-07,HINGE-90,-3,Dele,Window seats
+2026-05-08,OAK-18,-3,Dele,Alder Road kitchen
+2026-05-09,HINGE-90,-9,Iain,"Stair, no. 14"
+2026-05-10,BIRCH-12,-3,Iain,Library desks
+2026-05-11,OAK-27,-1,Iain,Pharmacy counter
+2026-05-12,OIL-1,-3,Marta,"Stair, no. 14"
+2026-05-13,RUNNER-45,-2,Dele,Alder Road kitchen
+2026-05-14,GLUE-5,-2 tubs,Iain,Window seats
+2026-05-15,EDGE-22,-3,Iain,Pharmacy counter
+2026-05-16,PINE-45,-8,Iain,Pharmacy counter
+2026-05-17,HINGE-90,-9,Iain,Window seats
+2026-05-18,RUNNER-45,-4,Dele,Alder Road kitchen
+2026-05-19,PINE-40,-2,Iain,"Stair, no. 14"
+2026-05-20,GLUE-5,-2,Iain,School lockers
+2026-05-21,PINE-45,-3,Iain,Alder Road kitchen
+2026-05-22,PINE-45,-3,Iain,Alder Road kitchen
+2026-05-23,OIL-1,18,Marta,Delivery
+2026-05-24,OAK-18,30,Iain,Delivery
+2026-05-25,OAK-18,-1,Marta,Alder Road kitchen
+2026-05-26,BIRCH-12,-2,Iain,Alder Road kitchen
+2026-05-27,RUNNER-45,-2,Marta,School lockers
+2026-05-28,PINE-40,-5,Iain,School lockers
+2026-05-29,EDGE-22,15,Iain,Delivery
+2026-05-30,PINE-45,-5,Marta,"Stair, no. 14"
+2026-05-31,OIL-1,-1,Marta,Library desks
+2026-06-01,OIL-1,-3,Marta,Window seats
+2026-06-02,birch-12,-1,Iain,School lockers
+2026-06-03,OIL-1,-1,Dele,Library desks
+2026-06-04,GLUE-5,-4,Iain,Window seats
+2026-06-05,PINE-45,-3,Marta,Library desks
+2026-06-06,HINGE-90,-5,Iain,School lockers
+2026-06-07,OAK-18,-4,Iain,School lockers
+2026-06-08,HINGE-90,-4,Marta,Alder Road kitchen
+2026-06-09,OIL-1,-4,Iain,Window seats
+2026-06-10,OAK-27,-2,Dele,Alder Road kitchen
+2026-06-11,SCREW-35,-1,Dele,School lockers
+2026-06-12,EDGE-22,-3,Marta,Window seats
+2026-06-13,GLUE-5,12,Dele,Delivery
+2026-06-14,RUNNER-45,-3,Iain,"Stair, no. 14"
+2026-06-15,BIRCH-12,-3,Iain,Alder Road kitchen
+2026-06-16,RUNNER-45,-4,Iain,"Stair, no. 14"
+2026-06-16,RUNNER-45,-4,Iain,"Stair, no. 14"
+2026-06-18,OAK-18,-2,Marta,"Stair, no. 14"
+2026-06-19,SCREW-35,-3,Marta,Pharmacy counter
+2026-06-20,RUNNER-45,-1,Dele,Library desks
+2026-06-21,HINGE-90,-8,Marta,School lockers
+2026-06-22,OIL-1,-2,Dele,Pharmacy counter
+2026-06-23,SCREW-35,-2,Iain,Pharmacy counter
+2026-06-24,SCREW-35,-1,Iain,Window seats
+2026-06-25,BIRCH-12,-2,Dele,Pharmacy counter
+2026-06-26,OAK-27,20,Iain,Delivery
+2026-06-27,HINGE-90,-4,Marta,"Stair, no. 14"
+2026-06-28,BIRCH-12,-4,Marta,Library desks
+2026-06-29,GLUE-5,-4,Iain,Library desks
+2026-06-30,PINE-45,-3,Dele,Pharmacy counter
+2026-07-01,OAK-27,-4,Marta,Alder Road kitchen
+2026-07-02,PINE-45,-4,Iain,Pharmacy counter
+2026-07-03,BIRCH-12,-3,Marta,"Stair, no. 14"
+2026-07-04,PINE-40,-2,Dele,"Stair, no. 14"
+2026-07-05,OIL-1,-1,Marta,School lockers
+2026-07-06,EDGE-22,-4,Dele,Library desks
+2026-07-07,EDGE-22,-4,Iain,School lockers
+2026-07-08,HINGE-90,-4,Iain,School lockers
+2026-07-09,OAK-27,-2,Marta,Library desks
+2026-07-10,OAK-27,-1,Dele,Window seats
+2026-07-11,BIRCH-12,-2,Marta,Alder Road kitchen
+2026-07-12,OAK-27,-1,Marta,School lockers
+2026-07-13,PINE-40,-7,Dele,Library desks
+2026-07-14,PINE-40,-1,Dele,Pharmacy counter
+2026-07-15,OAK-27,-2,Marta,Pharmacy counter
+2026-07-16,HINGE-90,-5,Marta,"Stair, no. 14"
+2026-07-17,SCREW-35,-2,Dele,Window seats
+2026-07-18,RUNNER-45,-3,Marta,Library desks
+2026-07-19,EDGE-22,-3,Dele,Library desks
+2026-07-20,GLUE-5,-2,Marta,Library desks
+2026-07-21,RUNNER-45,-2,Iain,School lockers
+2026-07-22,OAK-18,-1,Iain,School lockers
+2026-07-23,HINGE-90,100,Dele,Delivery
+2026-07-24,RUNNER-45,-3,Marta,Window seats
+2026-07-25,BIRCH-12,-3,Marta,"Stair, no. 14"
+2026-07-26,GLUE-5,-1,Marta,Library desks
+2026-07-27,BIRCH-18,-4,Iain,School lockers
+2026-07-28,PINE-40,-5,Iain,Pharmacy counter
+2026-07-29,GLUE-5,-3,Dele,Alder Road kitchen
+2026-07-30,BIRCH-18,-2,Marta,Pharmacy counter
+2026-07-31,OAK-18,-4,Iain,Window seats
+2026-08-01,BIRCH-18,-4,Iain,Library desks
+2026-08-02,PINE-45,55,Iain,Delivery
+2026-08-03,RUNNER-45,-4,Iain,Library desks
+2026-08-04,PINE-45,-4,Dele,Library desks
+2026-08-05,GLUE-5,12,Marta,Delivery
+2026-08-06,EDGE-22,15,Dele,Delivery
+2026-08-07,RUNNER-45,40,Dele,Delivery
+2026-08-08,OAK-27,-4,Dele,School lockers
+2026-08-09,HINGE-90,-7,Iain,Alder Road kitchen
+2026-08-10,RUNNER-45,-1,Dele,Alder Road kitchen
+2026-08-11,EDGE-22,-4,Marta,Library desks
+2026-08-12,SCREW-35,-4,Marta,Pharmacy counter
+2026-08-13,OAK-27,-3,Marta,"Stair, no. 14"
+2026-08-14,HINGE-90,-2,Dele,Pharmacy counter
+2026-08-15,BIRCH-12,-1,Marta,Window seats
+2026-08-16,HINGE-90,-2,Iain,Window seats
+2026-08-17,BIRCH-18,-2,Dele,Alder Road kitchen
+2026-08-18,GLUE-5,-4,Marta,"Stair, no. 14"
+2026-08-19,BIRCH-12,-1,Dele,Pharmacy counter
+2026-08-20,PINE-45,-6,Marta,"Stair, no. 14"
+2026-08-21,OAK-27,-4,Marta,Pharmacy counter
+2026-08-22,SCREW-35,23,Dele,Delivery
+2026-08-23,BIRCH-18,-3,Marta,School lockers
+2026-08-24,OIL-1,-2,Dele,Library desks
+2026-08-25,BIRCH-18,-4,Marta,Alder Road kitchen
+2026-08-26,RUNNER-45,-4,Iain,School lockers
+2026-08-27,OAK-18,-4,Marta,Window seats
+2026-08-28,GLUE-5,-1,Iain,School lockers
