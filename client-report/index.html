@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A monthly marketing report for an agency's clients. Every number opens the calls and forms behind it. Businesses and data are invented.">
+<title>Client report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* A monthly report a shop owner reads in a minute. The chart picks the month, any lead count opens its rows. */
+:root{--page:#e9edf3;--sheet:#fff;--ink:#18202c;--soft:#535f70;--line:#d3dae4;--pick:#e6eefb;--link:#1a55a8;--ads:#257de0;--search:#f47230;--mail:#00b894;--hold:#7d3c00;--holdbg:#fff1dc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,ul,table{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:28px;align-items:start}
+.clients h2{font-size:16px;font-weight:600;padding:12px 12px 8px}
+.clients button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:10px 12px;min-height:44px;font-weight:600}
+.clients button:hover{background:#dde4ed}
+.clients button[aria-current=true]{background:var(--sheet)}
+.clients small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.clients small.hold{color:var(--hold)}
+.sheet{background:var(--sheet);padding:34px 38px 38px;min-width:0}
+.who{color:var(--soft);font-weight:500}
+h1{font-size:clamp(27px,3.7vw,40px);line-height:1.14;font-weight:700;letter-spacing:-.022em;text-wrap:balance;max-width:21ch;padding:6px 0 10px}
+.cost{font-size:18px;max-width:56ch;color:var(--soft)}
+.hold-note{background:var(--holdbg);color:var(--hold);padding:12px 16px;margin-top:18px;max-width:66ch}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;padding:30px 0 12px;font-size:15px;color:var(--soft)}
+.key i,td i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.plot{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr)}
+.axis{position:relative;height:220px;font-size:14px;color:var(--soft)}
+.axis span{position:absolute;right:8px;transform:translateY(50%)}
+.bars{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.grid{position:absolute;inset:0 0 auto;height:220px;pointer-events:none}
+.grid i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.bars button{position:relative;border:0;background:none;padding:0;border-radius:6px}
+.bars button:hover{background:#f2f5f9}
+.bars button[aria-pressed=true]{background:var(--pick)}
+.col{height:220px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.col i{width:min(24px,62%);flex:none}
+.col i:first-child{border-radius:4px 4px 0 0}
+.bars em{display:block;font-style:normal;font-size:14px;color:var(--soft);padding:7px 0 8px}
+.bars [aria-pressed=true] em{color:var(--ink);font-weight:600}
+.gapmark{color:var(--hold);font-weight:600;font-size:15px;line-height:1.2}
+.tip{position:absolute;z-index:2;bottom:calc(100% - 26px);background:var(--ink);color:#fff;border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.45;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.tip b{display:block}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--soft);font-size:15px}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td button{border:0;background:none;padding:6px 10px;margin:-6px -10px;border-radius:6px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+td button:hover,td button[aria-expanded=true]{background:var(--pick)}
+tfoot td{font-weight:600;border-bottom:0}
+.rows{padding-top:26px}
+.rows h2,.from h2{font-size:19px;font-weight:700;padding-bottom:8px}
+.rows ul{columns:3 210px;column-gap:28px}
+.rows li{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.rows li span:first-child{flex:0 0 3.6em;color:var(--soft)}
+.rows li.again{color:var(--soft)}.rows li.again span:nth-child(2){text-decoration:line-through}
+.from{padding-top:34px}
+.from li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;padding:8px 0;border-top:1px solid var(--line)}
+.from b{font-weight:600}.from .bad{color:var(--hold);font-weight:600}
+footer{grid-column:2;color:var(--soft);max-width:70ch;display:grid;gap:8px}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding:16px 0 40px;gap:14px}.clients{padding:0 8px}.sheet{padding:26px 18px 30px}footer{grid-column:1;padding:8px 18px 0}.bars em{font-size:13px}.from li{grid-template-columns:minmax(0,1fr);gap:0}th,td{padding-inline:8px}th:nth-child(3),td:nth-child(3){display:none}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="clients" aria-label="Clients"><h2>Clients</h2><ul id="clients"></ul></nav>
+<main class="sheet">
+<p class="who" id="who"></p>
+<h1 id="head" aria-live="polite"></h1>
+<p class="cost" id="cost"></p>
+<p class="hold-note" id="hold" hidden></p>
+<div class="key" id="key"></div>
+<div class="plot"><div class="axis" id="axis" aria-hidden="true"></div><div class="bars" id="bars" role="group" aria-label="Leads per month. Pick a month."></div></div>
+<div class="scroll"><table><thead><tr><th scope="col">Where they came from</th><th scope="col">Leads</th><th scope="col">Month before</th><th scope="col">Spent</th><th scope="col">Per lead</th></tr></thead><tbody id="body"></tbody><tfoot id="foot"></tfoot></table></div>
+<section class="rows" id="rows" hidden><h2 id="rowsHead"></h2><ul id="rowList"></ul></section>
+<section class="from"><h2>Where the numbers come from</h2><ul id="from"></ul></section>
+</main>
+<footer>
+<p>The businesses and the data are invented, and nothing is connected to a real account. It runs in your browser.</p>
+<p>In a real one, call tracking, website forms and ad accounts would each be copied in every night, and the page would count from those copies.</p>
+<p>Built by João Victor Maynard. <a href="https://github.com/jvictormaynard/demos/tree/main/client-report">Code</a>, <a href="../">more demos</a></p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const name = (m, o) => new Date(m + "-15T12:00:00Z").toLocaleString("en-US", { timeZone: "UTC", ...o });
+const day = (d) => new Date(d + "T12:00:00Z").toLocaleString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+const DATA = Object.fromEntries(CLIENTS.map((c) => [c.id, build(c)]));
+const LAST = MONTHS.length - 1;
+let client = CLIENTS[0], at = LAST, open = null;
+
+function headline(r, prev) {
+  const m = name(r.month, { month: "long" });
+  if (r.missing) return `At least ${r.total} leads in ${m}`;
+  if (!prev || prev.missing) return `${r.total} leads in ${m}`;
+  const d = r.total - prev.total, p = name(prev.month, { month: "long" });
+  return `${r.total} leads in ${m}, ${d === 0 ? "the same as" : `${Math.abs(d)} ${d > 0 ? "more" : "fewer"} than`} ${p}`;
+}
+function render() {
+  const all = MONTHS.map((m) => report(client, DATA[client.id], m)), r = all[at], prev = all[at - 1];
+  $("clients").innerHTML = CLIENTS.map((c) => {
+    const hold = report(c, DATA[c.id], MONTHS[LAST]).missing;
+    return `<li><button type="button" data-client="${c.id}"${c === client ? ' aria-current="true"' : ""}>${c.name}<small${hold ? ' class="hold"' : ""}>${hold ? "On hold, calls missing" : "November is ready"}</small></button></li>`;
+  }).join("");
+  $("who").textContent = client.name;
+  $("head").textContent = headline(r, prev);
+  const ads = r.lines.find((l) => l.id === "ads"), spent = r.lines.reduce((n, l) => n + (l.cost || 0), 0);
+  $("cost").textContent = r.missing
+    ? `${usd(spent)} was spent. The cost per lead stays empty until the missing calls are sorted out.`
+    : `${usd(spent)} was spent. Google Ads brought ${ads.leads} of them at ${usd(ads.each)} each.`;
+  $("hold").hidden = !r.missing;
+  if (r.missing) $("hold").textContent = `Call tracking sent nothing from ${day(client.gap.from)} to ${day(client.gap.to)}. That isn't zero calls, so this report waits for someone to check the connection.`;
+  $("key").innerHTML = r.lines.map((l) => `<span><i style="background:var(--${l.id})"></i>${l.name}</span>`).join("");
+
+  const top = Math.ceil(Math.max(...all.map((x) => x.total)) / 10) * 10, step = top > 30 ? 20 : 10, ticks = [];
+  for (let t = 0; t <= top; t += step) ticks.push(t);
+  $("axis").innerHTML = ticks.map((t) => `<span style="bottom:${(t / top) * 100}%">${t}</span>`).join("");
+  $("bars").innerHTML = `<div class="grid">${ticks.map((t) => `<i style="bottom:${(t / top) * 100}%"></i>`).join("")}</div>` + all.map((x, i) =>
+    `<button type="button" data-month="${i}" aria-pressed="${i === at}" aria-label="${name(x.month, { month: "long", year: "numeric" })}: ${x.missing ? "at least " : ""}${x.total} leads"><span class="col">${x.missing ? '<span class="gapmark" title="Calls missing">?</span>' : ""}${[...x.lines].reverse().map((l) => `<i style="height:${(l.leads / top) * 212}px;background:var(--${l.id})"></i>`).join("")}</span><em>${name(x.month, { month: innerWidth < 560 ? "narrow" : "short" })}</em></button>`).join("");
+
+  $("body").innerHTML = r.lines.map((l) => `<tr><td><i style="background:var(--${l.id})"></i>${l.name}</td><td><button type="button" data-open="${l.id}" aria-expanded="${open === l.id}" aria-label="${l.leads} leads from ${l.name}, show them">${l.leads}</button></td><td>${prev ? prev.lines.find((p) => p.id === l.id).leads : "–"}</td><td>${l.cost === null ? "–" : usd(l.cost)}</td><td>${l.each === null ? "–" : usd(l.each)}</td></tr>`).join("");
+  $("foot").innerHTML = `<tr><td>Total</td><td>${r.total}</td><td>${prev ? prev.total : "–"}</td><td>${usd(spent)}</td><td></td></tr>`;
+
+  $("rows").hidden = !open;
+  if (open) {
+    const c = CHANNELS.find((x) => x.id === open), list = r.rows.filter((l) => l.channel === open), again = list.filter((l) => l.repeat).length;
+    $("rowsHead").textContent = `${list.length - again} leads from ${c.name}` + (again ? `, ${again} repeat ${again === 1 ? "call" : "calls"} not counted` : "");
+    $("rowList").innerHTML = list.map((l) => `<li class="${l.repeat ? "again" : ""}"><span>${day(l.date)}</span><span>${l.type === "Call" ? `Call from ...${l.person}` : "Website form"}</span></li>`).join("");
+  }
+  const calls = r.rows.filter((l) => l.type === "Call").length;
+  $("from").innerHTML = [
+    ["Call tracking", r.missing ? `<span class="bad">Nothing from ${day(client.gap.from)} to ${day(client.gap.to)}</span>` : `${calls} calls. ${r.repeats ? `${r.repeats} came from a number that had called in the last 30 days, so ${r.repeats === 1 ? "it isn't" : "they aren't"} counted again.` : "No repeat callers."}`],
+    ["Website forms", `${r.rows.length - calls} forms sent`],
+    ["Google Ads", `${usd(ads.cost)} spent`],
+    ...(client.base.mail ? [["Direct mail", `${usd(r.lines.find((l) => l.id === "mail").cost)} for printing and postage. Leads are calls to the number on the card and forms from its web address.`]] : []),
+  ].map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("");
+}
+function tip(b) {
+  document.querySelector(".tip")?.remove();
+  if (!b) return;
+  const x = report(client, DATA[client.id], MONTHS[+b.dataset.month]), t = document.createElement("div");
+  t.className = "tip"; t.setAttribute("aria-hidden", "true");
+  t.innerHTML = `<b>${name(x.month, { month: "long", year: "numeric" })}: ${x.missing ? "at least " : ""}${x.total}</b>` + x.lines.map((l) => `${l.name} ${l.leads}`).join("<br>");
+  $("bars").append(t);
+  const half = t.offsetWidth / 2, mid = b.offsetLeft + b.offsetWidth / 2;
+  t.style.left = Math.min(Math.max(mid, half), $("bars").offsetWidth - half) + "px";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  let again;
+  if (b.dataset.client) { client = CLIENTS.find((c) => c.id === b.dataset.client); at = LAST; open = null; again = `[data-client="${client.id}"]`; }
+  else if (b.dataset.month) { at = +b.dataset.month; again = `[data-month="${at}"]`; }
+  else { open = open === b.dataset.open ? null : b.dataset.open; again = `[data-open="${b.dataset.open}"]`; }
+  render(); document.querySelector(again).focus({ preventScroll: true });
+});
+$("bars").addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") tip(e.target.closest("[data-month]")); });
+$("bars").addEventListener("pointerleave", () => tip(null));
+render();
+</script>
+</body>
+</html>
