@@ -1,0 +1,35 @@
+/* A studio's light table: drafts are paper sheets on a cool grey-green top, one red pencil for what needs a person. */
+:root{--top:#e3e8e6;--paper:#fff;--ink:#1c2826;--soft:#54635f;--line:#b9c4c0;--deep:#1f4d46;--pencil:#a8321e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--top);color:var(--ink);font:400 17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1,h2,p,blockquote{margin:0}
+main{max-width:1000px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;line-height:1.25}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--deep);background:var(--deep);color:#fff;padding:9px 18px}
+button:hover{background:#17403a}
+button:disabled{opacity:.6;cursor:default}
+button.quiet{background:transparent;color:var(--deep)}button.quiet:hover{background:#d3dcd9}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.who{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 12px}
+.who button{background:transparent;border-color:var(--line);color:var(--ink);text-align:left;line-height:1.25;padding:9px 16px}
+.who button:hover{border-color:var(--deep)}
+.who button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.who small{display:block;font-weight:400;font-size:15px}
+section{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;padding:36px 0;border-top:1px solid var(--line)}
+section>div{min-width:0}
+.sheet{align-self:start;background:var(--paper);min-height:230px;padding:36px 32px;display:flex;align-items:center;box-shadow:0 1px 2px #1c282626,0 8px 20px #1c28261a}
+.sheet p{font:400 clamp(21px,2.7vw,28px)/1.35 Georgia,"Iowan Old Style",serif;white-space:pre-line;overflow-wrap:anywhere}
+.meta{color:var(--soft)}
+.st{font-weight:600}.wait,.change{color:var(--pencil)}.ok{color:var(--deep)}
+blockquote{padding:8px 0 0;font-family:Georgia,serif;font-size:18px}
+blockquote::before{content:"\201C"}blockquote::after{content:"\201D"}
+.answer{display:grid;gap:8px;padding-top:16px}
+.answer label{font-weight:600}
+textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border:1px solid #7d8c88;border-radius:6px;background:#fff;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+[role=alert]{color:var(--pencil);font-weight:600}[role=alert]:empty{display:none}
+details{padding-top:18px}summary{cursor:pointer;color:var(--deep);font-weight:600;min-height:32px}
+.old{padding:8px 0}.was{white-space:pre-line;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:16px}
+@media (max-width:720px){main{padding:28px 18px 48px}section{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 0}.sheet{min-height:0;padding:28px 22px}}

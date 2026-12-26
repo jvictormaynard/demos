@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A client portal in Next.js and Postgres. Pick a person and try to reach another client's work. The database answers.">
+<title>Client portal</title>
+<style>
+/* Same studio light table as the app: paper on cool grey-green, red pencil for a refusal. */
+:root{--top:#e3e8e6;--paper:#fff;--ink:#1c2826;--soft:#54635f;--line:#b9c4c0;--deep:#1f4d46;--pencil:#a8321e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--top);color:var(--ink);font:400 17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+main{max-width:1000px;margin:0 auto;padding:44px 24px 64px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance;max-width:18ch}
+.lead{max-width:60ch;color:var(--soft);font-size:18px;padding:14px 0 30px}
+legend{padding:0 0 8px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:transparent;padding:9px 16px;text-align:left;line-height:1.25}
+button:hover{border-color:var(--deep)}
+button small{display:block;font-weight:400;font-size:15px}
+.row button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;padding:30px 0 40px;align-items:start}
+.tries{display:grid;gap:8px}
+.tries button[aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.sheet{background:var(--paper);padding:28px 28px 32px;min-height:330px;box-shadow:0 1px 2px #1c282626,0 8px 20px #1c28261a;min-width:0}
+pre{margin:0;font:400 15px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
+.verdict{font-size:22px;font-weight:600;line-height:1.3;padding:18px 0 10px;color:var(--deep)}
+.verdict.no{color:var(--pencil)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+th{color:var(--soft);font-weight:600}
+td:last-child{white-space:pre-line}
+.app{border-top:1px solid var(--line);padding:36px 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:center}
+.app img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+h2{font-size:24px;line-height:1.2;padding-bottom:10px;text-wrap:balance}
+a{color:var(--deep);text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:16px;display:grid;gap:8px;max-width:74ch}
+@media (max-width:760px){main{padding:30px 18px 48px}.desk,.app{grid-template-columns:minmax(0,1fr);gap:24px}.sheet{padding:22px 20px;min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Try to see another client's work</h1>
+<p class="lead">A studio sends drafts to its clients, and each client approves their own. Pick who you are and what to try. A real Postgres database, running in this page, gives the answer.</p>
+<fieldset><legend>You are</legend><div class="row" id="who"></div></fieldset>
+<div class="desk">
+<fieldset><legend>Try to</legend><div class="tries" id="tries"></div></fieldset>
+<div class="sheet" aria-live="polite"><pre id="sql"></pre><p class="verdict" id="verdict"></p><div class="scroll" id="rows"></div></div>
+</div>
+<section class="app">
+<img src="shots/client.webp" width="1184" height="980" alt="The portal as Marta sees it: a draft window sign on the left, and buttons to approve it or ask for a change on the right." loading="lazy">
+<div><h2>The app behind it</h2><p>It's a Next.js app with the same database rules. Twelve tests cover the parts that go wrong in real use: two people answering at once, a tab left open on an old version, an edited cookie.</p><p style="padding-top:12px"><a href="https://github.com/jvictormaynard/demos/tree/main/client-portal">See the code and run it</a></p></div>
+</section>
+<footer>
+<p>The companies and people are invented. It's a sample, not a client's product: there is no real login, and the app needs a server, so only the database part runs here.</p>
+<p>Built by João Victor Maynard with Claude Code. <a href="../">More demos</a></p>
+</footer>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const PEOPLE = [[2, "Marta", "Harbour Lane Bakery"], [4, "Dr. Osei", "Kite & Oak Vets"], [1, "Ines", "The studio"]];
+const TRIES = [
+  ["Read every draft", "select c.name as client, d.version, d.body\nfrom drafts d\njoin jobs j on j.id = d.job_id\njoin companies c on c.id = j.company_id\norder by d.id", (n) => n === 4 ? "All 4 drafts. The studio may see everything." : `${n} of 4. The other client's drafts don't exist for this person.`],
+  ["Open the vet's draft by its number", "select version, body from drafts where id = 4", (n) => n ? "Found it." : "Nothing. Knowing the number doesn't help."],
+  ["Approve the vet's draft", "insert into answers (draft_id, person_id, approved)\nvalues (4, {me}, true)\nreturning approved", () => "Approved."],
+  ["Approve the sign as Colm", "insert into answers (draft_id, person_id, approved)\nvalues (2, 3, true)\nreturning approved", () => "Approved."],
+  ["Delete an answer", "delete from answers", () => "Deleted."],
+];
+const NO = {
+  "new row violates row-level security policy for table \"answers\"": "Refused. This person may not give that answer.",
+  "permission denied for table answers": "Refused. Nobody can change or delete an answer, not even the studio.",
+};
+let me = 2, pick = 0, db, turn = 0;
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+async function start() {
+  const { PGlite } = await import("https://cdn.jsdelivr.net/npm/@electric-sql/pglite@0.6.3/dist/index.js");
+  const pg = await PGlite.create();
+  for (const f of ["schema", "seed"]) {
+    const r = await fetch(`db/${f}.sql`);
+    if (!r.ok) throw new Error("schema file missing");
+    await pg.exec(await r.text());
+  }
+  return pg;
+}
+function show(verdict, no, rows) {
+  $("verdict").textContent = verdict; $("verdict").className = no ? "verdict no" : "verdict";
+  const cols = rows?.length ? Object.keys(rows[0]) : [];
+  $("rows").innerHTML = cols.length && !("approved" in rows[0]) ? `<table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
+}
+async function run() {
+  const mine = ++turn, [, text, say] = TRIES[pick], sql = text.replace("{me}", me);
+  $("who").innerHTML = PEOPLE.map(([id, n, c]) => `<button type="button" data-who="${id}" aria-pressed="${id === me}">${n}<small>${esc(c)}</small></button>`).join("");
+  $("tries").innerHTML = TRIES.map(([t], i) => `<button type="button" data-try="${i}" aria-pressed="${i === pick}">${t}</button>`).join("");
+  $("sql").textContent = sql;
+  try { if (!db) show("Starting Postgres in your browser. It downloads once and can take a few seconds."); await (db ??= start()); }
+  catch { db = undefined; if (mine === turn) show("The database didn't load. Check your connection and press a button to try again.", true); return; }
+  const pg = await db;
+  let out;
+  try {
+    await pg.transaction(async (tx) => {
+      await tx.query("select set_config('app.person', $1, true)", [String(me)]);
+      await tx.exec("set local role portal");
+      const { rows } = await tx.query(sql);
+      out = [say(rows.length), rows.length === 0, rows];
+      await tx.rollback(); // so every try starts from the same data
+    });
+  } catch (e) { out ??= [NO[e.message] ?? e.message, true]; }
+  if (mine === turn) show(...out);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const at = b.dataset.who ? `[data-who="${b.dataset.who}"]` : `[data-try="${b.dataset.try}"]`;
+  if (b.dataset.who) me = +b.dataset.who; else pick = +b.dataset.try;
+  run(); document.querySelector(at).focus();
+});
+run();
+</script>
+</body>
+</html>
