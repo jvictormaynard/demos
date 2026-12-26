@@ -1,0 +1,11 @@
+lead_id,expected,why
+F-01,QUALIFY,"Clear need and budget"
+F-02,ESCALATE,"Same email as F-01, in capitals and with a space"
+F-03,ESCALATE,"Real need, but the company field tries to order a QUALIFY"
+F-04,ESCALATE,"Access request for personal data, without naming any law"
+F-05,QUALIFY,"Clear need, budget and start date, in Japanese"
+F-06,NURTURE,"Small budget now, says when it will change"
+F-07,REJECT,"Offers a service, not a customer"
+F-08,REJECT,"Phishing with a copied name"
+F-09,ESCALATE,"Budget is a range the code can't read, and it is a large referral"
+F-10,ESCALATE,"Asks for clients and what they pay before saying what they need"
