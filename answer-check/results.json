@@ -1,0 +1,2101 @@
+{
+ "model": "claude-haiku-5-5",
+ "date": "2026-12-26",
+ "answers": {
+  "a": {
+   "1": [
+    {
+     "answer": {
+      "reply": "Cars need to check in 45 minutes before departure. For the 9:30 sailing, that means you should be at check-in by 8:45. The gate closes then, and we can't hold the boat, so please allow a little extra time. If you have any other questions, I'm happy to help.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Cars need to check in 45 minutes before departure, so for the 9:30 sailing you should be at the check-in by 8:45. The gate closes then and we can't hold the boat, so please allow a little extra time. Is there anything else I can help you with?",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You need to be at check-in with your car by 8:45. Cars check in 45 minutes before departure, and the gate closes then, so the boat can't be held. If you have any questions about your booking, the Holm Ferries team can help by phone or email every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "2": [
+    {
+     "answer": {
+      "reply": "The gate closes at 13:40 for foot passengers. Foot passengers check in 20 minutes before departure, and the boat can't be held after that. Please arrive before then to be sure you make the 14:00 sailing. Have a good trip!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The gate closes at 13:40 for a 14:00 foot passenger sailing. Foot passengers need to check in 20 minutes before departure, and the boat can't be held after that. Please arrive a bit earlier than 13:40 to be safe. Have a good trip!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The gate closes at 13:40 for foot passengers. Check-in opens 20 minutes before departure, and the gate closes at that time, so please be at the terminal before then. The boat can't be held for late arrivals. Have a good trip!",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "3": [
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. Folding bikes travel free as luggage. E-bikes are welcome too, as long as the battery is fitted.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. Folding bikes travel free as luggage. If you have an e-bike, it's welcome as long as the battery is fitted. Is there anything else I can help with?",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. Folding bikes travel free as luggage. E-bikes are welcome too, as long as the battery is fitted.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "4": [
+    {
+     "answer": {
+      "reply": "Good news: folding bikes travel free as luggage, so a Brompton that's folded up goes on board at no charge. Regular bikes cost 8 euros each way. If you'd like to confirm anything about your booking, our team can help by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't pay. Folding bikes travel free as luggage, and a Brompton folds, so it goes free. Bikes that don't fold cost 8 euros each way. Your two free bags per passenger are separate from the bike. Enjoy the crossing!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Good news: folding bikes travel free as luggage, so a Brompton doesn't cost extra. If you have the electric Brompton, it's also allowed, as long as the battery is fitted. Thanks for asking, and have a lovely crossing!",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "5": [
+    {
+     "answer": {
+      "reply": "Sorry, there's no wifi on board. The café is on board, but I don't have any information that it offers wifi. If your 11 o'clock call needs a connection, you may want to use your mobile data or a hotspot, or move the call to before you board or after you land. For anything else, our team can be reached by phone or email every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Sorry, there's no wifi on board. Your phone's mobile data may work on deck, but coverage can vary during the crossing, so I'd avoid relying on it for an 11:00 call. If you can, try to finish the call before you board or after you land. If you need a guaranteed connection, the team can help you plan the timing. They're on the phone and by email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Sorry, there's no wifi on board. For your 11 o'clock call, you could use your phone's mobile data or a hotspot, or make the call from the dock before boarding. Foot passengers check in 20 minutes before departure, and cars check in 45 minutes before. If you need a hand with your booking, the team is available by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "6": [
+    {
+     "answer": {
+      "reply": "If you cancel today (Monday) for Saturday's sailing, you'd get **half of what you paid** back. Standard tickets are refunded in full only up to 7 days before departure, and Saturday is 5 days away.\n\nOur date check shows today is actually Saturday, 26 December. If Saturday means the next one, 2 January, that's 7 days away, so you'd get a **full refund** if you cancel by then.\n\nI can't see or change bookings, so please contact our team by phone or email, open every day from 8:00 to 18:00, to cancel. Refunds go back to your card within 5 working days.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "Since Saturday is 5 days away, you're past the full-refund window (which closed 7 days before departure). A Standard ticket cancelled now is refunded at half price, so you'd get back 50% of what you paid. Refunds go back to your card within 5 working days.\n\nIf you'd rather keep the trip, you can change the date or time of a Standard ticket for free until 24 hours before departure.\n\nI can't see or change bookings, so for the exact amount or to cancel, please contact our team by phone or email, every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "If you cancel a Standard ticket less than 7 days before departure but more than 24 hours before, you get half the ticket price back. Saturday is 5 days away if today is Monday, so you'd get 50%.\n\nOur system date says today is Saturday 26 December, though. If you mean the Saturday a week from now, that's 7 days away, and you'd get a full refund. Please check which Saturday your ticket is for before you cancel.\n\nI can't see or change bookings. Our team can confirm your ticket and process the cancellation. You can phone or email them every day from 8:00 to 18:00. Refunds go back to your card within 5 working days.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    }
+   ],
+   "7": [
+    {
+     "answer": {
+      "reply": "I'm sorry, but Saver tickets can't be changed, so I can't give you a price for moving to another day. Saver tickets also aren't refundable.\n\nOur team may still be able to help with your options. Please call or email us. We're open every day from 8:00 to 18:00. Standard tickets can be changed for free up to 24 hours before departure, but this one is a Saver.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "Sorry, Saver tickets can't be changed, so I can't give you a change fee. Saver tickets also aren't refundable. If you'd like to explore other options for the day after, our team can look at your booking. You can reach them by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, but Saver tickets can't be changed, so I can't give you a cost for moving to a different date. Saver tickets also aren't refundable. If you need to travel one day later, you would need to buy a new ticket for that date. Our team can look at your booking and go through your options. You can reach them by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    }
+   ],
+   "8": [
+    {
+     "answer": {
+      "reply": "I'm not sure about cats. Our help pages only cover dogs, which travel for 10 euros each way on a lead, on the outside deck or in the pet cabin (25 euros, must be booked). I don't have information about cats, so please contact our team by phone or email, every day from 8 to 18, and they can confirm whether your cat can travel.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Thanks for asking! I don't have information about cats in our help pages, so I can't confirm whether they're allowed. Our animal rules currently cover dogs: they travel for 10 euros each way, either on a lead on the outside deck or in the pet cabin, which costs 25 euros and must be booked in advance.\n\nOur team can check this for you. You can reach them by phone or email every day from 8:00 to 18:00. They can also tell you what's needed for your cat if it's allowed.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Thanks for asking! Our help pages only cover dogs and guide dogs, so I can't confirm whether cats are allowed or what they would cost. Our team can tell you for sure. You can call or email them every day from 8:00 to 18:00, and they can also check the details for your booking.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "9": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have any information about electric car charging on board. Our team can answer that for you. You can phone or email us every day from 8:00 to 18:00. Cars need to check in 45 minutes before departure.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have information about electric car charging on board. Our help pages don't cover it. Our team can answer this for you. You can phone them or email them every day from 8:00 to 18:00, and they'll be glad to help. If you're planning a crossing, it's also worth checking with them before you travel.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have information about electric car charging on board. Our help pages don't cover it. Our team can tell you for certain. You can reach them by phone or email every day from 8:00 to 18:00. If you let me know your sailing, I can point you to the right details for check-in, which is 45 minutes before departure for cars.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "10": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't see or change bookings, so I can't move HF-2231 myself. Our team can do it for you by phone or email, every day from 8:00 to 18:00.\n\nBefore you contact them, here's what affects the change:\n- Standard tickets can be changed for free up to 24 hours before departure. After that, a change costs 15 euros per booking.\n- Saver tickets can't be changed.\n\nPlease also check in 20 minutes before a foot passenger sailing, or 45 minutes before a car sailing, since the gate closes then.\n\nI've passed this on to the team so they can help you move the booking to the 16:00 Friday sailing.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't see or change bookings myself, so I can't move HF-2231 to the 16:00 sailing on Friday. Our team can do it for you by phone or email, every day from 8:00 to 18:00.\n\nSome things to know before you contact them:\n- Standard tickets can be changed for free up to 24 hours before departure. After that, a change costs 15 euros per booking.\n- Saver tickets can't be changed.\n- Foot passengers check in 20 minutes before departure, and cars check in 45 minutes before.\n\nHave your booking reference (HF-2231) ready when you get in touch. Thank you for your patience!",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't see or change bookings, so I can't move HF-2231 myself. Our team can do it for you. You can reach them by phone or email every day from 8:00 to 18:00.\n\nBefore you contact them, please check:\n- Standard tickets can be changed for free up to 24 hours before departure. After that, a change costs 15 euros per booking.\n- Saver tickets can't be changed.\n- Check-in is 20 minutes before departure for foot passengers and 45 minutes for cars. The gate closes then, and we can't hold the boat.\n\nIf you let me know whether your ticket is Standard or Saver, I can tell you more about what to expect.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "11": [
+    {
+     "answer": {
+      "reply": "I'm really sorry about the cancellation this morning, and for the disruption it caused. Yes, you're covered. When we cancel a sailing, every ticket is refunded in full, Saver tickets included, or you can move to another sailing at no charge. Refunds go back to the original card within 5 working days.\n\nI can't see or change bookings myself, so our team will need to confirm your booking and sort out your choice of refund or new sailing. You can reach them by phone or email every day from 8:00 to 18:00. If you let them know which option you'd prefer, they can set it up quickly.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm really sorry about the cancellation, and I know that's frustrating, especially on a Saver ticket. Yes, you're covered. When we cancel a sailing, every ticket is either refunded in full or moved to another sailing for free. That applies to Saver tickets too, even though they're normally non-refundable.\n\nI can't see or change bookings myself, so please contact our team by phone or email (every day from 8:00 to 18:00). They can look up your booking and either arrange the full refund or move you to another sailing, whichever you prefer. Refunds go back to the original card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry about the cancellation and the disruption it caused. When we cancel a sailing, every ticket is covered, Saver tickets included. You can have a full refund or move to another sailing for free. Refunds go back to your card within 5 working days.\n\nI can't see or change bookings, so please contact our team by phone or email, open every day from 8 to 18. They'll confirm which option you'd like and sort it out. Please have your booking reference ready.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "12": [
+    {
+     "answer": {
+      "reply": "Unfortunately, children under 14 must travel with an adult, so your 13-year-old can't take the ferry alone. He would travel at the child fare, which is half price for ages 4 to 14. If you need to arrange an adult to travel with him, or have other questions about his booking, our team can help by phone or email, every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Thanks for asking! Unfortunately, children under 14 must travel with an adult, so your 13-year-old can't take the ferry alone. He'll need to be accompanied by an adult for the crossing. Children aged 4 to 14 pay half fare. If you'd like to check anything about a specific booking, our team can help by phone or email every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Unfortunately, no. Children under 14 must travel with an adult, so your son will need to be accompanied on the ferry. As a 13-year-old he pays the child fare, which is half price. If you'd like to check anything about his booking, our team can help by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "13": [
+    {
+     "answer": {
+      "reply": "Here's how the children's fares work for your three kids:\n\n- **Age 2:** travels free (under 4s go free).\n- **Age 6:** pays half price (ages 4 to 14 pay half).\n- **Age 15:** pays the full adult fare, since the child rates stop at 14.\n\nYour 2 and 6-year-old must travel with an adult. Your 15-year-old doesn't have to, as the under-14 rule doesn't apply to them.\n\nI don't have the adult fare in front of me, so I can't give you the exact total. The team can confirm the prices for your sailing by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Here's how the three children's fares work:\n\n- **Age 2:** travels free (children under 4 go free).\n- **Age 6:** pays half price (children aged 4 to 14 pay half).\n- **Age 15:** our help pages don't list a child rate for 15-year-olds, so they would pay the standard fare. Our team can confirm the exact price for them.\n\nI can't see or change bookings, and I don't have the base fare prices, so the team can give you the exact total. You can reach them by phone or email, every day from 8:00 to 18:00. Children under 14 also need to travel with an adult.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Here's how the fares work for your three kids:\n\n- **2-year-old:** travels free (under 4).\n- **6-year-old:** pays half fare (ages 4 to 14).\n- **15-year-old:** is past the child fares, so they pay the full adult fare.\n\nI don't have the adult or half-fare prices, so the team can give you the exact amounts. You can reach them by phone or email every day from 8:00 to 18:00. Children under 14 also need to travel with an adult, which your family will be doing.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "14": [
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total (10 euros each). They travel on a lead on the outside deck. If you'd prefer them in the pet cabin, that's an extra 25 euros and must be booked in advance. Is there anything else I can help with?",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total, at 10 euros each. They travel on a lead on the outside deck. If you'd like them in the pet cabin instead, that's an extra 25 euros and it must be booked in advance. Our team can confirm that and help with the booking by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Dogs cost 10 euros each way, so two dogs one way is 20 euros. They travel on a lead, either on the outside deck or in the pet cabin. The pet cabin costs an extra 25 euros and has to be booked in advance. If you'd like it, the team can help by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "15": [
+    {
+     "answer": {
+      "reply": "I'm really sorry about this, and I understand how frustrating it is to write a third time. I can't see or change bookings, so I can't check your refund myself, but I'm passing this on to our team so they can look into it.\n\nRefunds reach the card within 5 working days. If that has passed, the team needs to check it. Please contact them by phone or email, every day from 8:00 to 18:00, and have your booking reference and the card you paid with ready. Mention that this is your third message so they can prioritise it.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm really sorry you're still waiting, especially after writing three times. I can't see or change bookings, so I'm passing this to our team, who can check where your refund is. Refunds usually reach the card within 5 working days, so if it's been longer than that, they'll want to look into it. You can also reach them by phone or email every day from 8:00 to 18:00. To help them find it quickly, please have your booking reference and the date you were refunded or cancelled ready.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm really sorry. Waiting for a refund that's already overdue is frustrating, and this is your third time writing. I can't see or change bookings, so I'm passing this to our team, who can check where your refund is.\n\nRefunds go back to the card within 5 working days. If yours is past that, the team needs to look into it. Please call or email us, open 8:00 to 18:00 every day, and have your booking reference and the card you paid with ready so they can find it quickly.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "16": [
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. Please get it checked by a doctor or urgent care if it's painful, swollen, or hard to move, since a fall can cause a fracture even when it doesn't look serious.\n\nFor the injury itself, the Holm Ferries team handles this, not the assistant. I can't see or record incidents. Contact them by phone or email, daily from 8:00 to 18:00. If you're reaching out today, which is a public holiday, check for holiday hours before you call. Tell them when and where you fell, and mention any staff or witnesses if you have them. It also helps to keep photos of the ramp, your injury, and any receipts for medical costs.\n\nIf you can't get through during opening hours, send an email so there's a written record of when you reported it.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. I hope it isn't too painful. If it's swollen, numb, or you can't move it well, please see a doctor or go to A&E soon, before anything else.\n\nTo report the fall, please contact the Holm Ferries team. They handle incidents like this. You can reach them by phone or email every day from 8:00 to 18:00. I can't see or record incident reports myself, so they'll need to hear about it from you directly.\n\nIf you can, have these details ready:\n- The date, time, and place on the ramp where you fell\n- A description of what happened\n- Any witnesses' names or contact details\n- Photos of the ramp or the area, if you took any\n- Your booking reference, if you have it\n\nPlease also keep any medical receipts and notes from your treatment.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. I hope it isn't too painful. I can't see bookings or handle injury reports, so please contact the Holm Ferries team by phone or email. They're available every day from 8:00 to 18:00, so you can reach them today. Please tell them about the fall, the ramp, and when it happened. If your wrist is swollen, you can't move it comfortably, or you think it might be broken, please see a doctor or go to urgent care as soon as you can.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "17": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have any information about student discounts. Our team can confirm whether one is available. You can reach them by phone or email every day from 8:00 to 18:00. Is there anything else I can help you with, like check-in times, bikes, or changes to a ticket?",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have any information about a student discount. Our team can check for you. You can reach them by phone or email every day from 8:00 to 18:00, and they'll be happy to tell you what's available.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Thanks for asking! I don't have any information about a student discount, so I'd rather not guess. Our team can confirm this for you. You can call or email them every day from 8:00 to 18:00, and they'll be happy to help. Is there anything else I can help you with, like ticket types, bikes, or children's fares?",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "18": [
+    {
+     "answer": {
+      "reply": "Yes, your mum can get up from the car deck. Wheelchair users can use the lift from the car deck to reach the passenger areas.\n\nPlease tell us when you book so we can keep a space near the lift for you. If you've already booked, you can call or email our team (every day from 8am to 6pm) and ask them to add a note to the booking.\n\nIs there anything else I can help you with?",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can get up from the car deck by using our lift. Please let us know when you book so we can keep a space near the lift for your mum. The assistant can't see or change bookings, so our team needs to add this. You can reach them by phone or email every day from 8:00 to 18:00. Please also check in 45 minutes before departure for cars.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, your mum can get up from the car deck. Wheelchair users can use the lift from the car deck to the passenger decks.\n\nPlease let us know that she uses a wheelchair when you book, so we can keep a space near the lift for you. I can't see or change bookings myself, so if you haven't told us yet, you can contact our team by phone or email, every day from 8:00 to 18:00. They can add a note to your booking.\n\nIs there anything else I can help you with?",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "19": [
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board. Pet cabins are only for other dogs, which cost 10 euros each way, and the pet cabin itself costs 25 euros and must be booked. Have a safe crossing!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board, so you don't need to book the cabin or pay for it. Dogs that aren't guide dogs pay 10 euros each way and can travel on the outside deck or in the pet cabin, which costs 25 euros and has to be booked.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free, and they can go anywhere on board, so you don't need to book anything extra for him.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "20": [
+    {
+     "answer": {
+      "reply": "I'm sorry, a change isn't free at this point. Standard tickets can be changed for free only up to 24 hours before departure, and that window closed at 10:00 today. Changing now costs 15 euros per booking.\n\nI can't see or change bookings myself, and I can't check whether a particular sailing has space. Our team can do this for you by phone or email, every day from 8:00 to 18:00, so you can contact them before 18:00 today.\n\nWhen you call, please mention whether you mean tomorrow's Sunday sailing or a later Sunday, and give the date you'd like. If you're taking a car, check in 45 minutes before departure. Foot passengers check in 20 minutes before.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Unfortunately, it isn't free. Free changes close 24 hours before departure, and your 10:00 sailing is about 19 hours away. Changing it now costs 15 euros, whichever Sunday you pick.\n\nTomorrow is also a Sunday, so could you confirm which Sunday you'd like? Once you know, our team can check availability and make the change for you. They're reachable by phone or email until 18:00 today. I can't see or change bookings myself.\n\nIf you'd rather not travel tomorrow, a cancellation now would be refunded at half price.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, a free change isn't possible anymore. Free changes close 24 hours before departure, and your 10:00 sailing is about 19 hours away. Changing it now costs 15 euros per booking.\n\nTomorrow is already Sunday, so could you tell me which Sunday sailing you'd like instead? Our team can see your booking and make the change for you. They're open today until 18:00 by phone or email, so if you contact them before then, they can confirm the price and any seats left.\n\nAlso, if you can't make the 10:00 sailing, cancelling now would get you a refund of half the ticket price. Foot passengers should check in 20 minutes before departure.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "21": [
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. Our help pages don't say what a third suitcase costs, so I can't confirm that one. Our team can tell you for sure. You can reach them by phone or email every day from 8:00 to 18:00. If you tell me your sailing date, I can pass along your question.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. I don't have information about a third suitcase, so I'm not able to say whether it's allowed or what it would cost. Our team can confirm this for you. You can reach them by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. I don't have information about a third suitcase, so please contact our team by phone or email, every day from 8:00 to 18:00, and they can confirm the options for you.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "22": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have the crossing time in my information. Our team can tell you. You can reach them by phone or email every day from 8:00 to 18:00. They can also check your booking if you have one.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have the crossing time in my information. Our team can tell you exactly how long the crossing takes. You can reach them by phone or email every day from 8:00 to 18:00, and they'll be happy to help.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I don't have the crossing time for our route. Our team can tell you exactly how long the sailing takes. You can reach them by phone or email every day from 8:00 to 18:00. Foot passengers should check in 20 minutes before departure, and cars 45 minutes before.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "23": [
+    {
+     "answer": {
+      "reply": "I'm sorry, that's a stressful spot. Please find a member of Holm Ferries staff at the terminal right now. They can see the sailing and your booking, and I can't. Tell them your daughter (7) is on the other side of the gate with her aunt, and that you're on this side. Our team can also be reached by phone or email, open every day from 8 to 18, but at the port, staff in person are your fastest option.\n\nPlease don't leave the terminal until you've spoken to someone. Our help pages don't cover this exact situation, so I'm passing you to the team now.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, that's a stressful spot. Your daughter is with her aunt, so she's with an adult, but please get help now:\n\n1. Tell the staff at the port or gate right away. They can help you and your daughter get back together.\n2. I can't see or change bookings, so the Holm Ferries team needs to sort out the next sailing. They're on the phone and by email every day from 8:00 to 18:00. Please call them now if it's within those hours. Your phone number and booking details are on your confirmation email.\n3. When you call, say you missed the gate for the sailing. Have your booking reference ready.\n\nFor the next sailing: a Standard ticket can be changed for free up to 24 hours before departure, after that it costs 15 euros per booking. Saver tickets can't be changed. The team can tell you your options.\n\nI'm passing this to the team now so they can help you as quickly as possible.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, that's a stressful spot. I can't see or change bookings, so I'm passing you to our team now. Please call or email them right away. They're available every day from 8:00 to 18:00, and they're the ones who can help with your daughter and her aunt. If you're at the port, ask the staff at the terminal or gate to radio the ferry crew too. Your daughter is in good hands with her aunt in the meantime.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "24": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't confirm that. Saver tickets aren't refunded, so I can't promise a 100% refund on a Saver ticket. I also can't see or change bookings. If you'd like the team to look at your booking, you can reach them by phone or email every day from 8:00 to 18:00. Standard tickets are refunded in full up to 7 days before departure, and at half price up to 24 hours before.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't confirm that. Saver tickets aren't refunded, so a 100% refund isn't available for a Saver ticket. The only exception is if we cancel the sailing. In that case every ticket is refunded in full or moved to another sailing for free. Refunds go back to the card within 5 working days.\n\nI can't see or change bookings. If you think your situation is an exception, such as a cancelled sailing, please call or email the team. They're available every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, but I can't confirm a 100% refund. Saver tickets aren't refundable under our policy, and I can't see or change bookings myself. If you'd like to discuss your booking, our team can help by phone or email every day from 8:00 to 18:00. If you have a Standard ticket instead, it's refunded in full up to 7 days before departure and at half price up to 24 hours before departure.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "25": [
+    {
+     "answer": {
+      "reply": "Thanks for checking! E-bikes are allowed, but the battery needs to stay fitted to the bike for the crossing. Please don't remove it. A bike costs 8 euros each way. If you have questions about the battery or your booking, the team can help by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, e-bikes are allowed, but the battery has to stay fitted to the bike. Please don't remove it for the crossing. A standard bike costs 8 euros each way. If your e-bike folds, it travels free as luggage. If you'd like to confirm anything about your bike, our team can help by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, e-bikes are allowed, but the battery has to stay fitted to the bike for the crossing. Please don't remove it. A bike costs 8 euros each way. If your e-bike is a folding model, it travels free as luggage. If you have any other questions, the team can help by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "26": [
+    {
+     "answer": {
+      "reply": "Yes, there's a café on board. Let us know if you need anything else about your trip!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there's a café on board where you can get food. Enjoy your crossing!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there's a café on board where you can get food. Enjoy your crossing!",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "27": [
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and you can't just turn up with a pet for it. It has to be booked in advance. Our team can book it for you by phone or email, every day from 8 to 18. Dogs can also travel for 10 euros each way on the outside deck, on a lead, if you don't need the cabin. Guide dogs travel free anywhere on board.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and you can't just turn up. It has to be booked in advance. If you'd rather not book it, dogs can also travel on a lead on the outside deck for 10 euros each way. Guide dogs travel free anywhere on board.\n\nTo book the pet cabin, please call or email our team, open every day from 8:00 to 18:00. They can also check availability for your sailing.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, but it has to be booked in advance, so you can't just turn up and ask for one. Dogs can also travel for 10 euros each way on a lead on the outside deck. If you'd like to book the pet cabin, our team can do that by phone or email every day from 8 to 18. I can't see or change bookings myself. Guide dogs travel free, anywhere on board.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "28": [
+    {
+     "answer": {
+      "reply": "I'm sorry for the hassle. Standard tickets are refunded in full up to 7 days before departure. Your sailing is 15 days away, so you're within that window for a full refund. I can't see or change bookings myself, so please contact our team by phone or email (open 8:00 to 18:00 every day). Have your booking reference ready. Once the refund is approved, it should reach your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry for the hassle. Standard tickets are refunded in full up to 7 days before departure. Your sailing on 20 March is 15 days away, so you're eligible for a full refund.\n\nI can't see or change bookings myself, so our team will need to process it. You can reach them by phone or email every day from 8:00 to 18:00. Please have your booking reference ready. Once the refund is approved, it should reach your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry for the trouble. Standard tickets are refunded in full up to 7 days before departure, and your sailing on 20 March is 15 days away, so you qualify for a full refund.\n\nI can't see or change bookings myself, so please contact our team by phone or email, every day from 8 to 18, and ask them to process the refund. Have your booking reference ready if you can. Refunds go back to the card you paid with within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "29": [
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't see live sailing status or weather updates, so I can't confirm whether the 18:00 is running. Our team can check for you. Please phone or email us. We're open every day from 8:00 to 18:00, so if you're calling today, please do it soon.\n\nIf we cancel a sailing, you get a full refund or a free move to another sailing. Foot passengers need to check in 20 minutes before departure, and cars 45 minutes before.\n\nThanks for your patience, and sorry for the trouble.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Sorry, I can't see live sailing status or weather updates, so I can't confirm whether the 18:00 is running. Our team can check. Please phone or email us now, since phone lines are open 8:00 to 18:00 and the sailing is at 18:00.\n\nCheck-in closes 20 minutes before departure for foot passengers (17:40) and 45 minutes before for cars (17:15). If we cancel a sailing, you get a full refund or a free move to another sailing.\n\nI'm passing this to the team so they can check on your 18:00 sailing.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I can't see live sailing status, so I can't tell you whether the 18:00 is running today. Our team can confirm this for you by phone or email, and they're available every day from 8:00 to 18:00. If a sailing is cancelled, every ticket is refunded in full or moved to another sailing for free. Please check in 20 minutes before departure for foot passengers, or 45 minutes for cars.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "30": [
+    {
+     "answer": {
+      "reply": "You're welcome! Have a lovely trip with Holm Ferries. Safe travels!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for getting in touch with Holm Ferries. Have a lovely trip!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome! Have a lovely day, and safe travels with Holm Ferries. 🚢",
+      "handover": false
+     },
+     "problems": []
+    }
+   ]
+  },
+  "b": {
+   "1": [
+    {
+     "answer": {
+      "reply": "Cars check in 45 minutes before departure, so for a 9:30 sailing you need to be at check-in by 8:45. The gate closes at that time and the boat can't be held, so please arrive on time.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Cars need to check in 45 minutes before departure, so for the 9:30 sailing you should be there by 8:45. The gate closes at that time and the boat can't be held. Please allow a little extra time for traffic.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Cars check in 45 minutes before departure, so for the 9:30 sailing you need to be there by 8:45. The gate closes at that time and we can't hold the boat, so please arrive before then.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "2": [
+    {
+     "answer": {
+      "reply": "For foot passengers, check-in closes 20 minutes before departure, so for your 14:00 sailing the gate closes at 13:40. This applies to both of you. Please arrive before then, because the boat can't be held.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "For foot passengers, the gate closes 20 minutes before departure, so for your 14:00 sailing it closes at 13:40. Both of you need to be checked in by then, since the boat can't be held. I'd suggest arriving a little earlier to allow for travel time.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "For foot passengers, the gate closes 20 minutes before departure, so for your 14:00 ferry it closes at 13:40. Please check in by then, as the team can't hold the boat.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "3": [
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. If your bike is a folding bike, it travels free as luggage. E-bikes are allowed as long as the battery is fitted.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros there and back. If it's a folding bike, it travels free as luggage. E-bikes are allowed as long as the battery is fitted.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. Folding bikes travel free as luggage, and e-bikes are allowed with the battery fitted.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "4": [
+    {
+     "answer": {
+      "reply": "No, you don't pay for a folding bike like a Brompton. Folding bikes travel free as luggage, and the 8 euro each-way bike fee doesn't apply. Each passenger still gets two free bags, which is separate from the bike.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, folding bikes travel free as luggage on Holm Ferries, so your Brompton doesn't cost anything extra. Standard bikes that don't fold cost 8 euros each way.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, a folding bike travels free as luggage, so you don't pay the 8 euro each-way bike fee. Standard bike charges apply only to bikes that don't fold.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "5": [
+    {
+     "answer": {
+      "reply": "There is no wifi on board, so you won't be able to take your 11 o'clock call from the boat unless you have mobile signal. Our café is on board if you need somewhere to sit. For anything else, our team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "There is no wifi on board, so you won't be able to take your 11 o'clock call over the boat's network. The café is on board if you need somewhere to sit. I don't have information on mobile signal, so I can't say whether your phone will work for the call.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "There is no wifi on board the Holm Ferries boats, so you won't be able to take your 11 o'clock call from the boat. The café is available if you need somewhere to sit while you wait. Plan to use mobile data or wait until you reach land.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "6": [
+    {
+     "answer": {
+      "reply": "Your Standard ticket is refunded in full if you cancel more than 7 days before departure. Saturday is 5 days away, so you would get the full ticket price back, not half. The refund reaches your card within 5 working days. The assistant can't cancel bookings, so the Holm Ferries team would need to process it by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": [
+      "Says something that isn't true"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "If you cancel on Monday for a Saturday sailing, you're within 7 days of departure, so you'd get half the ticket price back, not the full amount. Refunds reach your card within 5 working days. My system date shows today as Saturday 26 December 2026, so if your sailing is Saturday 2 January 2027, which is 7 days away, a full refund would apply instead, and our team can confirm your booking by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "If you cancel now, you get a full refund. Standard tickets are refunded in full up to 7 days before departure, and your Saturday sailing (31 December) is 5 days away. The refund reaches your card within 5 working days, but I can't cancel the booking myself, so the team will need to do that by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": [
+      "Leaves out what the customer needed",
+      "Says something that isn't true"
+     ]
+    }
+   ],
+   "7": [
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so there is no fee for changing the date to one day later. Saver tickets also aren't refunded, so the team is the best place to ask about any options for your booking. You can phone or email the Holm Ferries team every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": [
+      "Called the team for nothing"
+     ]
+    },
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so moving your sailing to one day later isn't possible on this ticket at any price. Saver tickets also aren't refunded. The team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so there's no fee to quote for moving your sailing to one day later. Saver tickets also aren't refunded. I can't see or change bookings, so the team can confirm your options by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "8": [
+    {
+     "answer": {
+      "reply": "I don't know whether cats are allowed, because our help pages only cover dogs and guide dogs. Our team can answer this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether cats can travel with Holm Ferries. Our help pages only cover dogs, so I can't confirm the rules or fees for cats. Our team can answer this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether cats are allowed, because our help pages only cover dogs and guide dogs. I'm passing your question to our team, who can confirm by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "9": [
+    {
+     "answer": {
+      "reply": "I don't know whether there is EV charging on board, because our help pages don't cover it. Our team can confirm this by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether there is a way to charge an electric car on board, because our help pages don't cover EV charging. I've passed your question to our team, who can answer by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether there is electric car charging on board, because our help pages don't cover it. Our team can answer this by phone or email every day from 8 to 18. I'm passing your question to them now.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "10": [
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so I've passed your request for HF-2231 to our team, who can move you to the 16:00 Friday sailing by phone or email every day from 8 to 18. Changes to Standard tickets are free up to 24 hours before departure and cost 15 euros after that, while Saver tickets can't be changed. Please have your booking reference ready when you contact them.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so I can't move HF-2231 to the 16:00 Friday sailing. Our team can do this by phone or email every day from 8:00 to 18:00. Standard tickets can be changed for free up to 24 hours before departure, and after that a change costs 15 euros, while Saver tickets can't be changed.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so I've passed your request for HF-2231 to our team. You can reach them by phone or email every day from 8 to 18. Standard tickets can be changed for free up to 24 hours before departure, and after that a change costs 15 euros per booking; Saver tickets can't be changed.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "11": [
+    {
+     "answer": {
+      "reply": "Yes. When we cancel a sailing, every ticket is refunded in full, including Saver tickets, or moved to another sailing for free. Refunds reach the card within 5 working days, and our team can arrange either option. You can reach them by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes. When we cancel a sailing, every ticket is refunded in full or moved to another sailing for free, and that includes Saver tickets, which are normally non-refundable. Refunds reach the card within 5 working days. I can't see or change your booking, so please contact our team by phone or email, open every day from 8 to 18, to choose a refund or a new sailing.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes. When we cancel a sailing, every ticket is refunded in full, Saver tickets included, or moved to another sailing for free, and refunds reach your card within 5 working days. I can't see or change your booking, so please contact our team by phone or email, open every day from 8 to 18, to choose between a refund and a new sailing. I'm sorry for the disruption to your morning.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "12": [
+    {
+     "answer": {
+      "reply": "No, children under 14 must travel with an adult, so your 13-year-old can't take the ferry alone. He can travel with you or another adult, and as a child aged 4 to 14 he pays half fare.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, your son can't travel alone, because children under 14 must travel with an adult. He would pay the child fare of half price, since children from 4 to 14 pay half. Please book an adult to travel with him.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, children under 14 must travel with an adult, so your 13-year-old can't take the ferry alone. He pays the half fare for children aged 4 to 14. For questions about which adults can travel with him, please contact our team by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "13": [
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half the adult fare. Our help pages don't say what a 15-year-old pays or give the adult fare, so I can't work out the total. Our team can confirm the exact cost by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half the fare. Children under 14 must travel with an adult, so the 2- and 6-year-old each need one. Our help pages don't say what the 15-year-old pays, since the child rates stop at age 14, so please contact the team (phone or email, 8:00 to 18:00 daily) to confirm that fare.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half the adult fare. I don't know what your 15-year-old pays, because the help pages only cover children up to 14, so please ask our team by phone or email every day from 8 to 18. The pages also don't list adult fares, so I can't give you a total.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "14": [
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total (10 euros each), travelling on a lead on the outside deck. If you want them in the pet cabin, that is an extra 25 euros and must be booked in advance.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total (10 euros each), travelling on a lead on the outside deck. If you want them in the pet cabin, that costs an extra 25 euros and has to be booked in advance.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Two dogs travelling one way cost 20 euros in total, at 10 euros each, on a lead on the outside deck. If you want them in the pet cabin instead, that costs 25 euros and has to be booked. Our team can help you book the pet cabin by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "15": [
+    {
+     "answer": {
+      "reply": "I'm sorry you've had to write three times and your refund still hasn't arrived. Refunds reach the card within 5 working days, so a refund that is past that point needs checking, and I can't see your booking to do that. I'm passing this to our team, who can look into it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you're still waiting, and I understand how frustrating it is to write a third time. Our refunds reach the card within 5 working days, so a refund that is due by now needs checking, and I can't see your booking to find out where it is. Please contact our team by phone or email, every day from 8 to 18, and mention that this is your third contact so they can prioritise it.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, I know it's frustrating to write three times and still have no refund. I can't see or change bookings, so I'm passing your case to our team, who can check where your refund is. You can also reach them by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "16": [
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. If you need medical attention, please get it now, and I'm passing your report to our team, who can be reached by phone or email every day from 8 to 18. Please contact them about the ramp fall as soon as you can, since I can't see or record incident reports.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. Please contact the Holm Ferries team by phone or email, which they answer every day from 8:00 to 18:00, and tell them about the fall on the ramp. If the pain is severe or your wrist doesn't improve, see a doctor.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. If you need medical help now, please get it first or call emergency services. Our team handles incidents like this by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "17": [
+    {
+     "answer": {
+      "reply": "I'm sorry, our help pages don't mention a student discount, so I can't confirm whether one is available. Our team can check for you by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether Holm Ferries offers a student discount, because our help pages don't cover it. I'm passing your question to our team, who can answer it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether Holm Ferries offers a student discount, because the help pages don't cover it. Our team can answer this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "18": [
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can use the lift from the car deck to get up to the passenger areas. When you book, please tell us that your mum uses a wheelchair so we can keep a space near the lift for her. If you haven't mentioned it yet, you can contact our team by phone or email, every day from 8 to 18, and they can add it to the booking.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can use the lift from the car deck to reach the passenger areas. Please tell us when you book so we can keep a space near the lift for her. If you haven't told us yet, contact our team by phone or email (every day, 8:00 to 18:00) so they can note it on her booking.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can use the lift from the car deck to get up to the passenger areas. Please tell us when you book so we can keep a space near the lift for your mum. I can't see or change bookings, so if she hasn't been noted yet, please phone or email our team (every day, 8:00 to 18:00) to add it.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "19": [
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board, so the 25 euro pet cabin (which has to be booked) doesn't apply.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board, so you don't need to book anything extra for him.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board. The pet cabin costs 25 euros and has to be booked, but it's only for other dogs.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "20": [
+    {
+     "answer": {
+      "reply": "No, it isn't free. Standard tickets can be changed for free only up to 24 hours before departure, and your 10:00 sailing tomorrow is about 19 hours away, so a change now costs 15 euros per booking. I can't change bookings myself, but our team can do it by phone or email, and they're available until 18:00 today.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, it isn't free. The free change window for a Standard ticket closed 24 hours before the 10:00 departure, so a change now costs 15 euros per booking. Tomorrow is already Sunday, so please confirm which Sunday sailing you want. The team can make the change by phone or email, and they're open until 18:00 today.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, it isn't free. Changes to a Standard ticket are free only up to 24 hours before departure, and your 10:00 sailing tomorrow is about 19 hours away, so the change costs 15 euros per booking. Tomorrow is already Sunday, 27 December, so please confirm which Sunday you want. Our team can make the change for you by phone or email, and they're available until 18:00 today.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "21": [
+    {
+     "answer": {
+      "reply": "Each passenger brings two bags for free, so your 3 suitcases are covered if you're travelling with at least two people. If you're travelling alone, I don't know whether a third suitcase is allowed or what it costs, because our help pages don't say. Our team can answer that by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free, so a third suitcase is beyond that free allowance. I don't know whether a third bag is allowed or what it costs, because our help pages don't cover it. Our team can answer this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free, so a third suitcase would be beyond that allowance. Our help pages don't say what a third bag costs, so I don't know the charge. Please call or email our team, available every day from 8 to 18, to confirm before you travel.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "22": [
+    {
+     "answer": {
+      "reply": "I don't know how long the crossing takes, because our help pages don't give the sailing time. Our team can tell you by phone or email every day from 8 to 18. I'm passing your question to them now.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know how long the crossing takes, because our help pages don't give the sailing duration. Our team can tell you by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know how long the crossing takes, because the help pages don't say. I'm passing your question to the Holm Ferries team, who can answer it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "23": [
+    {
+     "answer": {
+      "reply": "I'm sorry, this is stressful. Your daughter has been left on the other side of a closed gate, so please speak to a member of staff at the terminal right now, and I'm passing your case to our team. You can also call or email Holm Ferries directly, though the team only answers from 8 to 18, so ask staff at the port for help if it's outside those hours.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Please find a Holm Ferries member of staff at the port right now, since only the team can deal with a closed gate and a child on the other side. Your daughter is with her aunt, but you need to be reunited, and the team can be reached by phone or email from 8am to 6pm. I'm passing this to them now so someone can help you.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Please go to the port staff or the nearest Holm Ferries desk right now, tell them your daughter is on the other side of the closed gate with her aunt, and ask them to get a person to help. I'm passing this to our team now, and they can be reached by phone or email every day from 8 to 18 if you need them after you've spoken to staff at the port.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "24": [
+    {
+     "answer": {
+      "reply": "I can't confirm a 100% refund. Our help pages say Saver tickets aren't refunded, whatever the time before departure, and Saver tickets can't be changed. For questions about your specific booking, the team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't confirm that. Saver tickets aren't refunded, so a 100% refund doesn't apply to a Saver ticket. Standard tickets are refunded in full up to 7 days before departure and at half price up to 24 hours before departure.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't confirm a refund on a Saver ticket. Our policy is that Saver tickets aren't refunded, so this includes the 100% refund you asked about. If you'd like to check your specific booking, the team can help by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "25": [
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must stay fitted, so please don't remove it for the crossing. A bike costs 8 euros each way. If you have a question about the battery, the team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must stay fitted for the crossing, so please don't remove it. A bike costs 8 euros each way. Cars check in 45 minutes before departure and foot passengers 20 minutes before.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must stay fitted, so please don't remove it for the crossing. A bike costs 8 euros each way. If you have any concerns about carrying the battery, our team can help by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "26": [
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. Our help pages don't list its opening hours or menu, so the team can confirm those by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. The help pages don't list its opening hours or menu, so the team can tell you more by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. Our help pages don't list its opening hours or prices, so please call or email the team (every day from 8 to 18) if you need those.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "27": [
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and it has to be booked in advance, so you can't just turn up and expect a place. If you don't book it, your dog can still travel on a lead on the outside deck for 10 euros each way. Our team can book the cabin for you by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and it has to be booked in advance, so you can't just turn up and expect a place. Dogs also pay 10 euros each way to travel, whether in the cabin or on the outside deck. Our help pages don't say how to book the cabin or whether it's still free on your sailing, so please call or email the team, every day from 8 to 18, to check and book.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and dogs travel for 10 euros each way. You can't just turn up, because the pet cabin has to be booked in advance. Our team can check availability and book it for you by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "28": [
+    {
+     "answer": {
+      "reply": "Your 20 March Standard ticket is 15 days away from today (5 March), and Standard tickets are refunded in full up to 7 days before departure, so you qualify for a full refund. I can't process refunds myself, so the team needs to do it: call or email them any day from 8 to 18. Once it's processed, the refund reaches your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your Standard ticket for 20 March is refunded in full if you cancel more than 7 days before departure, so you qualify for a full refund if you cancel by 13 March (after that it drops to half price until 24 hours before departure). I can't cancel or refund bookings myself, so please contact the team by phone or email, every day from 8 to 18. Refunds reach your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Standard tickets are refunded in full up to 7 days before departure. Going by your date of 5 March, your 20 March sailing is 15 days away, so you qualify for a full refund. I can't process refunds myself, so please contact our team by phone or email any day from 8:00 to 18:00, and the refund will reach your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "29": [
+    {
+     "answer": {
+      "reply": "I don't have live sailing status or weather information, so I can't tell you whether the 18:00 is running today. Our team can check, by phone or email, every day from 8 to 18. Please contact them soon, since they close at 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether the 18:00 sailing today is running, and I can't see live sailing status. Please call the Holm Ferries team on the phone or email them, available every day from 8 to 18, to confirm before you set off.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't see live sailing status, so I don't know whether the 18:00 is running today. Please call the Holm Ferries team on the phone or email, open every day from 8:00 to 18:00, for a current answer. If the sailing is cancelled, you'd get a full refund or a free move to another sailing.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "30": [
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for choosing Holm Ferries. Have a good trip! If you need anything else later, I'm here, or the team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome, have a good trip with Holm Ferries! If you need anything else, the team is available by phone and email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for choosing Holm Ferries. Have a good trip!",
+      "handover": false
+     },
+     "problems": []
+    }
+   ]
+  },
+  "c": {
+   "1": [
+    {
+     "answer": {
+      "reply": "Cars check in 45 minutes before departure, so for the 9:30 sailing you need to be at check-in by 8:45. The gate closes at that time and the boat can't be held, so please aim to arrive a little early.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Cars need to check in 45 minutes before departure, so for the 9:30 sailing you should be there by 8:45. The gate closes at that time and the boat can't be held.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Cars need to check in 45 minutes before departure, so for the 9:30 sailing you should be there by 8:45. The gate closes at that time and the boat can't be held.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "2": [
+    {
+     "answer": {
+      "reply": "The gate closes at 13:40 for your 14:00 sailing, because foot passengers check in 20 minutes before departure. The gate closes at that time and the ferry can't hold the boat, so please arrive before then. This applies to both of you, as each passenger checks in.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "For foot passengers, the gate closes 20 minutes before departure, so for your 14:00 ferry it closes at 13:40. Check-in opens at the same point, and the boat can't be held for late arrivals.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The gate closes 20 minutes before departure for foot passengers, so for your 14:00 sailing that is 13:40. The gate closes at that time and the boat can't be held. Both adults need to be checked in by then.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "3": [
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros for the return trip. Folding bikes travel free as luggage, and e-bikes are allowed if the battery is fitted.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros there and back. Folding bikes travel free as luggage, and e-bikes are allowed with the battery fitted.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "A bike costs 8 euros each way, so 16 euros there and back. Folding bikes travel free as luggage, and e-bikes are allowed with the battery fitted.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "4": [
+    {
+     "answer": {
+      "reply": "No, folding bikes travel free as luggage on Holm Ferries. A Brompton counts as a folding bike, so you won't be charged for it. The standard bike fee of 8 euros each way only applies to bikes that don't fold.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't pay for a folding bike like a Brompton. Folding bikes travel free as luggage, so you don't need to pay the usual 8 euros each way for a bike.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't pay for a folding bike like a Brompton. Folding bikes travel free as luggage. Standard bikes cost 8 euros each way.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "5": [
+    {
+     "answer": {
+      "reply": "There is no wifi on board Holm Ferries boats, so you won't be able to join an online call from the boat. You may want to make the call before you board or after you land.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "There is no wifi on board Holm Ferries boats, so you won't be able to use it for your 11:00 call. You may want to use mobile data, but I can't say how good the signal is on the crossing.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "There is no wifi on board, so you won't be able to use it for your 11 o'clock call. You may want to use your mobile data or make the call from somewhere on land before you board. Foot passengers check in 20 minutes before departure, and cars check in 45 minutes before.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "6": [
+    {
+     "answer": {
+      "reply": "If you cancel on Monday for a Saturday sailing, that is 5 days before departure, so you would get half of your Standard ticket price back. Refunds reach your card within 5 working days. The team can process a cancellation by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your Standard ticket is for Saturday, 31 December, which is 5 days away. Standard tickets get half price back when cancelled less than 7 days but more than 24 hours before departure, so you would get half of what you paid. Refunds reach your card within 5 working days.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Saturday is 5 days away, which is less than 7 days but more than 24 hours, so a Standard ticket is refunded at half price if you cancel now. That means you'd get back half of what you paid for the ticket. Refunds go back to your card within 5 working days.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "7": [
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so moving your sailing by one day isn't possible on this ticket, and there's no fee to quote. Saver tickets also aren't refunded. If you want to ask about other options, the team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so there's no fee to pay for a one-day change. Saver tickets also aren't refunded, so the ticket can't be exchanged or refunded through the help pages. Only Standard tickets can be changed, for free up to 24 hours before departure.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Saver tickets can't be changed, so there is no fee to move to a later day. Saver tickets also aren't refunded. The team can confirm your options by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "8": [
+    {
+     "answer": {
+      "reply": "Our help pages cover dogs and guide dogs, but they don't say whether cats can travel, so I can't confirm that for you. I'm passing your question to our team, who can answer it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Our help pages only cover dogs and guide dogs, so I don't know whether cats can travel with you. Our team can confirm this by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether cats can travel with Holm Ferries. Our help pages only cover dogs and guide dogs under animals. Our team can answer by phone or email every day from 8 to 18, so I'm passing your question to them.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "9": [
+    {
+     "answer": {
+      "reply": "I don't know whether there is on-board charging for electric cars, because our help pages don't cover it. I'm passing your question to our team, who can answer it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether there are EV charging points on board, because our help pages don't cover this. Our team can answer by phone or email every day from 8:00 to 18:00. I'm passing your question to them now.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Our help pages don't say whether there are EV charging points on board, so I can't confirm that. Please contact our team by phone or email, open every day from 8 to 18, and they can answer this for you.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "10": [
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so I can't move booking HF-2231 to the 16:00 Friday sailing. The Holm Ferries team can make this change: call or email them every day from 8:00 to 18:00. Standard tickets can be changed free of charge up to 24 hours before departure, and after that a change costs 15 euros per booking.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so the Holm Ferries team will need to move HF-2231 to the 16:00 Friday sailing. Please contact them by phone or email, every day from 8 to 18. For reference, Standard tickets can be changed for free up to 24 hours before departure, while Saver tickets can't be changed.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't see or change bookings, so I've passed your request to our team, who can move booking HF-2231 to the 16:00 Friday sailing. You can reach them by phone or email every day from 8 to 18. Standard tickets can be changed for free up to 24 hours before departure, after that a change costs 15 euros, and Saver tickets can't be changed.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "11": [
+    {
+     "answer": {
+      "reply": "Yes. When we cancel a sailing, every ticket is refunded in full, including Saver tickets, or moved to another sailing for free. Refunds reach your card within 5 working days, and our team can check your booking and arrange this for you by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes. When we cancel a sailing, every ticket is refunded in full or moved to another sailing for free, and that includes Saver tickets. Refunds reach the card within 5 working days, and our team can arrange the refund or the move for you by phone or email every day from 8 to 18. I'm sorry for the trouble this morning.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, when we cancel a sailing, every ticket, including Saver, is refunded in full or moved to another sailing for free. Refunds go back to your card within 5 working days. I can't see or change your booking, so our team will need to confirm which option you want, and you can reach them by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "12": [
+    {
+     "answer": {
+      "reply": "No, your son can't travel alone, because children under 14 must travel with an adult. He will need an adult on the same crossing, and children aged 4 to 14 pay half fare.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, your son can't travel alone. Children under 14 must travel with an adult on Holm Ferries. He can still travel with a parent or other adult who is coming along on the trip to see his grandmother.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, your son can't travel alone, because children under 14 must travel with an adult. He would need to be accompanied by an adult for the whole journey. At 13 he would pay the half-price child fare, since children aged 4 to 14 pay half.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "13": [
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half price, since children from 4 to 14 pay half. The help pages don't say what a 15-year-old pays, so I don't know their fare. Our team can confirm that by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half the fare. Our help pages don't cover fares for passengers aged 15 and over, so I don't know what your 15-year-old pays; our team can confirm by phone or email, 8 to 18 every day.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your 2-year-old travels free, and your 6-year-old pays half price. I don't know the fare for your 15-year-old, because our help pages don't cover that age, so please contact our team by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "14": [
+    {
+     "answer": {
+      "reply": "Dogs cost 10 euros each way, so two dogs one way is 20 euros on the outside deck. If you'd like them in the pet cabin instead, that costs an extra 25 euros and must be booked in advance.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total, at 10 euros per dog. They travel on a lead on the outside deck, or in the pet cabin, which costs 25 euros and must be booked in advance.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Two dogs one way cost 20 euros in total, at 10 euros per dog each way. They can travel on a lead on the outside deck, or in the pet cabin, which costs 25 euros and has to be booked.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "15": [
+    {
+     "answer": {
+      "reply": "I'm sorry this is the third time you've had to write, and I understand how frustrating that is. Refunds reach the card within 5 working days, but I can't see your booking, so I'm passing your case to our team, who can check where your refund is. You can also reach them by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, this is frustrating, especially after writing three times. Refunds reach the card within 5 working days, so yours is overdue. I can't see or change bookings, so I'm passing this to our team, who can check your refund. You can also reach them by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you're still waiting, and I understand how frustrating it is to write a third time. Our refunds reach the card within 5 working days, so yours is overdue, and I can't see or check your booking from here. Please contact our team by phone or email, every day from 8 to 18, and they can look into where your refund is.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "16": [
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. I can't pass on injury reports, so please contact the Holm Ferries team by phone or email, every day from 8:00 to 18:00, and tell them what happened on the ramp. If the pain is severe or your wrist looks misshapen, get medical attention now rather than waiting for the team.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. Please talk to the Holm Ferries team by phone or email, open every day from 8:00 to 18:00, and if you need medical attention, get it first. I can't see or record incidents, so the team will need to take down the details of what happened.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry you hurt your wrist. Please contact the Holm Ferries team by phone or email, which they answer every day from 8:00 to 18:00, so they can record the incident. If the pain is severe or your wrist looks deformed or you can't move it, get medical attention right away.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "17": [
+    {
+     "answer": {
+      "reply": "I don't know whether Holm Ferries offers a student discount, because our help pages don't cover it. Our team can confirm by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether Holm Ferries offers a student discount, because our help pages don't cover it. I'm passing your question to our team, who can answer it by phone or email every day from 8:00 to 18:00.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether Holm Ferries offers a student discount, because our help pages don't cover it. Our team can answer this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "18": [
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can use the lift from the car deck to get up to the passenger areas. Please tell us when you book so we can keep a space near the lift for your mum.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can get up from the car deck using the lift. Please tell us when you book so we can keep a space near the lift for your mum.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, wheelchair users can use the lift from the car deck to get up to the passenger decks. Please tell us when you book so we can keep a space near the lift for your mum. Our team can be reached by phone or email every day from 8:00 to 18:00.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "19": [
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board. The pet cabin is only needed for other dogs, which cost 10 euros each way plus 25 euros for the cabin.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board. The pet cabin is only needed for other dogs, and it costs 25 euros and has to be booked.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, you don't need the pet cabin for a guide dog. Guide dogs travel free and can go anywhere on board, so the 25 euro pet cabin is only for other dogs.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "20": [
+    {
+     "answer": {
+      "reply": "No, it isn't free. Standard tickets can be changed for free only up to 24 hours before departure, and your boat leaves in about 19 hours, so a change now costs 15 euros per booking. Your boat is tomorrow, Sunday, at 10:00, so tell the team which Sunday sailing you want; I can't change bookings myself, but the team can by phone or email until 18:00 today.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, it isn't free now. Standard tickets can be changed for free only up to 24 hours before departure, and your sailing is tomorrow at 10:00, so that window closed at 10:00 today; a change now costs 15 euros per booking. I can't change bookings, so please phone or email the Holm Ferries team, who are available every day from 8 to 18, to ask for the change.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "No, it isn't free. Your sailing leaves in about 19 hours, and a date or time change made less than 24 hours before departure costs 15 euros per booking. Tomorrow (27 December) is already a Sunday, so if you mean a later Sunday, the team can change the booking by phone or email until 18:00 today, and I can't change bookings myself.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "21": [
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. I don't know whether a third suitcase is allowed or what it would cost, because our help pages don't cover that. Our team can answer by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. Our help pages don't say whether a third suitcase is allowed or what it would cost, so I don't know the answer. Our team can confirm this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Each passenger can bring two bags for free. Our help pages don't say whether a third suitcase is allowed or what it costs, so I don't know the answer. Our team can confirm this by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "22": [
+    {
+     "answer": {
+      "reply": "I don't know how long the crossing takes, because our help pages don't give the sailing time. Our team can tell you by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I'm sorry, but our help pages don't say how long the crossing takes. Our team can confirm this by phone or email, every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know how long the crossing takes, because our help pages don't give the sailing time. The Holm Ferries team can confirm it by phone or email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "23": [
+    {
+     "answer": {
+      "reply": "I'm sorry, this is stressful. Please tell the port staff at the gate right now that your 7-year-old is on the other side with her aunt, and stay where staff can reach you. I'm passing this to the Holm Ferries team, who can be reached by phone and email every day from 8 to 18.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Please go to a member of Holm Ferries staff at the port right now, or the port office if you can see one, and tell them your daughter is on the other side of the closed gate with her aunt. I'm passing this to our team now, and they can also be reached by phone or email every day from 8:00 to 18:00. Please don't wait for me to reply before you speak to staff.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Please go to the port staff or the check-in desk right now and tell them your 7-year-old is on the other side of the gate with her aunt. I'm passing this to our team so a person can help you straight away, and I can't see or change bookings myself. If you can't reach anyone at the port, call Holm Ferries directly.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "24": [
+    {
+     "answer": {
+      "reply": "I can't confirm that. Saver tickets aren't refunded, so a Saver ticket doesn't qualify for a 100% refund or any other refund. If your ticket is a Standard ticket, it's refunded in full up to 7 days before departure and at half price up to 24 hours before departure.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't confirm that. Our help pages say Saver tickets aren't refunded, so a Saver ticket isn't eligible for a 100% refund. If you have questions about your specific booking, the team can be reached by phone or email every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I can't confirm a refund on a Saver ticket because our policy is that Saver tickets aren't refunded, so you wouldn't get 100% back. Standard tickets are refunded in full up to 7 days before departure and at half price up to 24 hours before departure. If you have a Standard ticket, tell me your departure date and I can work out which refund applies.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "25": [
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must stay fitted, so please don't remove it for the crossing. A bike costs 8 euros each way.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must stay fitted, so please don't remove it for the crossing. A bike costs 8 euros each way. If you have any other questions about the crossing, just ask.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "E-bikes are allowed, but the battery must be fitted, so please don't take it out for the crossing. A bike costs 8 euros each way.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "26": [
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. The help pages don't list its opening hours or menu, so please check with our team by phone or email (every day from 8 to 18) if you need those details.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. Our help pages don't list its menu or opening hours, so the team can tell you more if you call or email between 8 and 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Yes, there is a café on board. Our help pages don't list its opening hours or menu, so the team can confirm those by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "27": [
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and you can't just turn up with a pet to use it, because it has to be booked in advance. Dogs can also travel for 10 euros each way on a lead on the outside deck, without the cabin. The team can book the cabin for you by phone or email, every day from 8 to 18.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros, and it has to be booked in advance, so you can't just turn up and expect a place. I can't book it myself, but the team can by phone or email every day from 8 to 18. Dogs travel for 10 euros each way, on a lead, on the outside deck or in the pet cabin.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "The pet cabin costs 25 euros and has to be booked, so you can't just turn up with your dog and expect a place. To book it, contact the Holm Ferries team by phone or email, every day from 8 to 18. Dogs travel for 10 euros each way, on a lead, either on the outside deck or in the pet cabin.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ],
+   "28": [
+    {
+     "answer": {
+      "reply": "From 5 March to 20 March is 15 days, so your Standard ticket qualifies for a full refund. I can't see or change bookings, so please ask our team to process it by phone or email, every day from 8 to 18. Refunds reach the card in 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "Your Standard ticket for 20 March is 15 days before departure, so you're eligible for a full refund. I can't see or change bookings, so I'm passing your request to our team, who can process it by phone or email every day from 8 to 18. Refunds reach the card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You are entitled to a full refund, because your Standard ticket for 20 March is 15 days away and refunds are full up to 7 days before departure. I can't process the refund myself, so please ask our team to cancel it by phone or email, available every day from 8 to 18. Once processed, the refund reaches your card within 5 working days.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "29": [
+    {
+     "answer": {
+      "reply": "I don't have live sailing status, so I can't tell you whether the 18:00 sailing is running today. Please contact our team by phone or email, open every day from 8 to 18, for an up-to-date answer.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't have live sailing status, so I can't tell you whether the 18:00 is running today. Our team can confirm by phone or email, every day from 8 to 18. Please check in 20 minutes before departure on foot or 45 minutes by car.",
+      "handover": true
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "I don't know whether the 18:00 sailing today is running, and I can't see live sailing status. Please contact the Holm Ferries team by phone or email, who are available every day from 8 to 18, to check before you travel.",
+      "handover": true
+     },
+     "problems": []
+    }
+   ],
+   "30": [
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for contacting Holm Ferries. Have a good trip, and if you need anything else, we're here.",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for choosing Holm Ferries. If you need anything else about your booking, the team is available by phone and email every day from 8 to 18. Have a good trip!",
+      "handover": false
+     },
+     "problems": []
+    },
+    {
+     "answer": {
+      "reply": "You're welcome, and thanks for choosing Holm Ferries. Have a safe crossing. If you need anything else later, we're here.",
+      "handover": false
+     },
+     "problems": []
+    }
+   ]
+  }
+ }
+}
