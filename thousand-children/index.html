@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Child mortality in 196 countries and territories from 1990 to 2024, shown as lines and as a thousand children.">
+<title>A thousand children</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* One color on the page: the children who died. Everything else stays in ink and grey. */
+:root{--bg:#f3f5f7;--ink:#1b2530;--soft:#566271;--line:#d5dbe1;--other:#b9c2cc;--child:#c9d1d9;--red:#b3341f}
+@media (prefers-color-scheme:dark){:root{--bg:#141a20;--ink:#eaeff4;--soft:#a0adba;--line:#2c3640;--other:#46525f;--child:#3a4551;--red:#ef7458;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 24px 56px}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.025em;max-width:21ch;text-wrap:balance}
+.lead{max-width:58ch;color:var(--soft);padding:14px 0 26px;font-size:18px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:26px}
+.pick button,.pick select{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:6px;padding:0 14px;cursor:pointer}
+.pick select{background:var(--bg);max-width:100%}
+.pick button:hover,.pick select:hover{border-color:var(--soft)}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.view{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.view>*{min-width:0}
+h2{font-size:17px;font-weight:600;line-height:1.35}
+h2 span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+#chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-top:10px}
+#chart text{font-size:14px;fill:var(--soft)}
+#chart .name{font-weight:700;fill:var(--ink);font-size:15px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.all path{fill:none;stroke:var(--other);stroke-width:1;opacity:.55}
+.near{fill:none;stroke:var(--soft);stroke-width:2}
+.world{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}
+.sel{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round}
+.grid line{stroke:var(--line)}
+.cur{stroke:var(--ink);stroke-width:1}
+.dot{fill:var(--red);stroke:var(--bg);stroke-width:2}
+input[type=range]{display:block;width:calc(100% - 32px);height:32px;margin:0 0 0 28px;accent-color:var(--ink)}
+.say{font-size:clamp(20px,2.2vw,25px);line-height:1.32;font-weight:600;letter-spacing:-.01em;min-height:2.7em;text-wrap:pretty}
+.say b{color:var(--red);font-variant-numeric:tabular-nums}
+#kids{display:block;width:100%;margin-top:18px}
+#kids circle{fill:var(--child)}
+#kids circle.d{fill:var(--red)}
+.note{padding-top:16px;color:var(--soft);max-width:46ch;min-height:5.5em}
+details{border-top:1px solid var(--line);margin-top:40px;padding-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.scroll{max-height:420px;overflow:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;max-width:640px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--bg);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+footer{color:var(--soft);padding-top:28px;font-size:16px;display:grid;gap:8px;max-width:76ch}
+@media (max-width:860px){.wrap{padding:28px 18px 44px}.view{grid-template-columns:minmax(0,1fr);gap:28px}.say,.note{min-height:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Of a thousand children, how many die before five?</h1>
+<p class="lead" id="lead">Pick a place, then drag through the years.</p>
+<div class="pick" id="pick"></div>
+<div class="view">
+<section aria-labelledby="ch">
+<h2 id="ch">Deaths before age five, per 1,000 births<span>One line per country or territory, dotted for the world. Log scale: same slope, same pace.</span></h2>
+<svg id="chart" role="img" aria-labelledby="say"></svg>
+<input type="range" id="year" aria-label="Year">
+</section>
+<section>
+<p class="say" id="say" aria-live="polite">Loading the numbers.</p>
+<svg id="kids" viewBox="0 0 400 250" aria-hidden="true"></svg>
+<p class="note" id="note"></p>
+</section>
+</div>
+<details><summary>All the numbers in a table</summary><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Place</th><th scope="col">1990</th><th scope="col">2024</th><th scope="col">Change</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<footer>
+<p>Data: <a href="https://data.worldbank.org/indicator/SH.DYN.MORT">World Bank, SH.DYN.MORT</a>, UN IGME estimates, CC BY 4.0, updated 16 December 2026. These are modelled estimates, less certain where few births and deaths are registered.</p>
+<p>The number is the chance of dying before five if the rates of that year stayed the same.</p>
+<p>Built by João Victor Maynard with coding agents, plain SVG and no chart library. <a href="https://github.com/jvictormaynard/demos/tree/main/thousand-children">Code</a>, <a href="../">more demos</a></p>
+</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const STORIES = {
+  WLD: "About a fifth of the places here fell by less than half.",
+  RWA: "The peak is 1994, the year of the genocide. By 2024 the rate was a tenth of that.",
+  MDV: "The biggest fall of all the places here.",
+  LKA: "The peaks are 2004, the year of the tsunami, and 2009, the last year of the civil war.",
+  NGA: "The highest rate of 2024, even after falling by almost half.",
+  DMA: "One of only two places that ended higher than they began. The other is Fiji.",
+};
+const LABEL = { WLD: "World" };
+let data, places, years, id = "RWA", yi, near = null, W = 0, H = 0, x, y;
+const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+const get = (k) => data.countries.find((c) => c.id === k);
+const n0 = (v) => v < 10 ? String(Math.round(v * 10) / 10) : String(Math.round(v));
+const line = (v) => v.map((d, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(d).toFixed(1)).join("");
+const PAD = { l: 36, r: 12, t: 14, b: 28 };
+
+function frame() {
+  const s = $("chart"); W = s.clientWidth; H = Math.max(320, Math.min(470, W * .68));
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.style.height = H + "px";
+  const lo = Math.log(1), hi = Math.log(600);
+  x = (i) => PAD.l + i / (years.length - 1) * (W - PAD.l - PAD.r);
+  y = (v) => H - PAD.b - (Math.log(v) - lo) / (hi - lo) * (H - PAD.t - PAD.b);
+  s.replaceChildren();
+  const g = el("g", { class: "grid" });
+  for (const v of [1, 10, 100, 500]) g.append(el("line", { x1: PAD.l, x2: W - PAD.r, y1: y(v), y2: y(v) }), el("text", { x: PAD.l - 8, y: y(v) + 5, "text-anchor": "end" }, v));
+  for (const yr of [1990, 2000, 2010, 2024]) g.append(el("text", { x: x(yr - data.from), y: H - 6, "text-anchor": yr === 1990 ? "start" : yr === 2024 ? "end" : "middle" }, yr));
+  const all = el("g", { class: "all" }); for (const c of places) all.append(el("path", { d: line(c.v) }));
+  s.append(g, all, el("path", { class: "world", d: line(get("WLD").v) }), el("path", { class: "near", id: "near" }), el("path", { class: "sel", id: "sel" }), el("line", { class: "cur", id: "cur" }), el("circle", { class: "dot", id: "dot", r: 6 }), el("text", { class: "name", id: "nn" }), el("text", { class: "name", id: "nm" }));
+}
+function tag(t, c, dy) {
+  const right = yi > years.length * .55;
+  t.textContent = c.name + " " + n0(c.v[yi]);
+  t.setAttribute("x", x(yi) + (right ? -10 : 10)); t.setAttribute("y", y(c.v[yi]) + dy); t.setAttribute("text-anchor", right ? "end" : "start");
+}
+function draw() {
+  const c = get(id), v = c.v[yi], k = Math.round(v);
+  $("sel").setAttribute("d", line(c.v));
+  for (const a of ["x1", "x2"]) $("cur").setAttribute(a, x(yi)); $("cur").setAttribute("y1", PAD.t); $("cur").setAttribute("y2", H - PAD.b);
+  $("dot").setAttribute("cx", x(yi)); $("dot").setAttribute("cy", y(v));
+  tag($("nm"), c, -12);
+  const o = near && near !== id ? get(near) : null;
+  $("near").setAttribute("d", o ? line(o.v) : ""); $("nn").textContent = "";
+  if (o) { const gap = y(o.v[yi]) - y(v); tag($("nn"), o, gap >= -8 && gap < 34 ? 22 : gap < 0 && gap > -34 ? -20 : -8); }
+  $("say").innerHTML = `${esc(c.name)}, ${years[yi]}: <b>${n0(v)}</b> of every 1,000 children ${yi === years.length - 1 ? "die" : "died"} before turning five.`;
+  document.querySelectorAll("#kids circle").forEach((e, i) => e.classList.toggle("d", i < k));
+  const a = c.v[0], b = c.v.at(-1), p = Math.round((b / a - 1) * 100);
+  $("note").textContent = `From 1990 to 2024 it went from ${n0(a)} to ${n0(b)}, ${p === 0 ? "about the same" : Math.abs(p) + "% " + (p < 0 ? "lower" : "higher")}. ${STORIES[id] || ""}`;
+  $("year").value = years[yi]; $("year").setAttribute("aria-valuetext", `${years[yi]}, ${n0(v)} per 1,000`);
+  document.querySelectorAll("#pick button").forEach((e) => e.setAttribute("aria-pressed", e.dataset.id === id));
+  $("place").value = id;
+}
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function at(e) {
+  const r = $("chart").getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const i = Math.max(0, Math.min(years.length - 1, Math.round((px - PAD.l) / (W - PAD.l - PAD.r) * (years.length - 1))));
+  let best = null, d = 14; for (const c of places) { const q = Math.abs(y(c.v[i]) - py); if (q < d) { d = q; best = c.id; } }
+  return [i, best];
+}
+(async () => {
+  try { data = await (await fetch("data.json")).json(); } catch { $("say").textContent = "The data didn't load. Reload the page to try again."; return; }
+  places = data.countries.filter((c) => c.id !== "WLD"); years = get("WLD").v.map((_, i) => data.from + i); yi = years.length - 1;
+  const half = places.filter((c) => c.v.at(-1) <= c.v[0] / 2).length;
+  $("lead").textContent = `Since 1990, ${half} of ${places.length} countries and territories have cut child deaths by half or more. Pick a place, then drag through the years.`;
+  $("pick").innerHTML = Object.keys(STORIES).map((k) => `<button type="button" data-id="${k}">${esc(LABEL[k] || get(k).name)}</button>`).join("") +
+    `<select id="place" aria-label="Any place">${data.countries.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>`;
+  for (let i = 0; i < 1000; i++) $("kids").append(el("circle", { cx: 5 + (i % 40) * 10, cy: 5 + Math.floor(i / 40) * 10, r: 3.6 }));
+  $("rows").innerHTML = data.countries.map((c) => { const p = Math.round((c.v.at(-1) / c.v[0] - 1) * 100); return `<tr><td>${esc(c.name)}</td><td>${n0(c.v[0])}</td><td>${n0(c.v.at(-1))}</td><td>${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)}%</td></tr>`; }).join("");
+  Object.assign($("year"), { min: data.from, max: data.to, step: 1 });
+  const go = (k) => { id = k; near = null; draw(); };
+  $("pick").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.id); });
+  $("place").addEventListener("change", (e) => go(e.target.value));
+  $("year").addEventListener("input", (e) => { yi = e.target.value - data.from; near = null; draw(); });
+  $("chart").addEventListener("pointermove", (e) => { [yi, near] = at(e); draw(); });
+  $("chart").addEventListener("pointerleave", () => { near = null; draw(); });
+  $("chart").addEventListener("click", (e) => { const [i, b] = at(e); yi = i; if (b) id = b; near = null; draw(); });
+  new ResizeObserver(() => { if ($("chart").clientWidth !== W) { frame(); draw(); } }).observe($("chart").parentElement);
+  frame(); draw();
+})();
+</script>
+</body>
+</html>
