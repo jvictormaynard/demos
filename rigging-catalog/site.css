@@ -1,0 +1,57 @@
+/* A drawing office: white sheets, one ink, and red only for the part to look at when you inspect the gear. */
+:root{--ground:#e9eff0;--sheet:#fff;--ink:#12272f;--soft:#4a6069;--line:#c3d0d3;--red:#c42d18}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.brand{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.015em}h2{font-size:28px}h3{font-size:20px;line-height:1.25}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--red)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.sample{background:var(--ink);color:#fff;font-size:15px}.sample p{padding-block:8px}
+header.w{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px;padding-block:22px}
+.brand{font-size:23px;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}nav a{text-decoration:none;padding:6px 0}nav a:hover,nav a[aria-current]{text-decoration:underline}
+.lead{font-size:20px;line-height:1.5;color:var(--soft);max-width:54ch;padding-top:16px}
+.top{padding-block:44px 52px}
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px 40px;border-top:1px solid var(--line);padding-block:32px}
+.group p{color:var(--soft);padding-top:8px;max-width:34ch}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.items a{display:block;background:var(--sheet);text-decoration:none;padding:12px 18px 18px;height:100%}
+.items a:hover h3{color:var(--red);text-decoration:underline}
+.items svg{display:block;width:100%;height:150px}.items text,.items .d,.items .x[d*="H"]{display:none}
+.items span{color:var(--soft);font-size:16px}
+svg{overflow:visible}svg text{font:500 17px "Barlow Semi Condensed",Barlow,sans-serif;fill:var(--ink)}
+.o{fill:none;stroke:var(--ink)}.i{fill:none;stroke:var(--sheet)}.b{fill:var(--sheet);stroke:var(--ink);stroke-width:2.5}
+.d{fill:none;stroke:var(--ink);stroke-width:1.4}.x{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:4 4}
+.i.hot{stroke:var(--red)}.b.hot{fill:var(--red)}
+.shop{background:var(--sheet);margin-top:24px;padding-block:48px 52px}
+.shop ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:28px}.shop li{border-top:3px solid var(--ink);padding-top:12px}.shop li p{color:var(--soft);padding-top:4px}
+.shop .made{padding-top:28px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:48px}.fields p{color:var(--soft)}
+.crumb{color:var(--soft);font-size:16px;padding-block:14px 20px}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:56px}
+.sheet{background:var(--sheet);padding:26px;position:sticky;top:20px}.sheet svg{display:block;width:100%;height:auto;max-height:470px}
+#stage{aspect-ratio:520/470;touch-action:pan-y;cursor:grab}#stage canvas{display:block;width:100%!important;height:100%!important}
+.sheet .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:14px;color:var(--soft);font-size:16px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;padding:10px 18px;min-height:44px;font-weight:500;text-decoration:none;border-radius:3px}.btn:hover{background:var(--red);color:#fff}
+.product h1{font-size:clamp(32px,4vw,46px)}.product .lead{padding-bottom:22px}
+.scroll{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font:600 20px "Barlow Semi Condensed",Barlow,sans-serif;padding-bottom:6px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}thead th{font-weight:500;font-size:15px;color:var(--soft);white-space:normal;vertical-align:bottom;line-height:1.25}tbody th{font-weight:600}
+.pick td,.pick th{padding-block:0}.pick label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.pick input{accent-color:var(--red);width:18px;height:18px}
+.pick tr:has(input:checked){background:#dce6e8}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;padding-block:24px}dt{color:var(--soft)}
+.check{border-left:5px solid var(--red);padding:2px 0 2px 16px;margin-bottom:24px}
+.get{display:grid;gap:10px;justify-items:start}.get p{color:var(--soft)}
+.files li{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-top:1px solid var(--line);padding-block:12px}.files li>span{margin-right:auto}
+.files small{display:block;color:var(--soft);font-size:15px}
+.unlock{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-block:8px 28px}.unlock label{display:grid;gap:4px}.unlock input{border:1px solid var(--soft);background:#fff;padding:9px 12px;min-height:44px;border-radius:3px;width:min(260px,80vw)}
+#msg{min-height:1.6em;flex-basis:100%}
+footer.w{border-top:1px solid var(--line);padding-block:26px 44px;color:var(--soft);font-size:16px}footer p{max-width:76ch;padding-bottom:6px}
+@media (max-width:900px){.group,.product{grid-template-columns:minmax(0,1fr);gap:20px}.shop ol{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{position:static}}
+@media (max-width:560px){body{font-size:16.5px}.w{padding-inline:18px}.shop ol,.fields{grid-template-columns:minmax(0,1fr);gap:20px}.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.items a{padding:8px 12px 14px}.items svg{height:104px}.items h3{font-size:18px}.items span{font-size:15px}.top{padding-block:24px 32px}.sheet{padding:14px}svg text{font-size:21px}}
+@media print{.sample,header,.tools,.crumb,.get,footer nav{display:none!important}body{background:#fff;font-size:13px}.product{grid-template-columns:1fr 1fr;gap:28px}.sheet{position:static;padding:0}.w{padding:0}}
+[hidden]{display:none!important}
