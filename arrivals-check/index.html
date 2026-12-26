@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrivals check</title>
+<meta name="description" content="Six holiday villas, four systems that don't talk to each other. Every morning, what to fix before guests arrive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: the booking calendar runs full width. Below it, the morning's list on the left and the chosen item with its records on the right. */
+:root{
+  --ground:#f1f5f3; --card:#fff; --ink:#17302b; --soft:#50665f; --line:#d3dfda;
+  --stay:#cfe3db; --stay-ink:#1d463c; --pick:#1f6b59; --bad:#b3341f; --bad-pale:#fbe6e0; --today:#e8a33a;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--font)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--today);outline-offset:2px}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+header{padding-block:32px 20px}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+header p{max-width:62ch;margin-top:10px;color:var(--soft)}
+.days{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.days button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.days button:hover{border-color:var(--pick)}
+.days button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.board{background:var(--card);border-radius:10px;overflow-x:auto}
+.grid{min-width:860px;position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);padding:0 16px 10px 0}
+.grid>*{border-bottom:1px solid var(--line)}
+.grid>:nth-last-child(-n+2){border-bottom:0}
+.name{padding:10px 8px 10px 16px;line-height:1.25;position:sticky;left:0;background:var(--card);z-index:2}
+.name small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;min-height:56px}
+.dates{display:grid;grid-template-columns:repeat(14,1fr);font-size:13px;color:var(--soft);min-height:0}
+.dates span{padding:8px 0}
+.dates .now{color:var(--ink);font-weight:700}
+.stay{position:absolute;top:11px;height:34px;padding:0 8px;border:0;border-radius:6px;background:var(--stay);color:var(--stay-ink);font-size:14px;line-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.stay.bad{background:var(--bad-pale);color:var(--bad);font-weight:500}
+.stay.on{background:var(--bad);color:#fff}
+.stay.off{background:none;border:1px dashed var(--soft);color:var(--soft);line-height:32px}
+.stay.low{top:31px;height:22px;line-height:22px;font-size:13px}.stay.high{top:5px;height:22px;line-height:22px;font-size:13px}
+.line{position:absolute;top:0;bottom:0;width:2px;background:var(--today)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start;padding-block:24px 40px}
+h2{font-size:20px;line-height:1.3}
+.list{margin-top:12px;display:grid;gap:8px}
+.list button{width:100%;padding:12px 14px;text-align:left;border:2px solid transparent;border-radius:8px;background:var(--card);line-height:1.35}
+.list button:hover{border-color:var(--line)}
+.list button[aria-pressed=true]{border-color:var(--ink)}
+.list b{display:block;font-weight:500}
+.list small{color:var(--soft);font-size:14px}
+.list .done b{color:var(--soft);text-decoration:line-through}
+.box{background:var(--card);border-radius:10px;padding:20px;min-width:0}
+.box>p{margin-top:8px}
+h3{margin-top:20px;font-size:16px}
+dl{margin-top:6px}
+dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}
+blockquote{margin:8px 0 0;padding:14px 16px;border-radius:8px;background:var(--ground)}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.act button{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--pick);color:#fff;font-weight:500}
+.act button:hover{background:#17574a}
+.act span{color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:15px}
+footer p{max-width:72ch}
+footer a{color:var(--ink)}
+@media (max-width:820px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:108px minmax(0,1fr)}.name{padding-left:12px;font-size:15px}
+  .box{padding:16px}
+  dl div{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+  <h1>What to fix before the guests arrive</h1>
+  <p>Six villas. The bookings, the payments, the guest forms and the team's calendar live in four systems. This check reads all four every morning and lists where they disagree.</p>
+  <div class="days" id="days" role="group" aria-label="Choose the morning"></div>
+</header>
+<section class="board" aria-label="Bookings from 12 to 25 June" tabindex="0"><div class="grid" id="grid"></div></section>
+<main>
+  <section><h2 id="head" aria-live="polite"></h2><ul class="list" id="list"></ul></section>
+  <section class="box" id="box"></section>
+</main>
+<footer><p>The villas, guests and records are invented. The rules are fixed code that runs in your browser: no language model, no server, and nothing is sent. The <a href="https://github.com/jvictormaynard/demos/tree/main/arrivals-check">code and its nine tests</a> are public. Built with Claude Code by <a href="https://victormaynard.com">João Victor Maynard</a>.</p></footer>
+</div>
+<script type="module">
+import * as data from "./data.mjs";
+import { check, daysBetween } from "./check.mjs";
+
+const $ = id => document.getElementById(id), START = "2027-06-12", DAYS = 14;
+const add = (d, n) => new Date(Date.parse(d + "T00:00Z") + n * 86400000).toISOString().slice(0, 10);
+const label = (d, o) => new Date(d + "T00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
+const mornings = ["2027-06-13", "2027-06-15", "2027-06-17", "2027-06-18"];
+let today = "2027-06-17", chosen = null;
+const approved = new Set();
+
+$("days").innerHTML = mornings.map(d => `<button data-d="${d}">${label(d, { weekday: "short", day: "numeric", month: "short" })}</button>`).join("");
+
+function draw() {
+  const found = check(data, today);
+  if (!found.some(f => f.id === chosen)) chosen = found[0]?.id ?? null;
+  const f = found.find(x => x.id === chosen), open = found.filter(x => !approved.has(x.id));
+  for (const b of $("days").children) b.setAttribute("aria-pressed", b.dataset.d === today);
+
+  const pos = d => Math.min(Math.max(daysBetween(START, d), 0), DAYS) / DAYS * 100;
+  $("grid").innerHTML = `<div class="name"></div><div class="dates">${Array.from({ length: DAYS }, (_, i) => add(START, i)).map(d => `<span class="${d === today ? "now" : ""}">${label(d, { weekday: "short", day: "numeric" })}</span>`).join("")}</div>` +
+    data.villas.map(v => {
+      const mine = data.bookings.filter(b => b.villa === v.id);
+      return `<div class="name">${v.name}<small>${v.place}, sleeps ${v.sleeps}</small></div><div class="track">${mine.map((b, i) => {
+        const clash = mine.findIndex((o, j) => j !== i && o.status === "confirmed" && b.status === "confirmed" && o.from < b.to && b.from < o.to);
+        const row = clash < 0 ? "" : clash > i ? "high" : "low";
+        const state = b.status === "cancelled" ? "off" : f?.bookings.includes(b.id) ? "on" : open.some(x => x.bookings.includes(b.id)) ? "bad" : "";
+        return `<div class="stay ${state} ${row}" style="left:calc(${pos(b.from)}% + 2px);width:calc(${pos(b.to) - pos(b.from)}% - 4px)" title="${b.guest}, ${b.channel}">${b.guest}${b.status === "cancelled" ? " (cancelled)" : ""}</div>`;
+      }).join("")}<i class="line" style="left:${pos(today)}%"></i></div>`;
+    }).join("");
+
+  $("head").textContent = !found.length ? "Nothing to fix this morning" : open.length ? `${open.length} ${open.length === 1 ? "thing" : "things"} to fix` : "Every message is approved";
+  $("list").innerHTML = found.map(x => `<li><button data-id="${x.id}" class="${approved.has(x.id) ? "done" : ""}" aria-pressed="${x.id === chosen}"><b>${x.title}</b><small>${data.villas.find(v => v.id === x.villa).name}, ${label(x.on, { weekday: "short", day: "numeric", month: "short" })}</small></button></li>`).join("");
+
+  $("box").innerHTML = !f ? `<h2>All four systems agree</h2><p>No arrivals in the next five days are missing money, ID details or time to clean.</p>` :
+    `<h2>${f.title}</h2><p>${f.why}</p><h3>Where this comes from</h3><dl>${f.records.map(([s, t]) => `<div><dt>${s}</dt><dd>${t}</dd></div>`).join("")}</dl>` +
+    (f.message ? `<h3>${f.kind === "transfer" ? "Message to the driver" : "Message to the guest"}</h3><blockquote>${f.message}</blockquote><div class="act">${approved.has(f.id) ? "<span>Approved. In a real setup it would go out now.</span>" : `<button data-ok="${f.id}">Approve message</button><span>Nothing goes out without a person.</span>`}</div>` : `<p>There's no message to send. Someone has to look at this booking.</p>`);
+}
+$("days").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { today = b.dataset.d; chosen = null; draw(); } });
+$("list").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { chosen = b.dataset.id; draw(); $("list").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); if (innerWidth <= 820) $("box").scrollIntoView({ block: "start" }); } });
+$("box").addEventListener("click", e => { const b = e.target.closest("[data-ok]"); if (b) { approved.add(b.dataset.ok); draw(); } });
+draw();
+</script>
+</body>
+</html>
