@@ -1,0 +1,31 @@
+/* Both frameworks on one page. Three decisions make that safe:
+
+   1. Bootstrap goes into its own layer, below Tailwind's utilities. Tailwind 4 keeps its utilities in a layer,
+      and CSS outside any layer beats every layer, so a plain Bootstrap import would win against Tailwind.
+   2. Tailwind's classes carry a prefix (tw:), because both define names such as .container, .border and .collapse.
+   3. Tailwind's reset stays off until the last Bootstrap part is gone. It would strip the parts not moved yet. */
+@layer theme, bootstrap, base, utilities;
+
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+@import "@fontsource-variable/figtree";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --color-ink: #17233a;
+  --color-soft: #55617a;
+  --color-line: #d9dfe9;
+  --color-page: #eef1f6;
+  --color-panel: #ffffff;
+  --color-sea: #0b6e75;
+  --color-sea-dark: #07545a;
+  --color-sea-pale: #dcf0f0;
+  --color-warn: #a63a12;
+  --color-warn-pale: #fdeee6;
+}
+
+@layer base {
+  body { background: var(--tw-color-page); }
+  :where(button, input, textarea, a, [tabindex]):focus-visible { outline: 3px solid var(--tw-color-sea); outline-offset: 2px; }
+}
