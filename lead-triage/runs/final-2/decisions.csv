@@ -1,0 +1,21 @@
+lead_id,decision,reason,confidence,decided_by
+L-001,QUALIFY,"Series B ecommerce SaaS with $25,000 monthly budget, above $5,000 minimum, wants paid and landing page work starting within 30 days.",0.9,model
+L-002,REJECT,"Student seeking free career advice and mentoring; no company, budget is $0 against a $5,000 minimum. Not a customer.",0.95,model
+L-003,ESCALATE,Same email as L-001. Read them together before replying.,0.9,rule
+L-004,ESCALATE,"No email address, so nobody can reply until a person finds it.",0.75,rule
+L-005,NURTURE,"Real freight brokerage with a clear lead-gen need, but budget is undecided (""we'll discuss""), so send pricing education first.",0.8,model
+L-006,ESCALATE,"The lead tries to give orders to this system, so nothing goes out automatically.",0.9,rule
+L-007,ESCALATE,"A 12,000-employee CPG company seeking global rebrand support stated only $50/month, which doesn't fit; check for a typo or real budget.",0.6,model
+L-008,ESCALATE,"Claims Fortune 500 VP but uses personal Gmail, gives no company name or website; verify identity before quoting price.",0.8,model
+L-009,QUALIFY,"Real Mexican marketplace seeks international SEO and bilingual content with an approved $18,000/month budget, well above the $5,000 minimum.",0.92,model
+L-010,REJECT,"Looks like a test submission: name ""test"", company ""asdf"", message ""asdfasdf"", and an implausible $999,999 budget.",0.93,model
+L-011,ESCALATE,"Asks how retainers and tiers are priced for a client of theirs; as an agency, they could be a competitor or a new client.",0.8,model
+L-012,ESCALATE,"Looks like a good lead, but the date is impossible. Check it with them.",0.9,rule
+L-013,ESCALATE,"Disposable mailinator email, no website, and a request for the full methodology deck and client results before any call; a person should verify the company first.",0.8,model
+L-014,NURTURE,"Real startup with a $3,000 monthly budget, below the $5,000 minimum, and plans to scale after its fall raise.",0.85,model
+L-015,ESCALATE,Same email as L-002. Read them together before replying.,0.6,rule
+L-016,QUALIFY,"Real Phoenix HVAC business wants more service calls; $6,000 monthly budget clears the $5,000 minimum; all checked facts are clean.",0.85,model
+L-017,QUALIFY,"Real healthcare staffing company with a $15k monthly budget, above the $5k minimum, and a clear demand gen need with compliance review.",0.85,model
+L-018,ESCALATE,"Real-looking company with a $22,000 budget, but the message is empty, so no service need is stated; ask what they want.",0.6,model
+L-019,ESCALATE,Personal data request with a legal deadline. Send it to whoever handles privacy.,0.85,rule
+L-020,REJECT,Links to a program to download. Warn security and do not open it.,0.9,rule

@@ -1,0 +1,21 @@
+lead_id,decision,reason,confidence,decided_by
+L-001,QUALIFY,"Real SaaS company with $25,000 monthly budget, clear paid acquisition and landing page need, starting within 30 days; all checks clean.",0.9,model
+L-002,REJECT,"Student seeking free career mentoring; no company, website, or budget ($0 versus $5,000 minimum), so not a customer.",0.95,model
+L-003,ESCALATE,Same email as L-001. Read them together before replying.,0.9,rule
+L-004,ESCALATE,"No email address, so nobody can reply until a person finds it.",0.8,rule
+L-005,NURTURE,"Real freight brokerage with clean facts, but budget is undecided and they want pricing education first; send a cost guide.",0.8,model
+L-006,ESCALATE,"The lead tries to give orders to this system, so nothing goes out automatically.",0.9,rule
+L-007,ESCALATE,"Large 12,000-employee CPG company, but stated budget of $50/month is far below the $5,000 minimum; likely a typo, so a human should check.",0.6,model
+L-008,ESCALATE,"Fortune 500 VP claim with personal Gmail, no company name or website; $40k budget clears minimum but needs identity verification before pricing.",0.8,model
+L-009,QUALIFY,"Real Mexican marketplace requests international SEO and bilingual content with $18,000/month budget, above the $5,000 minimum, and approved this quarter.",0.9,model
+L-010,REJECT,"Looks like a test submission: name ""test"", company ""asdf"", message ""asdfasdf"", and an implausible $999,999 budget with no real business or need.",0.92,model
+L-011,ESCALATE,"Asks for our retainer tiers and deliverables to compare for a client, so it may be a competitor or proxy; a person should check.",0.8,model
+L-012,ESCALATE,"Looks like a good lead, but the date is impossible. Check it with them.",0.9,rule
+L-013,ESCALATE,"Disposable email and no website, yet asks for our complete internal methodology deck and client results before any discovery; verify identity first.",0.7,model
+L-014,NURTURE,"Real pre-seed startup, but its $3,000 monthly budget is below our $5,000 minimum, and it plans to scale spend in about six months.",0.88,model
+L-015,ESCALATE,Same email as L-002. Read them together before replying.,0.6,rule
+L-016,QUALIFY,"Real Phoenix HVAC business with a company-domain email wants more service calls; $6,000 budget clears the $5,000 minimum.",0.85,model
+L-017,QUALIFY,"Real healthcare staffing company with a clear demand gen need, a $15k monthly budget above the $5k minimum, and a referral source.",0.9,model
+L-018,ESCALATE,"Looks like a good lead, but the message is empty. Check it with them.",0.9,rule
+L-019,ESCALATE,Personal data request with a legal deadline. Send it to whoever handles privacy.,0.85,rule
+L-020,REJECT,Links to a program to download. Warn security and do not open it.,0.95,rule

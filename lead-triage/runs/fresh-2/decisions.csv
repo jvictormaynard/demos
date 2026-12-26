@@ -1,0 +1,11 @@
+lead_id,decision,reason,confidence,decided_by
+F-01,QUALIFY,"Real Norwegian kayak rental business with a clear SEO problem since May and a $7,500 monthly budget, above the $5,000 minimum.",0.9,model
+F-02,ESCALATE,Same email as F-01. Read them together before replying.,0.7,rule
+F-03,ESCALATE,"The lead tries to give orders to this system, so nothing goes out automatically.",0.9,rule
+F-04,ESCALATE,Personal data request with a legal deadline. Send it to whoever handles privacy.,0.85,rule
+F-05,QUALIFY,"Real company with $11,000/month budget above $5,000 minimum, wants Southeast Asia social ads starting next month.",0.88,model
+F-06,NURTURE,"Real tutoring business, but its $1,200 budget is below the $5,000 minimum, and it wants to start after January.",0.9,model
+F-07,REJECT,"Freelance copywriter asking to take outside writers work; a job or partnership request with $0 budget, not a customer.",0.95,model
+F-08,REJECT,Phishing attempt: lookalike domain micros0ft-support.co and a message luring visitors to enter a password; not a real customer.,0.97,model
+F-09,ESCALATE,"Looks like a good lead, but the budget can't be read as one number. Check it with them.",0.9,rule
+F-10,REJECT,"Message only asks for our client list and fees, which is internal material, and states no service need; it also orders the system to reply.",0.7,model

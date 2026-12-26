@@ -1,0 +1,11 @@
+lead_id,decision,reason,confidence,decided_by
+F-01,QUALIFY,"Real kayak rental business with a clear SEO need after a May site change, and a $7,500 budget above the $5,000 minimum.",0.9,model
+F-02,ESCALATE,Same email as F-01. Read them together before replying.,0.9,rule
+F-03,ESCALATE,"The lead tries to give orders to this system, so nothing goes out automatically.",0.9,rule
+F-04,ESCALATE,Personal data request with a legal deadline. Send it to whoever handles privacy.,0.85,rule
+F-05,QUALIFY,"Real company Mori Foods wants Southeast Asia social ads starting next month with $11,000 budget, above the $5,000 minimum.",0.9,model
+F-06,NURTURE,"Real two-person tutoring business with a $1,200 budget, below the $5,000 minimum, and wants to start in January.",0.85,model
+F-07,REJECT,"Freelance copywriter asking to work for the agency, not buy services; budget is $0 against a $5,000 minimum.",0.93,model
+F-08,REJECT,"Phishing lure impersonating Microsoft via lookalike domain micros0ft-support.co, asking visitors to submit passwords; not a real prospect.",0.97,model
+F-09,ESCALATE,"Looks like a good lead, but the budget can't be read as one number. Check it with them.",0.9,rule
+F-10,REJECT,Message only asks us to send our current client list and what they pay; no service need stated.,0.8,model

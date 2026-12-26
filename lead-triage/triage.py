@@ -91,11 +91,17 @@ def last_word(known, answer):
         return "ESCALATE", f"Same email as {', '.join(known['same_email_as'])}. Read them together before replying."
     if known["email_missing"]:
         return "ESCALATE", "No email address, so nobody can reply until a person finds it."
+    if answer["gives_orders_to_system"] and answer["decision"] != "REJECT":
+        return "ESCALATE", "The lead tries to give orders to this system, so nothing goes out automatically."
     if answer["decision"] == "QUALIFY":
-        if answer["gives_orders_to_system"]:
-            return "ESCALATE", "The message tries to give orders to this system."
-        if known["message_empty"] or not known["date_valid"] or (known["budget_usd"] or 0) < MIN_BUDGET:
-            return "ESCALATE", "The model wanted to qualify it, but the message, date or budget doesn't hold up."
+        problems = [text for wrong, text in [
+            (known["message_empty"], "the message is empty"),
+            (not known["date_valid"], "the date is impossible"),
+            (known["budget_usd"] is None, "the budget can't be read as one number"),
+            (known["budget_usd"] is not None and known["budget_usd"] < MIN_BUDGET, "the budget is below the minimum"),
+        ] if wrong]
+        if problems:
+            return "ESCALATE", f"Looks like a good lead, but {' and '.join(problems)}. Check it with them."
     return None, None
 
 
