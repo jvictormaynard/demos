@@ -17,15 +17,17 @@ You need Python 3.10+ and the [Claude Code](https://claude.com/claude-code) comm
 
 ## Results
 
-I wrote down the answers I expected before running anything, and committed them first (`expected.csv`, commit `f4f71ac`).
+The expected answers were written before anything ran, and committed first (`expected.csv`, commit `f4f71ac`).
 
 | Run | As expected |
 |---|---|
 | First | 15 of 20 |
-| Final version, three times | 18 of 20 each time |
+| Final version, three times | 18, 18 and 19 of 20 |
 | Ten new leads the prompt was never tuned on, three times | 9 of 10 each time |
 
-No decision changed between repeats. Each remaining difference is about whether a bad lead is dropped or shown to a person. None went to sales.
+One lead changed between repeats: L-013, a throwaway address asking for internal material, was shown to a person twice and rejected once. Every remaining difference is about whether a bad lead is dropped or shown to a person. None went to sales.
+
+The final version sends 11 of the 20 to a person. The sample is full of traps, so I'd expect fewer on a normal week, but I haven't measured that.
 
 `python compare.py runs/first runs/final-1 runs/fresh-1` shows every difference.
 
@@ -39,3 +41,5 @@ The best lead on the list came back as "not ready". It wanted to start within 30
 - The list of throwaway addresses is five domains long.
 - It doesn't look the company up, so a well-written lie can pass.
 - The $5,000 minimum is my assumption.
+
+Built with Claude Code, which wrote the code and drafted the expected answers.
