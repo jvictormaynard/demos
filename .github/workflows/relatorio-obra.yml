@@ -1,0 +1,15 @@
+name: relatorio-obra
+on:
+  push:
+    paths: ["relatorio-obra/**", ".github/workflows/relatorio-obra.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: relatorio-obra } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test

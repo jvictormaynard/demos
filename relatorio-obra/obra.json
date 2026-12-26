@@ -1,0 +1,18 @@
+{
+  "obra": "UBS Jardim Aurora",
+  "semana": ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"],
+  "itens": [
+    {"codigo": "3.1", "nome": "Concreto fck 25 MPa em pilares", "unidade": "m³", "contratado": 42, "acumulado": 18, "concreto": true},
+    {"codigo": "4.2", "nome": "Alvenaria de bloco cerâmico, 14 cm", "unidade": "m²", "contratado": 860, "acumulado": 610},
+    {"codigo": "5.1", "nome": "Chapisco em parede interna", "unidade": "m²", "contratado": 1720, "acumulado": 300},
+    {"codigo": "6.3", "nome": "Tubo de esgoto PVC, 100 mm", "unidade": "m", "contratado": 96, "acumulado": 88}
+  ],
+  "mensagens": [
+    {"id": "m1", "dia": "2026-11-23", "de": "Edvaldo, mestre de obras", "texto": "Bom dia. Hoje 14 homens na obra. Levantamos 38 metros de parede de bloco no corredor dos consultórios. Choveu depois das 15h, paramos a parte de fora umas 2 horas."},
+    {"id": "m2", "dia": "2026-11-24", "de": "Edvaldo, mestre de obras", "texto": "Concretamos os pilares P7 a P12, deu 6,5 m3. O slump do caminhão bateu 10. Moldamos 6 corpos de prova. Efetivo 16."},
+    {"id": "m3", "dia": "2026-11-24", "de": "Lígia, técnica de qualidade", "texto": "Conferi a alvenaria do corredor dos consultórios: prumo e esquadro ok, ficha aprovada. A ficha dos pilares P7 a P12 também está aprovada."},
+    {"id": "m4", "dia": "2026-11-25", "de": "Edvaldo, mestre de obras", "texto": "15 homens hoje. Assentamos 12 metros de tubo de 100 do esgoto, dos banheiros até a caixa. Falta reaterrar."},
+    {"id": "m5", "dia": "2026-11-25", "de": "Lígia, técnica de qualidade", "texto": "Tubulação de esgoto de 100 testada com água, sem vazamento, ficha aprovada. No chapisco da sala de espera achei parte solta, ficha reprovada, vai refazer."},
+    {"id": "m6", "dia": "2026-11-27", "de": "Edvaldo, mestre de obras", "texto": "Chapisco da sala de espera refeito, 54 metros. Hoje 13 homens. O depósito entregou 40 sacos de cimento a menos, já avisei a Carla."}
+  ]
+}

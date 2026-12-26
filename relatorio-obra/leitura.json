@@ -1,0 +1,154 @@
+{
+ "m1": [
+  {
+   "tipo": "efetivo",
+   "item": "",
+   "valor": 14,
+   "local": "",
+   "trecho": "Hoje 14 homens na obra"
+  },
+  {
+   "tipo": "producao",
+   "item": "4.2",
+   "valor": 38,
+   "local": "corredor dos consultórios",
+   "trecho": "Levantamos 38 metros de parede de bloco"
+  },
+  {
+   "tipo": "chuva_horas",
+   "item": "",
+   "valor": 2,
+   "local": "parte de fora",
+   "trecho": "paramos a parte de fora umas 2 horas"
+  }
+ ],
+ "m2": [
+  {
+   "tipo": "producao",
+   "item": "3.1",
+   "valor": 6.5,
+   "local": "P7 a P12",
+   "trecho": "Concretamos os pilares P7 a P12, deu 6,5 m3"
+  },
+  {
+   "tipo": "slump_cm",
+   "item": "",
+   "valor": 10,
+   "local": "",
+   "trecho": "O slump do caminhão bateu 10"
+  },
+  {
+   "tipo": "corpos_de_prova",
+   "item": "",
+   "valor": 6,
+   "local": "",
+   "trecho": "Moldamos 6 corpos de prova"
+  },
+  {
+   "tipo": "efetivo",
+   "item": "",
+   "valor": 16,
+   "local": "",
+   "trecho": "Efetivo 16"
+  }
+ ],
+ "m3": [
+  {
+   "tipo": "ficha",
+   "item": "4.2",
+   "valor": "aprovada",
+   "local": "corredor dos consultórios",
+   "trecho": "alvenaria do corredor dos consultórios: prumo e esquadro ok, ficha aprovada"
+  },
+  {
+   "tipo": "ficha",
+   "item": "3.1",
+   "valor": "aprovada",
+   "local": "pilares P7 a P12",
+   "trecho": "ficha dos pilares P7 a P12 também está aprovada"
+  }
+ ],
+ "m4": [
+  {
+   "tipo": "efetivo",
+   "item": "",
+   "valor": 15,
+   "local": "",
+   "trecho": "15 homens hoje"
+  },
+  {
+   "tipo": "producao",
+   "item": "6.3",
+   "valor": 12,
+   "local": "dos banheiros até a caixa",
+   "trecho": "Assentamos 12 metros de tubo de 100 do esgoto"
+  },
+  {
+   "tipo": "ocorrencia",
+   "item": "",
+   "valor": "Falta reaterrar",
+   "local": "",
+   "trecho": "Falta reaterrar."
+  }
+ ],
+ "m5": [
+  {
+   "tipo": "ficha",
+   "item": "6.3",
+   "valor": "aprovada",
+   "local": "",
+   "trecho": "ficha aprovada"
+  },
+  {
+   "tipo": "ficha",
+   "item": "5.1",
+   "valor": "reprovada",
+   "local": "sala de espera",
+   "trecho": "ficha reprovada"
+  },
+  {
+   "tipo": "ocorrencia",
+   "item": "",
+   "valor": "parte solta no chapisco",
+   "local": "sala de espera",
+   "trecho": "achei parte solta"
+  },
+  {
+   "tipo": "ocorrencia",
+   "item": "",
+   "valor": "chapisco será refeito",
+   "local": "sala de espera",
+   "trecho": "vai refazer"
+  }
+ ],
+ "m6": [
+  {
+   "tipo": "producao",
+   "item": "5.1",
+   "valor": 54,
+   "local": "sala de espera",
+   "trecho": "Chapisco da sala de espera refeito, 54 metros"
+  },
+  {
+   "tipo": "ocorrencia",
+   "item": "",
+   "valor": "chapisco da sala de espera refeito",
+   "local": "sala de espera",
+   "trecho": "Chapisco da sala de espera refeito"
+  },
+  {
+   "tipo": "efetivo",
+   "item": "",
+   "valor": 13,
+   "local": "",
+   "trecho": "Hoje 13 homens."
+  },
+  {
+   "tipo": "ocorrencia",
+   "item": "",
+   "valor": "depósito entregou 40 sacos de cimento a menos",
+   "local": "depósito",
+   "trecho": "O depósito entregou 40 sacos de cimento a menos"
+  }
+ ]
+}

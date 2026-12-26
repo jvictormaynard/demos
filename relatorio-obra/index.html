@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de obra</title>
+<meta name="description" content="As mensagens do mestre de obras viram o relatório da semana. Cada número mostra de onde veio, e o que não fecha espera uma pessoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mensagens da obra à esquerda, folha do relatório à direita. Clicar num número acende a frase que o sustenta. */
+:root{--bg:#dfe3e1;--ink:#1d2523;--soft:#55615d;--line:#c9d0cd;--paper:#fff;--bubble:#f4f6f5;--mark:#ffd84a;--wait:#8f3d00;--wait-bg:#fff1e0;--go:#0f5c4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0f5c4a;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 20px 48px}
+h1{font-size:clamp(27px,3.8vw,42px);line-height:1.1;letter-spacing:-.025em;font-weight:700;max-width:22ch;text-wrap:balance}
+.lead{margin-top:12px;max-width:62ch;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;margin-top:28px;align-items:start}
+h2{font-size:19px;line-height:1.3}
+#msgs li{margin-top:12px;padding:12px 16px;border-radius:4px 14px 14px 14px;background:var(--bubble)}
+#msgs b{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+#msgs mark{background:none;color:inherit;border-radius:3px;transition:background .2s}
+#msgs mark.on{background:var(--mark);box-shadow:0 0 0 3px var(--mark)}
+.paper{background:var(--paper);padding:30px 34px 34px;border-radius:2px;box-shadow:0 1px 3px #0002}
+.paper header{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:start;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.paper header p{color:var(--soft)}
+.paper header h2{font-size:23px;letter-spacing:-.015em}
+.save{border:0;border-radius:6px;padding:11px 18px;background:var(--go);color:#fff;font-weight:600}
+.save:hover{background:#0b4638}.save:disabled{opacity:.6;cursor:progress}
+.paper h3{margin-top:26px;font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);padding:6px 12px 6px 0;vertical-align:bottom}
+td{border-top:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--wait);font-size:14px}
+.src{border:0;border-bottom:2px solid var(--mark);background:none;padding:0 1px;font-weight:600;text-align:left}
+.src:hover,.src.on{background:var(--mark)}
+#pend li{margin-top:10px;padding:14px 16px;background:var(--wait-bg);border-radius:6px}
+#pend b{font-weight:600;color:var(--wait)}
+#pend button{margin-top:10px;min-height:42px;padding:8px 14px;border:1px solid var(--wait);border-radius:6px;background:#fff;font-weight:600}
+#pend button:hover{background:var(--wait);color:#fff}
+.none{margin-top:8px;color:var(--soft)}
+.undo{margin-top:12px;border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.occ li{padding:8px 0;border-top:1px solid var(--line);margin-top:0}.occ{margin-top:8px}
+.after{margin-top:32px;max-width:70ch;color:var(--soft)}.after p+p{margin-top:8px}.after a{color:var(--go)}
+@media(min-width:861px){#msgs{position:sticky;top:20px}}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:24px}.paper{padding:22px 18px}}
+@media(max-width:560px){#serv thead{display:none}#serv tr{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);padding:10px 0}#serv td{border:0;padding:4px 0;text-align:left}#serv td:first-child{grid-column:1/-1}#serv td[data-t]::before{content:attr(data-t);display:block;font-size:14px;color:var(--soft)}}
+@media(prefers-reduced-motion:reduce){#msgs mark{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>As mensagens da obra viram o relatório da semana.</h1>
+<p class="lead">Clique num número para ver a frase de onde ele saiu. O que não fecha com o contrato ou com a ficha de verificação não entra na medição: vira pergunta para alguém.</p>
+<div class="cols">
+<section id="chat"><h2>O que chegou no celular</h2><ul id="msgs"></ul></section>
+<article class="paper" id="paper"></article>
+</div>
+<div class="after">
+<p>A obra, as pessoas e as quantidades são inventadas. Um modelo de IA leu as mensagens uma vez, e a leitura está guardada na página. O que entra na medição é decidido por regras fixas: frase que não está na mensagem ou número que não está na frase é recusado. As regras são exemplo; quem define as suas é a engenharia da obra.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/relatorio-obra">Código e testes</a></p>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js" defer></script>
+<script type="module">
+import { montar, fmt, data } from "./regras.js";
+const [obra, leitura] = await Promise.all(["obra.json", "leitura.json"].map(f => fetch(f).then(r => r.json())));
+const $ = id => document.getElementById(id);
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(x => x != null)); return e; };
+const frase = t => t[0].toUpperCase() + t.slice(1).replace(/\.$/, "");
+const feito = s => `${fmt(s.quantidade)} ${s.motivo.startsWith("metro") ? "metros" : s.unidade}`;
+let resolvido = {}, r;
+
+// Cada trecho usado vira uma marca dentro da mensagem.
+const marcas = new Map();
+$("msgs").append(...obra.mensagens.map(m => {
+  const p = el("p"), usados = [...new Set((leitura[m.id] || []).map(f => f.trecho))]
+    .map(t => [m.texto.indexOf(t), t]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0] || b[1].length - a[1].length);
+  let fim = 0;
+  for (const [i, t] of usados) {
+    if (i < fim) { marcas.set(m.id + t, [...marcas.values()].at(-1)); continue; }
+    const k = el("mark", {}, t); marcas.set(m.id + t, k);
+    p.append(m.texto.slice(fim, i), k); fim = i + t.length;
+  }
+  p.append(m.texto.slice(fim));
+  return el("li", {}, el("b", {}, `${data(m.dia)}, ${m.de}`), p);
+}));
+
+function fonte(texto, fatos) {
+  const b = el("button", { className: "src", type: "button" }, texto);
+  b.setAttribute("aria-label", `${texto}: mostrar a mensagem`);
+  b.onclick = () => {
+    document.querySelectorAll(".on").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    const ks = [].concat(fatos).map(f => marcas.get(f.mensagem + f.trecho)); ks.forEach(k => k.classList.add("on"));
+    ks[0].scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  };
+  return b;
+}
+const td = (c, t, ...k) => { const e = el("td", { className: c }, ...k); if (t) e.dataset.t = t; return e; };
+const cabeca = (...h) => el("thead", {}, el("tr", {}, ...h.map(([t, c]) => el("th", { className: c || "", scope: "col" }, t))));
+
+function desenhar() {
+  r = montar(obra, leitura, resolvido);
+  const serv = el("table", { id: "serv" }, cabeca(["Serviço"], ["Feito", "n"], ["A medir", "n"], ["Acumulado", "n"]),
+    el("tbody", {}, ...r.servicos.map(s => el("tr", {},
+      td("", "", `${s.codigo} ${s.nome}`, s.motivo ? el("small", {}, s.motivo) : null),
+      td("n", "Feito", s.quantidade ? fonte(feito(s), s.feito) : "0"),
+      td("n", "A medir", `${fmt(s.medir)} ${s.unidade}`),
+      td("n", "Acumulado", `${fmt(s.acumulado + s.medir)} de ${fmt(s.contratado)}`)))));
+  const dias = el("table", {}, cabeca(["Dia"], ["Pessoas", "n"], ["Observação"]), el("tbody", {}, ...r.dias.map(d => el("tr", {},
+    td("", "", data(d.dia)), td("n", "", d.pessoas ? fonte(fmt(d.pessoas.valor), d.pessoas) : "–"),
+    td("", "", d.chuva ? fonte(`${fmt(d.chuva.valor)} h paradas por chuva (${d.chuva.local})`, d.chuva) : d.nota)))));
+  const pend = el("ul", { id: "pend" }, ...r.pendencias.map(p => el("li", {}, el("b", {}, p.quem + ". "), p.texto,
+    p.acao ? el("div", {}, el("button", { type: "button", onclick: () => { resolvido[p.id] = p.valor; desenhar(); } }, p.acao)) : null)));
+  const botao = el("button", { className: "save", type: "button", onclick: baixar }, "Baixar em Word");
+  $("paper").replaceChildren(
+    el("header", {}, el("div", {}, el("h2", {}, r.obra), el("p", {}, `Relatório de ${data(obra.semana[0])} a ${data(obra.semana.at(-1))}`)), botao),
+    el("h3", {}, r.pendencias.length ? `Falta resolver (${r.pendencias.length})` : "Falta resolver"),
+    r.pendencias.length ? pend : el("p", { className: "none" }, "Nada pendente. O relatório pode ir para a engenheira revisar e assinar."),
+    Object.keys(resolvido).length ? el("button", { className: "undo", type: "button", onclick: () => { resolvido = {}; desenhar(); } }, "Desfazer as respostas") : "",
+    el("h3", {}, "Serviços da semana"), serv,
+    el("h3", {}, "Concreto"),
+    el("p", {}, "Slump de ", fonte(`${fmt(r.concreto.slump.valor)} cm`, r.concreto.slump), " e ", fonte(`${fmt(r.concreto.corpos.valor)} corpos de prova`, r.concreto.corpos), ". O resultado de 28 dias sai em 22/12."),
+    el("h3", {}, "Dias"), el("div", { className: "scroll" }, dias),
+    el("h3", {}, "Ocorrências"), el("ul", { className: "occ" }, ...r.ocorrencias.map(o => el("li", {}, `${data(o.dia)}: `, fonte(frase(o.valor), o)))));
+}
+
+async function baixar(e) {
+  const b = e.currentTarget; b.disabled = true;
+  try {
+    const D = window.docx, P = (t, o = {}) => new D.Paragraph({ children: [new D.TextRun({ text: t, bold: o.bold })], heading: o.h, spacing: { after: 100 }, bullet: o.item ? { level: 0 } : undefined });
+    const tabela = (linhas, larg) => new D.Table({ width: { size: 9638, type: D.WidthType.DXA }, columnWidths: larg, rows: linhas.map((l, i) => new D.TableRow({ tableHeader: !i, cantSplit: true, children: l.map((c, j) =>
+      new D.TableCell({ width: { size: larg[j], type: D.WidthType.DXA }, margins: { top: 60, bottom: 60, left: 90, right: 90 }, shading: i ? undefined : { fill: "E6EBE9" }, children: [new D.Paragraph({ children: [new D.TextRun({ text: c, bold: !i })] })] })) })) });
+    const doc = new D.Document({ creator: "Exemplo", title: r.obra, styles: { default: { document: { run: { font: "Arial", size: 21 } }, heading1: { run: { font: "Arial", size: 34, bold: true, color: "1D2523" } }, heading2: { run: { font: "Arial", size: 25, bold: true, color: "0F5C4A" }, paragraph: { spacing: { before: 280, after: 100 } } } } },
+      sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children: [
+        P(r.obra, { h: D.HeadingLevel.HEADING_1 }), P(`Relatório de ${data(obra.semana[0])} a ${data(obra.semana.at(-1))}`),
+        P("Serviços da semana", { h: D.HeadingLevel.HEADING_2 }),
+        tabela([["Serviço", "Feito", "A medir", "Acumulado"], ...r.servicos.map(s => [`${s.codigo} ${s.nome}${s.motivo ? ` (${s.motivo})` : ""}`, feito(s), `${fmt(s.medir)} ${s.unidade}`, `${fmt(s.acumulado + s.medir)} de ${fmt(s.contratado)}`])], [4638, 1500, 1500, 2000]),
+        P("Concreto", { h: D.HeadingLevel.HEADING_2 }), P(`Slump de ${fmt(r.concreto.slump.valor)} cm e ${fmt(r.concreto.corpos.valor)} corpos de prova.`),
+        P("Dias", { h: D.HeadingLevel.HEADING_2 }),
+        tabela([["Dia", "Pessoas", "Observação"], ...r.dias.map(d => [data(d.dia), d.pessoas ? fmt(d.pessoas.valor) : "–", d.chuva ? `${fmt(d.chuva.valor)} h paradas por chuva (${d.chuva.local})` : d.nota])], [1500, 1500, 6638]),
+        P("Ocorrências", { h: D.HeadingLevel.HEADING_2 }), ...r.ocorrencias.map(o => P(`${data(o.dia)}: ${frase(o.valor)}`, { item: true })),
+        P("Falta resolver", { h: D.HeadingLevel.HEADING_2 }), ...(r.pendencias.length ? r.pendencias.map(p => P(`${p.quem}: ${p.texto}`, { item: true })) : [P("Nada pendente.")]),
+        P("De onde veio cada quantidade", { h: D.HeadingLevel.HEADING_2 }), ...r.servicos.flatMap(s => s.feito.map(f => P(`${s.codigo}, ${data(f.dia)}: “${f.trecho}”`, { item: true }))),
+      ] }] });
+    const a = el("a", { href: URL.createObjectURL(await D.Packer.toBlob(doc)), download: "relatorio-de-obra.docx" });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch { b.textContent = "Não deu para gerar. Tente de novo"; }
+  b.disabled = false;
+}
+desenhar();
+</script>
+</body>
+</html>

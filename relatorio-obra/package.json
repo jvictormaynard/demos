@@ -1,0 +1,1 @@
+{ "name": "relatorio-obra", "private": true, "type": "module", "scripts": { "test": "node --test" } }
