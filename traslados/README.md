@@ -13,7 +13,7 @@ Oito conversas de WhatsApp de uma empresa de transfer. O sistema lê cada uma, d
 
 [ler.mjs](ler.mjs) manda cada conversa para um modelo, que devolve só os dados: idioma, trajeto, dia, pessoas, voo e em que pé está. [regras.mjs](regras.mjs) decide o resto com contas e textos fixos, sem modelo. As leituras ficam em [leitura.json](leitura.json), então a página abre sem chave.
 
-Em duas rodadas com o Claude Haiku 5.5, os 64 campos saíram iguais à conferência feita à mão. São conversas inventadas e curtas; conversa de verdade vai errar mais, e por isso alguém lê antes de mandar.
+Com o Claude Haiku 5.5, a primeira rodada acertou os 64 campos conferidos à mão e a segunda acertou 63: o modelo deduziu que a viagem da Helena era hoje, embora a conversa não diga a data. Isso não mudou o que o sistema decide. A página usa a primeira rodada. São conversas inventadas e curtas; conversa de verdade vai errar mais, e por isso alguém lê antes de mandar.
 
 ```
 node --test     # oito testes, sem instalar nada
