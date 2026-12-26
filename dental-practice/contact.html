@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ask for an appointment, Wrenfold Dental Practice</title><meta name="description" content="Ask for an appointment or about joining the practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c43f4c'/%3E%3Cpath d='M8 25V13q0-6 8-6t8 6v12z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="example"><div class="in">Example site by João Victor Maynard. This practice isn't real. <a href="edit.html">See how staff change it</a></div></div>
+<div class="notice" data-notice hidden><div class="in"></div></div>
+<header><div class="in"><a class="name" href="index.html">Wrenfold Dental Practice</a><nav aria-label="Main"><a href="index.html#treatments">Treatments</a><a href="index.html#times">Opening times</a><a href="index.html#team">Our team</a><a href="contact.html" aria-current=page>Ask for an appointment</a></nav></div></header>
+<main id="main" class="page">
+<div class="in">
+<div id="ask"><h1>Ask for an appointment</h1><p class="lead">We reply on the next working day. In pain now? <a data-tel="Call "></a>, or NHS 111 when we're closed.</p>
+<form id="f" novalidate>
+<fieldset class="pick"><legend>What is it about?</legend>
+<label><input type="radio" name="about" value="A check-up" checked> A check-up</label><label><input type="radio" name="about" value="A treatment"> A treatment</label><label><input type="radio" name="about" value="Joining the practice"> Joining the practice</label></fieldset>
+<div><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
+<div><label for="c">Phone or email<small>We'll use it to answer this request</small></label><input id="c" name="contact" required></div>
+<fieldset class="pick"><legend>When suits you?</legend><label><input type="checkbox" name="when" value="Mornings"> Mornings</label><label><input type="checkbox" name="when" value="Afternoons"> Afternoons</label></fieldset>
+<div><label for="m">Anything we should know? <small>For example, that you're nervous or need step-free access. Please leave out medical details, we'll ask for those in person.</small></label><textarea id="m" name="note" rows="4"></textarea></div>
+<div><button class="btn">Send request</button></div>
+</form></div>
+<div id="done" tabindex="-1" hidden><h1>That's all we'd need</h1><p class="lead">This is an example, so nothing was sent or saved. On a real site the practice would get:</p><div class="box"><dl id="sum"></dl></div><p style="padding-top:24px"><a href="index.html">Back to the home page</a></p></div>
+</div>
+<script>
+if (new URLSearchParams(location.search).get("about")) document.querySelector('[value="A treatment"]').checked = true;
+const f = document.getElementById("f");
+f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  f.querySelectorAll(".err").forEach((x) => x.remove());
+  const ok = { n: (v) => v ? "" : "Please add your name.", c: (v) => /^\S+@\S+\.\S+$/.test(v) || v.replace(/\D/g, "").length >= 10 ? "" : "Please add a full phone number or an email address." };
+  let first;
+  for (const id in ok) {
+    const i = document.getElementById(id), msg = ok[id](i.value.trim());
+    i.setAttribute("aria-invalid", !!msg); i.removeAttribute("aria-describedby");
+    if (msg) { i.insertAdjacentHTML("afterend", `<p class="err" id="${id}-e">${msg}</p>`); i.setAttribute("aria-describedby", id + "-e"); first ??= i; }
+  }
+  if (first) return first.focus();
+  const d = new FormData(f), rows = [["About", d.get("about")], ["Name", d.get("name")], ["Contact", d.get("contact")], ["Best time", d.getAll("when").join(" or ") || "Any time"], ["Note", d.get("note") || "None"]];
+  const dl = document.getElementById("sum"); dl.textContent = "";
+  for (const [k, v] of rows) { const p = document.createElement("div"), b = document.createElement("b"); b.textContent = k + ": "; p.append(b, v); dl.append(p); }
+  document.getElementById("ask").hidden = true; const done = document.getElementById("done"); done.hidden = false; done.focus(); scrollTo(0, 0);
+});
+</script>
+</main>
+<footer><div class="in">
+<p>Wrenfold Dental Practice, 12 Example Street, Wrenfold. <a data-tel="Phone "></a></p>
+<p>On a real site this is where the practice shows what the General Dental Council asks for: names and registration numbers, the complaints procedure and the date the page was last updated.</p>
+<p>Last updated 26 December 2026. <a href="../">More examples</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>

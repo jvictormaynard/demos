@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Change the site, Wrenfold Dental Practice</title><meta name="description" content="How practice staff change the notice and opening times.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c43f4c'/%3E%3Cpath d='M8 25V13q0-6 8-6t8 6v12z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="example"><div class="in">Example site by João Victor Maynard. This practice isn't real. <a href="edit.html">See how staff change it</a></div></div>
+<div class="notice" data-notice hidden><div class="in"></div></div>
+<header><div class="in"><a class="name" href="index.html">Wrenfold Dental Practice</a><nav aria-label="Main"><a href="index.html#treatments">Treatments</a><a href="index.html#times">Opening times</a><a href="index.html#team">Our team</a><a href="contact.html">Ask for an appointment</a></nav></div></header>
+<main id="main" class="page wide">
+<div class="in"><h1>Change the site yourself</h1><p class="lead" style="padding-bottom:30px">Staff can post a notice or change the opening times without calling a developer. Try it: your changes show on every page, only in this browser.</p>
+<div class="edit"><form id="e"><div><label for="no">Notice at the top<small>Leave it empty to hide it</small></label><textarea id="no" rows="3" maxlength="140"></textarea></div><div><label for="ph">Phone</label><input id="ph"></div><div><button class="btn">Save</button> <button class="btn line" type="button" id="r">Undo my changes</button><p id="ok" role="status" style="padding-top:12px;font-weight:700;color:var(--ok)"></p></div></form>
+<div><label style="padding-bottom:10px">Opening times<small>Like 9:00-13:00, 14:00-17:30, or Closed</small></label><div id="hs"></div></div></div>
+<div class="box"><h3>On your real site</h3><p style="padding-top:6px">Editing is behind a login, each person has their own account, and you can go back to an earlier version.</p></div></div>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  const $ = (i) => document.getElementById(i);
+  const fill = () => { const d = details(); $("no").value = d.notice; $("ph").value = d.phone; $("hs").innerHTML = Object.entries(d.hours).map(([k, v]) => `<div class="row"><label for="h-${k}">${k}</label><input id="h-${k}" data-day="${k}" form="e" value="${esc(v)}"></div>`).join(""); };
+  const keep = (v) => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); return true; } catch { return false; } };
+  fill();
+  $("e").addEventListener("submit", (ev) => {
+    ev.preventDefault(); let bad;
+    const hours = {}; document.querySelectorAll("[data-day]").forEach((i) => { const v = i.value.trim(), ok = /^closed$/i.test(v) || (/^\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}(\s*,\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})*$/.test(v) && spans(v).every(([a, b]) => mins(a) < mins(b) && mins(b) <= 1440)); i.setAttribute("aria-invalid", !ok); if (!ok) bad ??= i; hours[i.dataset.day] = v; });
+    if (bad) { $("ok").textContent = `Check ${bad.dataset.day}. Write it like 9:00-13:00, or Closed.`; return bad.focus(); }
+    const d = { notice: $("no").value, phone: $("ph").value, hours };
+    $("ok").textContent = keep(d) ? "Saved. The change is on every page." : "This browser doesn't let the page save, so nothing changed."; paint();
+  });
+  $("r").addEventListener("click", () => { keep(null); fill(); paint(); $("ok").textContent = "Back to how it was."; });
+});
+</script>
+</main>
+<footer><div class="in">
+<p>Wrenfold Dental Practice, 12 Example Street, Wrenfold. <a data-tel="Phone "></a></p>
+<p>On a real site this is where the practice shows what the General Dental Council asks for: names and registration numbers, the complaints procedure and the date the page was last updated.</p>
+<p>Last updated 26 December 2026. <a href="../">More examples</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
