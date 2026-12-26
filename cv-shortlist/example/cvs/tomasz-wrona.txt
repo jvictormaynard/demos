@@ -1,0 +1,12 @@
+TOMASZ WRONA
+Software engineer. Dublin. Married, two children.
+
+March 2024 to now: Kestrel Freight Systems
+- Build the tracking API in Node.js, used by 40 depots
+- Integrations with customs and carrier APIs (REST and SOAP)
+- MySQL, Redis, Docker, GitHub Actions
+
+2019 to February 2024: Kestrel Freight Systems
+- PHP developer on the older depot software
+
+Notice period: one month.

@@ -1,0 +1,9 @@
+AOIFE BRANNIGAN
+Full stack developer
+
+I have used Node.js at work since 2020, first at Lark Insurance (2020 to 2024)
+and now at Pennant (2023 to today).
+At Pennant I run the PostgreSQL database for claims, including backups and upgrades.
+Side project: a bus times app that reads the national transport API.
+
+Skills: TypeScript, Node.js, PostgreSQL, Kubernetes, Terraform.

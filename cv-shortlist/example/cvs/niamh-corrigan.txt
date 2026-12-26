@@ -1,0 +1,12 @@
+NIAMH CORRIGAN
+Backend developer, Galway
+
+2023 to now: Tidewell Bookings. Backend developer.
+Own the Node.js services behind hotel bookings. Moved the reporting queries
+to PostgreSQL and look after the database in production.
+Connected the platform to Stripe and to two channel managers through their APIs.
+
+2021 to 2023: Harbour Digital. Junior developer.
+Node.js and React for small business sites. Everything ran in Docker.
+
+Between contracts from 5 January 2027.

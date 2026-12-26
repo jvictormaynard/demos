@@ -1,0 +1,15 @@
+Backend Developer, contract, 6 months
+Client: an invented parcel company in Cork
+
+What you need
+- 3 years of commercial experience with Node.js
+- PostgreSQL in production
+- Experience building integrations with third-party APIs
+- Available to start in January
+
+Good to have
+- Docker
+- Experience in logistics
+
+Day rate up to EUR 400. Remote within Ireland, one day a month in Cork.
+We are looking for a young, energetic person who fits in with the team.

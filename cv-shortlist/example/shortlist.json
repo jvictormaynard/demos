@@ -1,0 +1,80 @@
+{
+  "job": "job.txt",
+  "requirements": [
+    {"id": "r1", "text": "3 years of commercial experience with Node.js", "must": true},
+    {"id": "r2", "text": "PostgreSQL in production", "must": true},
+    {"id": "r3", "text": "Experience building integrations with third-party APIs", "must": true},
+    {"id": "r4", "text": "Available to start in January", "must": true},
+    {"id": "r5", "text": "Docker", "must": false},
+    {"id": "r6", "text": "Experience in logistics", "must": false}
+  ],
+  "people": [
+    {
+      "name": "Aoife Brannigan",
+      "cv": "cvs/aoife-brannigan.txt",
+      "findings": [
+        {"requirement": "r1", "status": "shown", "quote": "I have used Node.js at work since 2020"},
+        {"requirement": "r2", "status": "shown", "quote": "At Pennant I run the PostgreSQL database for claims, including backups and upgrades."},
+        {"requirement": "r3", "status": "partly", "quote": "Side project: a bus times app that reads the national transport API.", "note": "Only a side project that reads one API. No integration built at work is stated."},
+        {"requirement": "r4", "status": "not stated"},
+        {"requirement": "r5", "status": "not stated"},
+        {"requirement": "r6", "status": "not stated"}
+      ],
+      "questions": [
+        "The CV gives Lark Insurance as 2020 to 2024 and Pennant as 2023 to today. Can you walk me through those dates?",
+        "Have you built an integration with a third-party API at work, and what was it?",
+        "When could you start? Is January possible?"
+      ]
+    },
+    {
+      "name": "Declan Moss",
+      "cv": "cvs/declan-moss.txt",
+      "findings": [
+        {"requirement": "r1", "status": "partly", "quote": "Final project in Node.js with a PostgreSQL database.", "note": "A bootcamp project. No commercial Node.js work is stated."},
+        {"requirement": "r2", "status": "partly", "quote": "Final project in Node.js with a PostgreSQL database.", "note": "A bootcamp project. Production use is not stated."},
+        {"requirement": "r3", "status": "not stated"},
+        {"requirement": "r4", "status": "shown", "quote": "I can start straight away."},
+        {"requirement": "r5", "status": "not stated"},
+        {"requirement": "r6", "status": "shown", "quote": "8 years driving and planning routes for a parcel company.", "note": "Operations work at a parcel company, not software."}
+      ],
+      "questions": [
+        "Have you used Node.js or PostgreSQL outside the bootcamp project, for example in your freelance work? For how long?",
+        "Have you connected an application to a third-party API? Tell me about it."
+      ]
+    },
+    {
+      "name": "Niamh Corrigan",
+      "cv": "cvs/niamh-corrigan.txt",
+      "findings": [
+        {"requirement": "r1", "status": "shown", "quote": "2023 to now: Tidewell Bookings. Backend developer. Own the Node.js services behind hotel bookings.", "note": "Harbour Digital (2021 to 2023) also lists Node.js."},
+        {"requirement": "r2", "status": "shown", "quote": "Moved the reporting queries to PostgreSQL and look after the database in production."},
+        {"requirement": "r3", "status": "shown", "quote": "Connected the platform to Stripe and to two channel managers through their APIs."},
+        {"requirement": "r4", "status": "shown", "quote": "Between contracts from 5 January 2027."},
+        {"requirement": "r5", "status": "shown", "quote": "Everything ran in Docker.", "note": "At Harbour Digital, 2021 to 2023."},
+        {"requirement": "r6", "status": "not stated"}
+      ],
+      "questions": [
+        "Which month did you start at Tidewell? I want to confirm the Node.js time adds up to three years.",
+        "Have you worked in or near logistics or delivery?",
+        "Do you still use Docker today?"
+      ]
+    },
+    {
+      "name": "Tomasz Wrona",
+      "cv": "cvs/tomasz-wrona.txt",
+      "findings": [
+        {"requirement": "r1", "status": "partly", "quote": "March 2024 to now: Kestrel Freight Systems - Build the tracking API in Node.js, used by 40 depots", "note": "Node.js since March 2024, which is under three years on these dates. The earlier role (2019 to February 2024) is listed as PHP."},
+        {"requirement": "r2", "status": "not stated"},
+        {"requirement": "r3", "status": "shown", "quote": "Integrations with customs and carrier APIs (REST and SOAP)"},
+        {"requirement": "r4", "status": "partly", "quote": "Notice period: one month.", "note": "No start date given. Whether a one month notice fits January depends on when notice would be given."},
+        {"requirement": "r5", "status": "shown", "quote": "MySQL, Redis, Docker, GitHub Actions"},
+        {"requirement": "r6", "status": "partly", "quote": "Kestrel Freight Systems", "note": "The CV never says logistics. Freight depots and carrier integrations point that way."}
+      ],
+      "questions": [
+        "Have you used Node.js before March 2024, for example alongside the PHP work?",
+        "The CV lists MySQL. Have you run PostgreSQL in production?",
+        "If you gave notice now, what would your first day be?"
+      ]
+    }
+  ]
+}
