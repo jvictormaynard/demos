@@ -1,0 +1,41 @@
+.adbox{container-type:size;container-name:ad;overflow:hidden;position:relative}
+.ad{--x:50%;position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--bg);color:var(--fg);font-family:"Schibsted Grotesk",system-ui,sans-serif;text-align:left}
+.ad *{margin:0}.ad .art{position:relative;overflow:hidden;min-width:0;min-height:0}.ad svg{display:block;width:100%;height:100%}
+.ad .sc{position:absolute;inset:0}
+.ad .copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(5px,4cqmin,30px);padding:clamp(9px,7cqmin,72px);min-width:0;min-height:0;overflow:hidden}
+.ad .logo{font-weight:800;font-size:clamp(11px,5cqmin,38px);line-height:1}
+.ad .head{font-weight:700;font-size:clamp(13px,min(9.5cqh,4cqw),76px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.ad .cta{background:var(--btn);color:var(--ink);font-weight:700;font-size:clamp(10px,4.4cqmin,30px);line-height:1;padding:.72em 1.05em;border-radius:99px;white-space:nowrap}
+.ad button{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.ad :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #14171a}
+/* reveal */
+.ad .over{clip-path:inset(0 0 0 var(--x))}
+.ad .line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.ad .line::after{content:"";position:absolute;top:50%;left:50%;width:clamp(20px,9cqmin,60px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314171a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/64% no-repeat}
+.ad input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ad .art:has(input:focus-visible){outline:3px solid #fff;outline-offset:-5px}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@media (prefers-reduced-motion:no-preference){.t-reveal.auto{animation:sweep 9s ease-in-out infinite}@keyframes sweep{0%,100%{--x:78%}50%{--x:22%}}.t-story .sc{transition:opacity .9s}.t-picker .obj svg *{transition:stroke .35s,fill .35s}.t-story .bars .on i{animation:fill 3.2s linear}.t-story.held .bars .on i{animation:none}@keyframes fill{from{width:0}}}
+/* hotspots: the pins hang on the picture, so they stay on their object at any crop */
+.t-hotspots .art{container-type:size}.t-hotspots .map{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:3/2;width:min(max(100cqw,150cqh),114cqw)}.t-hotspots .art{background:linear-gradient(var(--sky) 50%,var(--bg) 50%)}
+.ad .pin{position:absolute;width:clamp(18px,7cqmin,46px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 clamp(3px,1.4cqmin,9px) #ffffff66}
+.ad button.pin{background:#fff}.ad .pin::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#14171a}.ad .pin.on{background:var(--btn)}
+.ad .tip{position:absolute;translate:-50% calc(-100% - clamp(16px,6cqmin,38px));background:#fff;color:#14171a;font-size:clamp(10px,4.6cqmin,26px);line-height:1.2;padding:.45em .7em;border-radius:.5em;white-space:nowrap;opacity:0;pointer-events:none}
+.ad .tip.right{translate:-22% calc(-100% - clamp(16px,6cqmin,38px))}.ad .tip.left{translate:-82% calc(-100% - clamp(16px,6cqmin,38px))}.ad .pin.on+.tip{opacity:1}
+/* picker */
+.t-picker .obj{position:absolute;inset:6%}
+.ad .picks{display:flex;align-items:center;gap:clamp(5px,2.4cqmin,16px)}
+.ad .picks>[data-i],.ad .picks button[data-i]{width:clamp(16px,7.5cqmin,46px);aspect-ratio:1;border-radius:50%;background:var(--c);flex:none}
+.ad .picks>.on{outline:clamp(2px,.7cqmin,4px) solid var(--fg);outline-offset:clamp(2px,.6cqmin,4px)}
+.ad .picks em{font-style:normal;font-size:clamp(10px,4.2cqmin,26px);padding-left:.4em;white-space:nowrap}
+/* story */
+.t-story .sc{opacity:0}.t-story .sc.on{opacity:1}
+.ad .now{font-size:clamp(11px,4.8cqmin,32px);line-height:1.2}
+.ad .bars{display:flex;gap:4px;width:100%}.ad .bars>*{flex:1;height:clamp(14px,4cqmin,24px);display:flex;align-items:center}.ad .bars>*::before{content:"";flex:none;width:100%;height:clamp(2px,1cqmin,5px);background:currentColor;opacity:.3;margin-right:-100%}.ad .bars i{height:clamp(2px,1cqmin,5px);width:0;background:currentColor}.ad .bars .on i{width:100%}
+/* the box decides the layout */
+@container ad (max-aspect-ratio: 5/4){.ad{grid-template-columns:none;grid-template-rows:minmax(0,1.25fr) auto}.ad .head{font-size:clamp(14px,min(9cqw,7cqh),64px)}.ad .copy{padding-block:clamp(10px,6cqmin,48px)}}
+@container ad (max-aspect-ratio: 3/4){.ad .head{font-size:clamp(16px,min(10.5cqw,6cqh),72px)}}
+@container ad (min-aspect-ratio: 3/1){.ad{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.ad .head{font-size:clamp(13px,min(13cqh,3.2cqw),52px)}}
+@container ad (max-height: 190px){.ad .now,.ad .bars{display:none}.ad .copy{gap:7px}}
+@container ad (max-width: 440px) and (min-aspect-ratio: 5/4){.ad .picks em{display:none}}
+@container ad (max-height: 130px){.ad{grid-template-columns:none}.ad .copy{display:none}}

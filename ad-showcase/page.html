@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Example article</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<link rel="stylesheet" href="ads.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:20px/1.55 Newsreader,Georgia,serif;color:#1b1b1b;background:#fff}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 28px;border-bottom:1px solid #ddd}.mast b{font-size:30px;font-weight:600;letter-spacing:-.02em}.mast span{font:500 14px "Schibsted Grotesk",sans-serif;color:#666}
+.wrap{max-width:1160px;margin:auto;padding:34px 28px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}.wrap.rail{grid-template-columns:minmax(0,1fr) 300px}
+h1{font-size:46px;line-height:1.08;font-weight:600;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}.by{font:500 14px "Schibsted Grotesk",sans-serif;color:#666;margin:0 0 24px}article{max-width:720px}article p{margin:0 0 20px}
+.label{font:500 12px "Schibsted Grotesk",sans-serif;color:#666;margin:0 0 6px}
+#top{height:360px}#mid{height:340px;margin:8px 0 28px}#mid .adbox,#side .adbox{width:100%;height:100%}#side .adbox{height:600px;position:sticky;top:20px}
+body.tv{background:#000;overflow:hidden}body.tv .adbox{height:100vh}
+@media(max-width:900px){#top{height:300px}.wrap.rail{grid-template-columns:minmax(0,1fr) 240px;gap:28px}#side .adbox{height:520px}h1{font-size:38px}}
+@media(max-width:560px){body{font-size:18px}.mast{padding:12px 18px}.mast b{font-size:23px}.wrap{padding:22px 18px 60px}.wrap.rail{grid-template-columns:minmax(0,1fr);gap:0}h1{font-size:30px}#top{height:400px}#mid{height:420px}#side .adbox{height:460px;margin-bottom:24px}#side{order:-1}}
+</style></head><body><script src="ads.js"></script><script>
+const q = new URLSearchParams(location.search), id = Object.hasOwn(CREATIVES, q.get("ad")) ? q.get("ad") : "nordlys", at = q.get("at");
+if (at === "tv") { document.body.className = "tv"; document.body.innerHTML = '<div class="adbox" id="ad"></div>'; }
+else document.body.innerHTML = `<header class="mast"><b>The Evening Ledger</b><span>Saturday</span></header>${at === "top" ? '<div class="adbox" id="top" data-ad></div>' : ""}
+<div class="wrap ${at === "side" ? "rail" : ""}"><article><h1>The town that put its bus timetable to a vote</h1><p class="by">Example article, written for this preview</p>
+<p>For eleven years the 47 left the harbour at 7:10, whether or not anybody was on it. Then somebody pinned a sheet of paper to the shelter and asked when people really needed to travel.</p>
+<p>By Friday the sheet had four hundred names on it and a second sheet had been taped underneath.</p>${at === "mid" ? '<div id="mid"><p class="label">Advertisement</p><div class="adbox" data-ad></div></div>' : ""}
+<p>The council took the paper down, typed it up and found that most of the town wanted the same three buses. Nobody wanted the 7:10.</p><p>What followed was a small argument about whether a sheet of paper counts as a survey. It lasted a month, and by the end of it the new timetable was already running.</p><p>The driver of the old 7:10 now starts at eight. The shelter still has a drawing pin in it.</p></article>
+${at === "side" ? '<aside id="side"><p class="label">Advertisement</p><div class="adbox" data-ad></div></aside>' : ""}</div>`;
+mountAd(document.querySelector("#ad,[data-ad]"), id, true);
+const here = document.querySelector("#mid"); if (here) scrollTo(0, Math.max(0, here.offsetTop - 110));
+</script></body></html>
