@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A site induction taken on a phone with no signal, and the gate list that waits for it.">
+<meta name="theme-color" content="#005a9c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Who can go through Gate 4?</title>
+<style>
+@font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ground:#dfe1dd;--sheet:#fff;--ink:#141816;--soft:#4c544f;--line:#b9beb8;--blue:#005a9c;--green:#00693c;--red:#b5121b;--orange:#ff7900;--yellow:#ffcd00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:450 17px/1.45 Overpass,"Highway Gothic","Trebuchet MS",sans-serif}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;padding:9px 18px 7px;border:2px solid var(--ink);border-radius:5px;background:var(--sheet);font-weight:700}
+button:hover{background:#f0f1ee}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}button.go:hover{background:#00487d}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{max-width:1200px;margin:auto;padding:36px max(20px,env(safe-area-inset-left)) 60px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0 44px;align-items:start}
+header{grid-column:1/-1;padding-bottom:26px}
+h1{font-size:clamp(32px,4.8vw,54px);line-height:1.02;font-weight:850;letter-spacing:-.02em;text-wrap:balance}
+header p{max-width:62ch;margin-top:12px;color:var(--soft);font-size:18px}
+h2{font-size:22px;line-height:1.2;font-weight:800}
+/* gate board */
+.row{border-top:2px solid var(--ink)}.row:last-child{border-bottom:2px solid var(--ink)}
+.row>button{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 18px;align-items:center;width:100%;padding:13px 0 11px;border:0;border-radius:0;background:none;text-align:left;font-weight:450}
+.row>button:hover .name{text-decoration:underline;text-underline-offset:4px}
+.plate{align-self:stretch;display:grid;place-items:center;min-height:54px;padding-top:3px;border-radius:5px;color:#fff;font-weight:850;font-size:20px;letter-spacing:.02em}
+.plate.open{background:var(--green)}.plate.shut{background:var(--red)}
+.name{display:block;font-weight:800;font-size:21px;line-height:1.2}
+.why{display:block;color:var(--soft)}.why b{color:var(--ink);font-weight:700}
+.badge{font-variant-numeric:tabular-nums;color:var(--soft)}
+.more{padding:2px 0 18px 136px}
+.more li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:5px 0}
+.more li span:first-child{color:var(--soft)}
+.more form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.more input{flex:1 1 220px;min-width:0;min-height:46px;padding:8px 12px;border:2px solid var(--ink);border-radius:5px;font:inherit;background:var(--sheet);color:var(--ink)}
+/* log */
+.log{grid-column:1/-1;padding-top:44px}
+.log>p{max-width:66ch;color:var(--soft);margin:6px 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+#verdict{font-weight:700;flex:1 1 280px}#verdict.bad{color:var(--red)}#verdict.good{color:var(--green)}
+.scroll{overflow-x:auto;background:var(--sheet);border-radius:5px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:700;color:var(--soft)}td.wrap{white-space:normal;min-width:15em}
+tr.bad td{background:#ffe1df}tr.after td{color:#8a908b}
+code{font:14px/1 ui-monospace,Menlo,Consolas,monospace}
+/* phone */
+.phone{background:var(--sheet);border:3px solid var(--ink);border-radius:26px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:var(--ink);color:#fff}
+.top button{min-height:44px;padding:6px 14px 4px;background:none;border-color:#fff;color:#fff}.top button:hover{background:#2f3632}
+.top button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.screen{min-height:470px;display:flex;flex-direction:column;padding:18px}
+.pick label{display:block;font-weight:700;margin:0 0 6px}
+.pick select{width:100%;min-height:48px;padding:8px 10px;border:2px solid var(--ink);border-radius:5px;background:var(--sheet);margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sign{border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+.sign h3{padding:11px 14px 7px;background:var(--orange);font-size:25px;font-weight:850;line-height:1.1}
+.sign svg{display:block;width:100%;height:170px;padding:14px 20px 8px}
+.s,.t,.x{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.t{stroke-width:3}.x{stroke:var(--red);stroke-width:7}.f{fill:var(--ink)}
+svg text{font:800 20px Overpass,sans-serif;fill:var(--ink)}
+.sign p{padding:0 16px 14px;font-size:19px;line-height:1.38}
+.foot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.foot span{color:var(--soft)}
+.ask{font-size:23px;line-height:1.22;font-weight:800;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
+.opt{display:flex;gap:12px;align-items:center;padding:12px 14px 10px;min-height:58px;border:2px solid var(--line);border-radius:5px;margin-bottom:9px;cursor:pointer;font-size:18px;line-height:1.25}
+.opt:has(:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.opt:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--blue);flex:none}
+.res{margin:-18px -18px 18px;padding:30px 18px 22px;color:#fff}.res.y{background:var(--green)}.res.n{background:var(--red)}
+.res h3{font-size:36px;line-height:1.05;font-weight:850}.res p{margin-top:8px;font-size:19px}
+.state{font-size:20px;line-height:1.35;font-weight:700}
+.queue{margin-top:14px;color:var(--soft)}
+.end{grid-column:1/-1;margin-top:40px;color:var(--soft);max-width:72ch}.end p+p{margin-top:10px}a{color:var(--blue);font-weight:700}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);padding-top:24px}.phone{order:1;margin:0 auto 38px;width:100%;max-width:430px}.board{order:2}.log{order:3}.end{order:4}}
+@media(max-width:560px){.row>button{grid-template-columns:86px minmax(0,1fr);gap:0 14px}.badge{display:none}.plate{font-size:18px}.more{padding-left:0}.more li{grid-template-columns:8em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.plate.new{animation:in .5s cubic-bezier(.2,.9,.3,1)}@keyframes in{from{transform:rotateX(90deg)}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Who can go through Gate 4?</h1>
+<p>Rosa starts today and the basement has no signal. Take the induction as Rosa on the phone, then switch the signal back on and watch the gate list.</p>
+</header>
+
+<section class="board" aria-labelledby="bh">
+<h2 id="bh" style="padding-bottom:12px">Gate list, <span id="today"></span></h2>
+<ul id="board"></ul>
+</section>
+
+<section class="phone" aria-label="Phone">
+<div class="top"><span id="bars">No signal</span><button id="signal" aria-pressed="false">Turn signal on</button></div>
+<div class="screen" id="screen"></div>
+</section>
+
+<section class="log" aria-labelledby="lh">
+<h2 id="lh">The log behind the list</h2>
+<p>Records are only ever added. A mistake or a withdrawal is a new line, and every line carries a fingerprint of the one before it, so a change made later shows up.</p>
+<div class="acts"><button id="check">Check the log</button><button id="tamper">Edit a score in secret</button><button id="save">Download CSV</button><button id="reset">Start over</button></div>
+<p id="verdict" role="status" style="min-height:1.5em;margin:0 0 12px"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Log"><table><thead><tr><th>Line</th><th>When</th><th>Who</th><th>What happened</th><th>Fingerprint</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<footer class="end">
+<p>The people, the site and the course are invented, and the course is not real safety training. Everything stays in this browser: there is no server, and the “gate” is a second store on the same page.</p>
+<p>After the first visit the page also opens in airplane mode. The <a href="https://github.com/jvictormaynard/demos/tree/main/site-training">rules and their tests</a> are public. Made by <a href="https://victormaynard.com">Victor Maynard</a> with Claude Code.</p>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
