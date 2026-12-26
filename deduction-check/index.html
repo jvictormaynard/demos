@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deduction check</title>
+<meta name="description" content="A distributor paid short. Each deduction is checked against the invoice, the signed delivery and the agreement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Ledger paper. The bar is the money taken, to scale, and it is also the way in to each line. */
+:root{--ground:#e3ece2;--sheet:#fbfdfa;--rule:#c4d3c3;--ink:#14231a;--soft:#4c5f52;
+--dispute:#1f3fb5;--ask:#9a5200;--accept:#5f7365;--pick:#e6ecff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--dispute);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 20px 48px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.13;letter-spacing:-.02em;font-weight:700;max-width:24ch;text-wrap:balance}
+.lead{margin-top:12px;max-width:62ch;color:var(--soft)}
+.bar{display:flex;gap:2px;height:60px;margin-top:28px}
+.bar button{border:0;padding:0;min-width:6px;background:var(--c);opacity:.82}
+.bar button:hover{opacity:1}
+.bar button[aria-pressed=true]{opacity:1;box-shadow:0 6px 0 var(--ground),0 10px 0 var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:22px}
+.key li{display:grid;grid-template-columns:14px auto;gap:0 8px;align-items:center}
+.key i{width:14px;height:14px;background:var(--c)}
+.key b{font-size:20px;font-weight:700}
+.key span{grid-column:2;color:var(--soft);font-size:15px}
+.dispute{--c:var(--dispute)}.accept{--c:var(--accept)}.ask{--c:var(--ask)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;margin-top:32px;align-items:start}
+.sheet{background:var(--sheet);border-top:4px solid var(--ink)}
+.sheet h2{font-size:18px;font-weight:600;padding:16px 18px 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;padding:11px 18px;border:0;border-top:1px solid var(--rule);background:none;text-align:left}
+.row:hover{background:#f0f5ef}
+.row[aria-pressed=true]{background:var(--pick)}
+.row b{font-weight:600}.row .n{text-align:right;font-weight:600}
+.row small{font-size:14px;color:var(--soft)}.row .v{color:var(--c);font-weight:600;text-align:right}
+.detail{padding:20px 22px 22px}
+.detail h2{padding:0;font-size:24px;line-height:1.25;letter-spacing:-.01em}
+.detail .why{margin-top:6px;font-size:17px}
+.detail h3{font-size:15px;font-weight:600;margin-top:20px}
+.proof li{border-top:1px solid var(--rule);padding:8px 0;margin-top:6px}
+.proof li+li{margin-top:0}
+.proof span{display:block;color:var(--soft);font-size:14px}
+textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--rule);border-radius:0;background:#fff;line-height:1.5;resize:vertical;field-sizing:content;min-height:290px}
+.copy{margin-top:10px;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:#fff;font-weight:600}
+.copy:hover{background:#2c4435}
+.after{margin-top:32px;max-width:66ch;color:var(--soft)}
+.after p+p{margin-top:8px}.after a{color:var(--dispute)}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:24px}.detail{scroll-margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="lead" id="lead"></p>
+<div class="bar" id="bar" role="group" aria-label="Deductions, to scale"></div>
+<ul class="key" id="key"></ul>
+<main>
+<section class="sheet"><h2 id="pay"></h2><div id="rows"></div></section>
+<section class="sheet detail" id="detail" aria-live="polite"></section>
+</main>
+<div class="after">
+<p>All companies and numbers are invented. The amounts and answers come from fixed rules, so the same papers always give the same result. In real use, a language model would read the PDFs and portals before this step, and a person would approve each letter.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/deduction-check">Code and tests</a></p>
+</div>
+</div>
+<script type="module">
+import * as book from "./data.mjs";
+import { checkAll, letter, usd } from "./check.mjs";
+const $=id=>document.getElementById(id),all=checkAll(book);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const answer=r=>r.verdict==="accept"?"Accept":r.verdict==="ask"?"Ask for proof":r.owed?`Dispute ${usd(r.dispute)}`:"Dispute it all";
+$("title").textContent=`${usd(all.taken)} was taken out. ${usd(all.dispute)} is worth disputing.`;
+$("lead").textContent=`${book.remittance.from} paid short and listed eight reasons. Each one is checked against the invoice, the signed delivery and the agreement.`;
+$("pay").textContent=`Payment ${book.remittance.number}: ${usd(book.remittance.paid)}`;
+for(const [c,n,t] of [["dispute",all.dispute,"to dispute"],["ask",all.unknown,"needs proof from them"],["accept",all.owed,"is right"]])
+  $("key").append(el("li",{className:c},el("i"),el("b",{textContent:usd(n)}),el("span",{textContent:t})));
+// A partly right deduction shows both parts of its amount in one block.
+const fill=r=>r.verdict==="dispute"&&r.owed?`linear-gradient(90deg,var(--dispute) ${r.dispute/r.amount*100}%,var(--accept) 0)`:"";
+for(const r of all.rows){
+  const b=el("button",{type:"button",className:r.verdict,title:`${r.label}, ${usd(r.amount)}`,onclick:()=>pick(r.id)});
+  b.style.flex=`${r.amount} 1 0`;b.style.background=fill(r);b.dataset.id=r.id;
+  b.setAttribute("aria-label",`${r.label}, ${usd(r.amount)}: ${answer(r)}`);$("bar").append(b);
+  const w=el("button",{type:"button",className:"row "+r.verdict,onclick:()=>pick(r.id,true)},
+    el("b",{textContent:r.label}),el("span",{className:"n",textContent:usd(r.amount)}),
+    el("small",{textContent:r.invoice?"Invoice "+r.invoice:"No invoice"}),el("small",{className:"v",textContent:answer(r)}));
+  w.dataset.id=r.id;$("rows").append(w);
+}
+function pick(id,go){
+  const r=all.rows.find(x=>x.id===id),d=$("detail"),text=letter(r,book);
+  document.querySelectorAll("[data-id]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+  d.replaceChildren(el("h2",{textContent:`${r.label}: ${answer(r).toLowerCase()}`}),el("p",{className:"why",textContent:r.why}));
+  if(r.proof.length)d.append(el("h3",{textContent:"Where that comes from"}),el("ul",{className:"proof"},...r.proof.map(([a,b])=>el("li",{},el("span",{textContent:a}),b))));
+  if(text){
+    const t=el("textarea",{value:text,id:"letter"}),c=el("button",{type:"button",className:"copy",textContent:"Copy letter"});
+    c.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);c.textContent="Copied"}catch{t.select();c.textContent="Selected, now copy it"}setTimeout(()=>c.textContent="Copy letter",1800)};
+    const l=el("label",{htmlFor:"letter",textContent:"Draft letter"});d.append(el("h3",{},l),t,c);
+  }else d.append(el("h3",{textContent:"No letter needed"}));
+  if(go&&innerWidth<=800)d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+pick("3");
+</script>
+</body>
+</html>
