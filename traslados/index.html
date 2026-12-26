@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quem espera resposta</title>
+<meta name="description" content="Oito conversas de transfer no WhatsApp. Quem precisa de resposta hoje, por quê, e a mensagem pronta para revisar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Fila do dia a esquerda, conversa aberta a direita. A cor marca so a urgencia. */
+:root{--bg:#eef4f8;--ink:#0e2233;--soft:#4c6072;--line:#c9d7e2;--card:#fff;--sea:#07547a;--now:#b3261e;--now-bg:#fdecea;--me:#e2f0f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e89a00;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 20px 48px}
+h1{font-size:clamp(27px,3.8vw,42px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.lead{margin-top:12px;max-width:62ch;color:var(--soft)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:28px;align-items:start}
+.box{background:var(--card);border-radius:14px;padding:20px 22px}
+h2{font-size:20px;line-height:1.3}
+h3{font-size:15px;color:var(--soft);font-weight:600;margin:18px 0 6px}
+#fila h3:first-child{margin-top:0}
+#fila button{display:block;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:none;text-align:left}
+#fila li+li{margin-top:2px}
+#fila button:hover{background:var(--bg)}
+#fila button.now{background:var(--now-bg)}
+#fila button[aria-pressed=true]{border-color:var(--ink)}
+#fila b{font-weight:700}#fila .now b{color:var(--now)}
+#fila span{display:block;color:var(--soft);font-size:15px}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.cab p{color:var(--soft);font-size:15px}
+.porque{margin-top:6px}
+.chat{display:grid;gap:8px;margin-top:16px;padding:14px;border-radius:10px;background:var(--bg)}
+.chat p{max-width:88%;padding:9px 13px;border-radius:12px;background:#fff;overflow-wrap:anywhere}
+.chat p.me{justify-self:end;background:#cfe6f2}
+.chat small{display:block;color:var(--soft);font-size:13px}
+dl{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:6px}
+dt{font-size:14px;color:var(--soft)}dd{font-weight:600}dd.no{color:var(--now)}
+textarea{display:block;width:100%;min-height:176px;field-sizing:content;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;resize:vertical}
+.go{margin-top:10px;min-height:46px;padding:10px 20px;border:0;border-radius:9px;background:var(--sea);color:#fff;font-weight:600}
+.go:disabled{background:#d6e1e9;color:var(--soft);cursor:default}
+.after{margin-top:28px;max-width:66ch;color:var(--soft)}.after p+p{margin-top:8px}.after a{color:var(--sea)}
+@media(max-width:800px){.work{grid-template-columns:minmax(0,1fr)}.wrap{padding-top:24px}.box{padding:18px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Quem está esperando resposta sobre o transfer?</h1>
+<p class="lead">Oito conversas do WhatsApp, às 10h de uma sexta. O sistema lê cada uma, confere o voo com a última lancha e deixa a mensagem pronta. Você lê, muda o que quiser e manda.</p>
+<div class="work">
+<section class="box" id="fila"><p>Abrindo as conversas…</p></section>
+<section class="box" id="uma" aria-live="polite"></section>
+</div>
+<div class="after">
+<p>Clientes, voos, preços e horários são inventados, e nada é enviado de verdade. O modelo só lê as conversas; o horário da lancha, os prazos e os textos são regras fixas. As leituras foram feitas antes e estão guardadas na página.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/traslados">Regras, conversas e testes</a></p>
+</div>
+</div>
+<script type="module">
+import {lista,lancha,faltando} from "./regras.mjs";
+const $=id=>document.getElementById(id);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const pega=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f);return r.json()};
+const br=d=>d?d.slice(8,10)+"/"+d.slice(5,7):null;
+const texto={},feito={};let L=[],sel;
+function fila(){
+  const g=[["Agora",x=>x.ordem===0],["Hoje",x=>x.ordem>0&&x.ordem<2],["Pode esperar",x=>x.ordem>=2]];
+  $("fila").replaceChildren(...g.flatMap(([t,f])=>[el("h3",{textContent:t}),el("ul",{},...L.filter(f).map(x=>{
+    const b=el("button",{type:"button",className:x.ordem===0?"now":"",onclick:()=>{sel=x.id;fila();uma();if(innerWidth<=800)$("uma").scrollIntoView({block:"start"});else document.querySelector("#fila [aria-pressed=true]").focus()}},el("b",{textContent:`${x.nome}: ${feito[x.id]?"respondido":x.faz[0].toLowerCase()+x.faz.slice(1)}`}),el("span",{textContent:x.porque}));
+    b.setAttribute("aria-pressed",x.id===sel);return el("li",{},b)}))]));
+}
+function uma(){
+  const x=L.find(y=>y.id===sel),v=x.v,f=faltando(v),l=lancha(v);
+  const d=[["Trajeto",v.origem&&v.destino?`${v.origem} até ${v.destino}`:null],["Dia",br(v.data),f.includes("data")],["Pessoas",v.pessoas,f.includes("pessoas")],["Voo",v.voo?`${v.voo}, pousa ${v.chegada}`:null,f.includes("voo")],["Chega ao cais",l&&l.cais,l&&!l.alcanca]];
+  const k=[el("div",{className:"cab"},el("h2",{textContent:x.nome}),el("p",{textContent:x.fone})),el("p",{className:"porque",textContent:x.porque}),
+    el("div",{className:"chat"},...x.msgs.map(([de,q,m])=>el("p",{className:de==="empresa"?"me":""},m,el("small",{textContent:`${br(q)}, ${q.slice(11)}`})))) ];
+  if(v.situacao!=="problema")k.push(el("h3",{textContent:"O que a conversa diz"}),el("dl",{},...d.filter(([,a,m])=>a||m).map(([t,a,m])=>el("div",{},el("dt",{textContent:t}),el("dd",{className:m?"no":"",textContent:a||"falta perguntar"})))));
+  if(x.msg){
+    const t=el("textarea",{value:texto[x.id]??x.msg,id:"msg",disabled:!!feito[x.id],oninput:e=>{texto[x.id]=e.target.value}});
+    k.push(el("h3",{},el("label",{htmlFor:"msg",textContent:"Mensagem pronta"})),t,el("button",{type:"button",className:"go",disabled:!!feito[x.id],textContent:feito[x.id]?"Marcado como respondido":"Está boa, pode mandar",onclick:()=>{feito[x.id]=true;fila();uma()}}));
+  }
+  $("uma").replaceChildren(...k);
+}
+try{
+  const [c,l]=await Promise.all([pega("conversas.json"),pega("leitura.json")]);
+  L=lista(c,l.leitura);sel=L.find(x=>x.faz==="Avisar da lancha").id;fila();uma();
+}catch{$("fila").textContent="As conversas não abriram. Recarregue a página."}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+ "modelo": "claude-haiku-5-5",
+ "leitura": {
+  "1": {
+   "idioma": "en",
+   "situacao": "pedido",
+   "origem": "Galeão",
+   "destino": "Ilha Grande",
+   "data": "2027-01-14",
+   "pessoas": 2,
+   "voo": "AF 442",
+   "chegada": "15:10"
+  },
+  "2": {
+   "idioma": "pt",
+   "situacao": "orcamento_enviado",
+   "origem": "Santos Dumont",
+   "destino": "Búzios",
+   "data": "2027-01-16",
+   "pessoas": 4,
+   "voo": "LA 3916",
+   "chegada": "11:00"
+  },
+  "3": {
+   "idioma": "es",
+   "situacao": "pedido",
+   "origem": "Galeão",
+   "destino": "Paraty",
+   "data": "2027-01-20",
+   "pessoas": null,
+   "voo": null,
+   "chegada": null
+  },
+  "4": {
+   "idioma": "pt",
+   "situacao": "confirmado",
+   "origem": "Galeão",
+   "destino": "Angra dos Reis",
+   "data": "2027-01-12",
+   "pessoas": 3,
+   "voo": "TP 75",
+   "chegada": "05:40"
+  },
+  "5": {
+   "idioma": "pt",
+   "situacao": "orcamento_enviado",
+   "origem": "Copacabana",
+   "destino": "Arraial do Cabo",
+   "data": "2027-01-10",
+   "pessoas": 2,
+   "voo": null,
+   "chegada": null
+  },
+  "6": {
+   "idioma": "en",
+   "situacao": "desistiu",
+   "origem": "Ipanema",
+   "destino": "Paraty",
+   "data": "2027-01-11",
+   "pessoas": 2,
+   "voo": null,
+   "chegada": null
+  },
+  "7": {
+   "idioma": "pt",
+   "situacao": "problema",
+   "origem": null,
+   "destino": null,
+   "data": "2027-01-08",
+   "pessoas": null,
+   "voo": null,
+   "chegada": null
+  },
+  "8": {
+   "idioma": "pt",
+   "situacao": "aceitou",
+   "origem": "Galeão",
+   "destino": "Ilha Grande",
+   "data": "2027-01-15",
+   "pessoas": 5,
+   "voo": "G3 1132",
+   "chegada": "09:20"
+  }
+ }
+}
