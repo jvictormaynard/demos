@@ -1,0 +1,16 @@
+{
+ "pedidoMinimo": 500,
+ "garantiaMeses": 3,
+ "entrega": {"sorocaba": ["Sorocaba", 1], "sao paulo": ["São Paulo", 2], "campinas": ["Campinas", 2], "curitiba": ["Curitiba", 4], "belo horizonte": ["Belo Horizonte", 4], "recife": ["Recife", 9]},
+ "produtos": [
+  {"cod": "FU-13", "pt": "Furadeira de impacto 650 W", "es": "Taladro percutor 650 W", "termos": "furadeira taladro", "preco": 189.9, "estoque": 64, "volts": "127 V ou 220 V", "uso": "alvenaria madeira concreto parede pared hormigon madera"},
+  {"cod": "PB-21", "pt": "Parafusadeira a bateria 21 V", "es": "Atornillador a batería 21 V", "termos": "parafusadeira atornillador", "preco": 164.5, "estoque": 38, "volts": "bivolt (carregador)", "uso": "moveis madeira drywall muebles madera"},
+  {"cod": "CI-21", "pt": "Chave de impacto a bateria 21 V", "es": "Llave de impacto a batería 21 V", "termos": "chave llave impacto", "preco": 329, "estoque": 6, "volts": "bivolt (carregador)", "uso": "roda pneu oficina rueda taller"},
+  {"cod": "ES-45", "pt": "Esmerilhadeira angular 4½\" 850 W", "es": "Amoladora angular 4½\" 850 W", "termos": "esmerilhadeira lixadeira amoladora esmeril", "preco": 172, "estoque": 51, "volts": "127 V ou 220 V", "uso": "metal cortar corte acero"},
+  {"cod": "MS-20", "pt": "Máscara de solda com escurecimento automático", "es": "Careta de soldar con oscurecimiento automático", "termos": "mascara careta", "preco": 78.9, "estoque": 120, "volts": null, "uso": "solda soldar"},
+  {"cod": "IN-16", "pt": "Inversora de solda 160 A", "es": "Soldadora inverter 160 A", "termos": "inversora soldadora inverter", "preco": 412, "estoque": 14, "volts": "220 V", "uso": "solda soldar serralheria herreria"},
+  {"cod": "CP-60", "pt": "Cortador de piso manual 60 cm", "es": "Cortadora de cerámica manual 60 cm", "termos": "cortador cortadora", "preco": 138, "estoque": 0, "volts": null, "uso": "piso azulejo porcelanato ceramica"},
+  {"cod": "KS-46", "pt": "Jogo de soquetes 46 peças", "es": "Juego de dados 46 piezas", "termos": "soquete dados jogo juego", "preco": 54.9, "estoque": 210, "volts": null, "uso": "oficina carro taller auto"},
+  {"cod": "LV-14", "pt": "Lavadora de alta pressão 1400 W", "es": "Hidrolavadora 1400 W", "termos": "lavadora hidrolavadora lavajato", "preco": 369, "estoque": 22, "volts": "127 V ou 220 V", "uso": "lavar carro calcada auto vereda"}
+ ]
+}
