@@ -2,6 +2,8 @@
 
 A Claude Skill for recruiters. Give it a job description and a folder of CVs, and it prepares who to ring first and what to ask. Every claim about a person quotes their CV, and [a small script](check.py) refuses to write the list if a quote isn't really there. It never rejects anyone.
 
+[See the example as a page](https://jvictormaynard.github.io/demos/cv-shortlist/).
+
 - [SKILL.md](SKILL.md): the procedure Claude follows
 - [example/answer.md](example/answer.md): what Claude said in a real run
 - [example/shortlist.md](example/shortlist.md): the full table from the same run
