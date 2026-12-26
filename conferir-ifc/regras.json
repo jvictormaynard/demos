@@ -1,0 +1,5 @@
+{
+  "caimento_minimo_pct": 0.5,
+  "folga_maxima_m": 0.02,
+  "materiais_vagos": ["default", "padrao", "undefined", "<unnamed>", ""]
+}

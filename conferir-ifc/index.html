@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Um script lê um modelo IFC de esgoto, aponta o que está errado em cada peça e tira o quantitativo do desenho 3D.">
+<title>Conferir IFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eceff0;--ink:#1d2529;--soft:#53616a;--line:#c3cbcf;--pick:#c2410c;--view:#d9dfe2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:#0b5c7a;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0b5c7a;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 24px 56px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:20ch}
+.lead{color:var(--soft);max-width:62ch;padding:12px 0 26px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;align-items:start}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 10px}
+.list button:hover{background:#e0e6e8}
+.list button[aria-pressed=true]{background:#fff}
+.list b{font-weight:600}.list span{font-variant-numeric:tabular-nums;color:var(--pick);font-weight:600}
+.list small{grid-column:1/-1;font-size:16px;color:var(--soft)}
+.view{position:relative;background:var(--view);height:clamp(320px,56vh,560px)}
+.view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.view p{position:absolute;left:14px;top:10px;right:14px;font-size:16px;color:var(--soft);pointer-events:none}
+.piece{min-height:3.2em;padding-top:12px;overflow-wrap:anywhere}
+h2{font-size:24px;font-weight:700;padding:44px 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft)}
+.after{padding-top:14px;max-width:70ch}
+footer{color:var(--soft);display:grid;gap:8px;max-width:74ch;padding-top:44px;font-size:16px}
+@media (max-width:820px){.wrap{padding:26px 16px 44px}.work{grid-template-columns:minmax(0,1fr);gap:18px}.box{order:-1}.view{height:300px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>O que falta neste modelo antes de ir para a obra</h1>
+<p class="lead">Um script leu este trecho de rede de esgoto em IFC, conferiu peça por peça e mediu os tubos. Escolha um problema para ver onde ele está.</p>
+<div class="work">
+<ul class="list" id="list"></ul>
+<div class="box"><div class="view" id="view"><p id="hint">Arraste para girar. Clique numa peça para ver os dados dela.</p></div><p class="piece" id="piece" aria-live="polite"></p></div>
+</div>
+<h2>Quantitativo</h2>
+<div class="scroll"><table><thead><tr><th>Trecho</th><th>Tubos</th><th>Extensão</th><th>Soma das peças</th><th>Diâmetro externo</th><th>Caimento</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="after">A soma das peças passa da extensão porque a ponta de um tubo entra no seguinte. <a href="saida/quantitativo.xlsx" download>Baixar a planilha</a>, com cada tubo e cada problema pelo GlobalId.</p>
+<footer>
+<p>O modelo é um arquivo público de teste da <a href="https://github.com/buildingSMART/Sample-Test-Files">buildingSMART International</a> (licença CC BY 4.0), sem alteração. Ele foi feito para testar programas, não para construir, então o que falta aqui não é erro deles.</p>
+<p>O script só lê o arquivo. O caimento mínimo é um número de exemplo: quem projeta define a regra. Foi testado só com este modelo.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/conferir-ifc">Código em Python</a>, com IfcOpenShell. Feito por João Victor Maynard com ajuda de IA. <a href="../">Outros exemplos</a></p>
+</footer>
+</main>
+<script type="module">
+import * as T from "../rigging-catalog/three.module.min.js";
+const $ = (id) => document.getElementById(id), num = (n, d = 2) => n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const d = await (await fetch("saida/dados.json")).json();
+const byId = new Map(d.pecas.map((p) => [p.id, p])), run = new Map(d.trechos.flatMap((t) => t.ids.map((i) => [i, t])));
+const KIND = { IfcPipeSegment: "Tubo", IfcDistributionChamberElement: "Poço de visita" };
+let sel = 0, one = null;
+
+$("rows").innerHTML = d.trechos.map((t) => `<tr><td>${t.nome}</td><td>${t.tubos}</td><td>${num(t.extensao_m)} m</td><td>${num(t.soma_pecas_m)} m</td><td>${t.diametro_externo_mm.join(", ")} mm</td><td>${num(t.caimento_max_pct)}%</td></tr>`).join("");
+$("list").innerHTML = d.achados.map((a, i) => `<li><button type="button" data-i="${i}"><b>${a.titulo}</b><span>${a.ids.length} de ${a.total}</span><small>${a.porque}</small></button></li>`).join("");
+
+const box = $("view"), mesh = [];
+let draw = () => {};
+function paint() {
+  const on = new Set(one ? [one] : d.achados[sel].ids);
+  document.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", !one && +b.dataset.i === sel));
+  for (const m of mesh) m.material = on.has(m.userData.id) ? hot : cold;
+  const p = one && byId.get(one), t = one && run.get(one);
+  $("piece").textContent = p ? `${KIND[p.classe] || p.classe}${t ? `, ${t.nome.toLowerCase()}, ${t.diametro_externo_mm[0]} mm` : ""}. GlobalId ${p.id}. Problemas: ${d.achados.filter((a) => a.ids.includes(p.id)).map((a) => a.titulo.toLowerCase()).join(", ") || "nenhum"}.` : "";
+  draw();
+}
+const hot = new T.MeshStandardMaterial({ color: 0xd9541e, roughness: .75, side: T.DoubleSide });
+const cold = new T.MeshStandardMaterial({ color: 0x9aa5ab, roughness: .9, side: T.DoubleSide });
+$("list").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { sel = +b.dataset.i; one = null; paint(); } });
+
+try {
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true }), scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .5, 400), all = new T.Group();
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); box.prepend(r.domElement);
+  r.domElement.setAttribute("role", "img"); r.domElement.setAttribute("aria-label", "Modelo 3D com 24 tubos em dois trechos e dois poços de visita");
+  for (const p of d.pecas) {
+    const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p.v, 3)); g.setIndex(p.f);
+    const flat = g.toNonIndexed(); flat.computeVertexNormals();
+    const m = new T.Mesh(flat, cold); m.userData.id = p.id; mesh.push(m); all.add(m);
+  }
+  all.rotation.x = -Math.PI / 2; scene.add(all); all.updateMatrixWorld(true);
+  const b = new T.Box3().setFromObject(all), c = b.getCenter(new T.Vector3()), size = b.getSize(new T.Vector3()), half = size.length() / 2;
+  scene.add(new T.HemisphereLight(0xffffff, 0x8a969c, 2.2)); const sun = new T.DirectionalLight(0xffffff, 2.4); sun.position.set(-20, 50, 40); scene.add(sun);
+  // Start near one end, looking down the line of pipes, so the first ones are large.
+  let yaw = Math.atan2(-size.x, size.z) + .3, pitch = .27;
+  c.x -= size.x * .12; c.z += size.z * .12;
+  draw = () => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w) return;
+    r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const dist = half * 1.25;
+    cam.position.set(c.x + dist * Math.sin(yaw) * Math.cos(pitch), c.y + dist * Math.sin(pitch), c.z + dist * Math.cos(yaw) * Math.cos(pitch));
+    cam.lookAt(c); r.render(scene, cam);
+  };
+  let from = null;
+  const el = r.domElement;
+  el.onpointerdown = (e) => { from = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = (e) => { if (!from) return; const x = e.clientX - from.x, y = e.clientY - from.y; if (Math.hypot(x, y) > 5) from.moved = true; if (from.moved) { yaw = from.yaw - x * .008; pitch = Math.min(1.5, Math.max(.05, from.pitch + y * .006)); draw(); } };
+  el.onpointercancel = () => { from = null; };
+  el.onpointerup = (e) => {
+    const f = from; from = null; if (!f || f.moved) return;
+    const q = el.getBoundingClientRect(), ray = new T.Raycaster();
+    ray.setFromCamera(new T.Vector2((e.clientX - q.left) / q.width * 2 - 1, 1 - (e.clientY - q.top) / q.height * 2), cam);
+    one = ray.intersectObjects(mesh)[0]?.object.userData.id || null; paint();
+  };
+  new ResizeObserver(() => draw()).observe(box);
+} catch { $("hint").textContent = "Este navegador não abriu o 3D. A lista e o quantitativo funcionam sem ele."; }
+paint();
+</script>
+</body>
+</html>
