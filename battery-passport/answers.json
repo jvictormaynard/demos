@@ -1,0 +1,80 @@
+{
+ "cell-datasheet-de.txt": [
+  {
+   "field": "chemistry",
+   "value": "LiFePO4",
+   "quote": "Kathode               LiFePO4"
+  },
+  {
+   "field": "cycle_life",
+   "value": 6000,
+   "quote": "6.000 Zyklen bis 80 % Restkapazität"
+  }
+ ],
+ "email-from-assembly.txt": [
+  {
+   "field": "weight",
+   "value": 123.5,
+   "quote": "the finished module weighs 123.5 kg on our scale"
+  },
+  {
+   "field": "model",
+   "value": "FP-512",
+   "quote": "numbers for the FP-512 passport"
+  }
+ ],
+ "footprint-summary.txt": [
+  {
+   "field": "model",
+   "value": "FP-512-R16",
+   "quote": "Product: FP-512-R16"
+  },
+  {
+   "field": "place_of_manufacture",
+   "value": "Sandefjord",
+   "quote": "Site: Sandefjord"
+  },
+  {
+   "field": "carbon_footprint",
+   "value": 60,
+   "quote": "60.0 kg CO2e per kWh of rated energy"
+  }
+ ],
+ "pack-datasheet.txt": [
+  {
+   "field": "manufacturer",
+   "value": "Fjordpakk Energi AS",
+   "quote": "Manufacturer          Fjordpakk Energi AS"
+  },
+  {
+   "field": "model",
+   "value": "FP-512-R16",
+   "quote": "Model                 FP-512-R16"
+  },
+  {
+   "field": "battery_category",
+   "value": "industrial",
+   "quote": "(industrial battery)"
+  },
+  {
+   "field": "chemistry",
+   "value": "Lithium iron phosphate (LFP)",
+   "quote": "Chemistry             Lithium iron phosphate (LFP)"
+  },
+  {
+   "field": "rated_capacity",
+   "value": 280,
+   "quote": "Rated capacity        280 Ah"
+  },
+  {
+   "field": "rated_energy",
+   "value": 14.3,
+   "quote": "Rated energy          14.3 kWh"
+  },
+  {
+   "field": "weight",
+   "value": 118,
+   "quote": "Weight                118 kg"
+  }
+ ]
+}

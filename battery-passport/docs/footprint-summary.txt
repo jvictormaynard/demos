@@ -1,0 +1,11 @@
+CARBON FOOTPRINT SUMMARY
+Product: FP-512-R16. Site: Sandefjord. Reference year: 2025.
+
+Raw materials and cells        742 kg CO2e
+Module assembly                 61 kg CO2e
+Transport to site               38 kg CO2e
+End of life                     17 kg CO2e
+Total for one module           858 kg CO2e
+
+Declared footprint: 60.0 kg CO2e per kWh of rated energy.
+The figure has not yet been checked by an outside body.

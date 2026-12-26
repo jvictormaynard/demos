@@ -1,0 +1,13 @@
+From: Ragna, assembly
+To: Compliance
+Subject: Re: numbers for the FP-512 passport
+
+Hi,
+
+The data sheet you have is the old one. Since revision C we use the thicker
+housing, so the finished module weighs 123.5 kg on our scale. Everything else
+electrical stayed the same.
+
+I don't know who has the recycled content figures. Try Zellwerk directly.
+
+Ragna

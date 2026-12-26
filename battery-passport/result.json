@@ -1,0 +1,140 @@
+{
+ "fields": {
+  "manufacturer": {
+   "unit": null,
+   "status": "found",
+   "sources": [
+    {
+     "value": "Fjordpakk Energi AS",
+     "quote": "Manufacturer          Fjordpakk Energi AS",
+     "document": "pack-datasheet.txt"
+    }
+   ]
+  },
+  "place_of_manufacture": {
+   "unit": null,
+   "status": "found",
+   "sources": [
+    {
+     "value": "Sandefjord",
+     "quote": "Site: Sandefjord",
+     "document": "footprint-summary.txt"
+    }
+   ]
+  },
+  "model": {
+   "unit": null,
+   "status": "found",
+   "sources": [
+    {
+     "value": "FP-512-R16",
+     "quote": "Product: FP-512-R16",
+     "document": "footprint-summary.txt"
+    },
+    {
+     "value": "FP-512-R16",
+     "quote": "Model                 FP-512-R16",
+     "document": "pack-datasheet.txt"
+    },
+    {
+     "value": "FP-512",
+     "quote": "numbers for the FP-512 passport",
+     "document": "email-from-assembly.txt"
+    }
+   ]
+  },
+  "battery_category": {
+   "unit": null,
+   "status": "found",
+   "sources": [
+    {
+     "value": "industrial",
+     "quote": "(industrial battery)",
+     "document": "pack-datasheet.txt"
+    }
+   ]
+  },
+  "chemistry": {
+   "unit": null,
+   "status": "found",
+   "sources": [
+    {
+     "value": "Lithium iron phosphate (LFP)",
+     "quote": "Chemistry             Lithium iron phosphate (LFP)",
+     "document": "pack-datasheet.txt"
+    },
+    {
+     "value": "LiFePO4",
+     "quote": "Kathode               LiFePO4",
+     "document": "cell-datasheet-de.txt"
+    }
+   ]
+  },
+  "rated_capacity": {
+   "unit": "Ah",
+   "status": "found",
+   "sources": [
+    {
+     "value": 280,
+     "quote": "Rated capacity        280 Ah",
+     "document": "pack-datasheet.txt"
+    }
+   ]
+  },
+  "rated_energy": {
+   "unit": "kWh",
+   "status": "found",
+   "sources": [
+    {
+     "value": 14.3,
+     "quote": "Rated energy          14.3 kWh",
+     "document": "pack-datasheet.txt"
+    }
+   ]
+  },
+  "weight": {
+   "unit": "kg",
+   "status": "conflict",
+   "sources": [
+    {
+     "value": 123.5,
+     "quote": "the finished module weighs 123.5 kg on our scale",
+     "document": "email-from-assembly.txt"
+    },
+    {
+     "value": 118,
+     "quote": "Weight                118 kg",
+     "document": "pack-datasheet.txt"
+    }
+   ]
+  },
+  "cycle_life": {
+   "unit": "cycles",
+   "status": "found",
+   "sources": [
+    {
+     "value": 6000,
+     "quote": "6.000 Zyklen bis 80 % Restkapazität",
+     "document": "cell-datasheet-de.txt"
+    }
+   ]
+  },
+  "carbon_footprint": {
+   "unit": "kg CO2e/kWh",
+   "status": "found",
+   "sources": [
+    {
+     "value": 60,
+     "quote": "60.0 kg CO2e per kWh of rated energy",
+     "document": "footprint-summary.txt"
+    }
+   ]
+  },
+  "recycled_lithium": {
+   "unit": "%",
+   "status": "missing",
+   "sources": []
+  }
+ },
+ "refused": []
+}

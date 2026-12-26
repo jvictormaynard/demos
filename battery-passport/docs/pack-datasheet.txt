@@ -1,0 +1,19 @@
+FJORDPAKK FP-512 BATTERY MODULE
+Product data sheet, revision B
+
+Manufacturer          Fjordpakk Energi AS, Sandefjord, Norway
+Model                 FP-512-R16
+Use                   Stationary storage and workboats (industrial battery)
+Chemistry             Lithium iron phosphate (LFP)
+Configuration         16S1P
+Nominal voltage       51.2 V
+Rated capacity        280 Ah
+Rated energy          14.3 kWh
+Weight                118 kg
+Enclosure             Powder-coated steel, IP65
+
+Operating temperature
+  Charging            0 to 45 °C
+  Discharging         -20 to 55 °C
+
+Every module carries its serial number on the side label.

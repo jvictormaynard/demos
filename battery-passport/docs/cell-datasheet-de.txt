@@ -1,0 +1,16 @@
+ZELLWERK LAUSITZ GMBH
+Datenblatt Zelle ZL-280P
+
+Bauform               Prismatisch
+Kathode               LiFePO4
+Anode                 Graphit
+Nennspannung          3,2 V
+Nennkapazität         280 Ah
+Masse                 5,42 kg
+Zyklenlebensdauer     6.000 Zyklen bis 80 % Restkapazität (25 °C, 0,5C/0,5C)
+Innenwiderstand       0,18 mΩ
+
+Kobalt                nicht enthalten
+Nickel                nicht enthalten
+
+Angaben zum Rezyklatanteil auf Anfrage.

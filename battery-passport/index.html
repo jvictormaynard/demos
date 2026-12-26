@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery passport draft</title>
+<meta name="description" content="Four supplier papers become a battery passport draft. Every field points to the sentence it came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: the passport on the left is the index, the paper on the right is the evidence. Picking a line marks its sentence. */
+:root{
+  --ground:#e9ecea; --card:#fff; --ink:#17211e; --soft:#54625d; --line:#cfd6d3;
+  --mark:#ffe27a; --clash:#a8321f; --clash-pale:#fae6e1; --gap:#5b4a9c; --gap-pale:#ebe7f7; --pick:#0b5f56;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--font)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+header{padding-block:32px 24px}
+h1{font-size:clamp(26px,3.5vw,38px);line-height:1.14;letter-spacing:-.02em;font-weight:600;max-width:24ch;text-wrap:balance}
+header p{max-width:62ch;margin-top:12px;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:40px}
+h2{font-size:19px;line-height:1.3;font-weight:600}
+.count{color:var(--soft);margin-top:2px}
+.pass{background:var(--card);border-radius:4px;padding:20px 0 8px}
+.pass>h2,.pass>.count{padding-inline:20px}
+.pass ul{margin-top:12px}
+.f{width:100%;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:2px 16px;padding:10px 20px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.f:hover{background:#f4f6f5}
+.f[aria-pressed=true]{background:#e2efec;box-shadow:inset 4px 0 var(--pick)}
+.f span:first-child{color:var(--soft)}
+.f b::first-letter{text-transform:uppercase}
+.f b{display:block;font-weight:600;overflow-wrap:anywhere}
+.f em{display:block;font-style:normal;font-size:15px}
+.conflict em,.conflict b{color:var(--clash)} .missing em,.missing b{color:var(--gap)}
+.why{padding:14px 16px;border-radius:4px;background:var(--card)}
+.why.conflict{background:var(--clash-pale)} .why.missing{background:var(--gap-pale)}
+.why p{margin-top:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.tabs button{min-height:40px;padding:0 12px;border:0;border-radius:4px 4px 0 0;background:#d9dfdc}
+.tabs button[aria-pressed=true]{background:var(--card);font-weight:600}
+.tabs .has::after{content:"";display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:#e0b000}
+pre{margin:0;padding:20px;background:var(--card);border-radius:0 0 4px 4px;font:400 14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:22em}
+mark{background:var(--mark);color:inherit;padding:2px 0}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:15px}
+footer p{max-width:72ch}
+footer a{color:var(--ink)}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr);padding-inline:16px}.pass>h2,.pass>.count{padding-inline:16px}pre{padding:16px;font-size:13px;min-height:0}#paper{scroll-margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+  <h1>Four supplier papers, one battery passport draft</h1>
+  <p>A model read an English data sheet, a German one, a carbon summary and an email. Pick a line to see the sentence it came from. When two papers disagree, or nobody says, a person has to decide.</p>
+</header></div>
+<main class="wrap">
+  <section class="pass"><h2>FP-512-R16, workboat battery module</h2><p class="count" id="count"></p><ul id="fields"></ul></section>
+  <section id="paper" aria-label="Where it came from"><div class="why" id="why" aria-live="polite"></div><div class="tabs" id="tabs"></div><pre id="doc" tabindex="0"></pre></section>
+</main>
+<footer><div class="wrap"><p>The companies, battery and papers are invented, and these eleven fields are a sample, not the legal list. The model's answers were saved from a real run and this page only shows them. <a href="https://github.com/jvictormaynard/demos/tree/main/battery-passport">Code, checks and tests</a>, or <a href="../">more demos by João Victor Maynard</a>.</p></div></footer>
+<script type="module">
+const LABEL = { manufacturer: "Manufacturer", place_of_manufacture: "Made in", model: "Model", battery_category: "Category", chemistry: "Chemistry", rated_capacity: "Rated capacity", rated_energy: "Rated energy", weight: "Weight", cycle_life: "Expected life", carbon_footprint: "Carbon footprint", recycled_lithium: "Recycled lithium" };
+const DOCS = { "pack-datasheet.txt": "Module sheet", "cell-datasheet-de.txt": "Cell sheet (German)", "footprint-summary.txt": "Carbon summary", "email-from-assembly.txt": "Assembly email" };
+const $ = id => document.getElementById(id), el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text ?? ""; if (cls) e.className = cls; return e; };
+const [{ fields }, ...texts] = await Promise.all([fetch("result.json").then(r => r.json()), ...Object.keys(DOCS).map(d => fetch(`docs/${d}`).then(r => r.text()))]);
+const text = Object.fromEntries(Object.keys(DOCS).map((d, i) => [d, texts[i]]));
+const show = (v, unit) => (typeof v === "number" ? v.toLocaleString("en-GB") : v) + (unit ? ` ${unit}` : "");
+let field = "weight", doc = "email-from-assembly.txt";
+const all = Object.values(fields), n = s => all.filter(f => f.status === s).length;
+$("count").textContent = `${n("found")} of ${all.length} fields filled, ${n("conflict")} in dispute, ${n("missing")} missing`;
+for (const [key, f] of Object.entries(fields)) {
+  const b = el("button", "", `f ${f.status}`), v = el("span");
+  b.dataset.key = key;
+  v.append(el("b", f.status === "missing" ? "Not stated" : [...new Set(f.sources.map(s => show(s.value, f.unit)))].slice(0, f.status === "conflict" ? 9 : 1).join(" or ")));
+  if (f.status !== "found") v.append(el("em", f.status === "conflict" ? "Two papers disagree" : "Ask the supplier"));
+  b.append(el("span", LABEL[key]), v);
+  b.onclick = () => { field = key; doc = f.sources[0]?.document ?? doc; draw(); if (innerWidth <= 820) $("paper").scrollIntoView(); };
+  const li = el("li"); li.append(b); $("fields").append(li);
+}
+for (const [d, name] of Object.entries(DOCS)) { const b = el("button", name); b.dataset.doc = d; b.onclick = () => { doc = d; draw(); }; $("tabs").append(b); }
+function draw() {
+  const f = fields[field], here = f.sources.find(s => s.document === doc);
+  document.querySelectorAll(".f").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === field));
+  document.querySelectorAll(".tabs button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.doc === doc); b.classList.toggle("has", f.sources.some(s => s.document === b.dataset.doc)); });
+  $("why").className = `why ${f.status}`;
+  const names = [...new Set(f.sources.map(s => DOCS[s.document]))];
+  $("why").replaceChildren(el("h2", LABEL[field]), el("p",
+    f.status === "missing" ? "None of the four papers gives this figure, so the line stays empty until someone asks." :
+    f.status === "conflict" ? f.sources.map(s => `${DOCS[s.document]}: ${show(s.value, f.unit)}`).join(". ") + ". Someone has to confirm which one holds." :
+    names.length > 1 ? `Stated in ${names.length} papers, and they agree.` : `Stated in one paper: ${names[0]}.`));
+  const t = text[doc], i = here ? t.indexOf(here.quote) : -1;
+  $("doc").replaceChildren(...(i < 0 ? [t] : [t.slice(0, i), el("mark", here.quote), t.slice(i + here.quote.length)]));
+}
+draw();
+</script>
+</body>
+</html>
