@@ -1,0 +1,18 @@
+name: enquiry-desk
+on:
+  push:
+    paths: ["enquiry-desk/**", ".github/workflows/enquiry-desk.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: enquiry-desk } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./up.sh
+      - run: node --test test/desk.test.mjs
+      - run: node build.mjs && git diff --exit-code workflows

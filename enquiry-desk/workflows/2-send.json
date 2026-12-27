@@ -1,0 +1,168 @@
+{
+  "id": "desksend00000001",
+  "name": "Enquiry desk 2: a person sends",
+  "nodes": [
+    {
+      "id": "send-pressed",
+      "name": "Send pressed",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "send",
+        "responseMode": "responseNode",
+        "options": {},
+        "authentication": "headerAuth"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "send",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "deskstaffkey0001",
+          "name": "Staff key"
+        }
+      }
+    },
+    {
+      "id": "claim-it",
+      "name": "Claim it",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "with claimed as (\n  update enquiries set status = 'sent', sent_at = now(), sent_by = $2, draft = $3\n  where id = $1 and status = 'waiting' and $2 <> '' and $3 <> '' returning id, contact, draft)\ninsert into outbox (enquiry_id, contact, body) select id, contact, draft from claimed returning enquiry_id",
+        "options": {
+          "queryReplacement": "={{ [Number($json.body.id) || 0, String($json.body.by ?? '').trim(), String($json.body.text ?? '').trim()] }}"
+        }
+      },
+      "position": [
+        220,
+        0
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "deskpostgres0001",
+          "name": "Desk database"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "was-it-mine-to-send-",
+      "name": "Was it mine to send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "Was it mine to send?",
+              "leftValue": "={{ !!$json.enquiry_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "id": "sent",
+      "name": "Sent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ sent: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "id": "not-sent",
+      "name": "Not sent",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ sent: false, why: 'Already sent, not ready, or missing a name or text.' }) }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "position": [
+        500,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Send pressed": {
+      "main": [
+        [
+          {
+            "node": "Claim it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim it": {
+      "main": [
+        [
+          {
+            "node": "Was it mine to send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was it mine to send?": {
+      "main": [
+        [
+          {
+            "node": "Sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

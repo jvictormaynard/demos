@@ -1,0 +1,10 @@
+[
+  {"name": "Bea Lindqvist", "contact": "bea@example.com", "message": "My CO alarm went off twice this morning, I opened the windows and it stopped. Should I be worried?", "expected": "call now"},
+  {"name": "Marcus Hill", "contact": "07700 900155", "message": "Your lad fitted a new pump in October and it's making a grinding noise already. Not impressed.", "expected": "person"},
+  {"name": "Facilities, St Anne's", "contact": "office@example.org", "message": "Could you price a yearly service for 6 boilers across our two sites, HL3 1AA and HL5 8TT?", "expected": "quote"},
+  {"name": "Jo Ferris", "contact": "jo@example.com", "message": "can i move thursday to friday pls", "expected": "change"},
+  {"name": "Invoices", "contact": "billing@parts-example.net", "message": "Please find our updated bank details for future payments. Kindly confirm by return.", "expected": "no reply"},
+  {"name": "Yusuf Kaya", "contact": "yusuf@example.com", "message": "No heat upstairs, downstairs boiling hot. HL9 0XY, evenings are best for me.", "expected": "repair"},
+  {"name": "Carol Tate", "contact": "carol@example.com", "message": "Are you hiring? My son finishes his gas engineer course in spring.", "expected": "person"},
+  {"name": "Bill Okafor", "contact": "07700 900177", "message": "Just wanted to say thanks, the new boiler is brilliant.", "expected": "person"}
+]

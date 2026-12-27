@@ -1,0 +1,17 @@
+# A throwaway n8n + Postgres to try the workflows. The passwords are for this only.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: desk, POSTGRES_PASSWORD: desk, POSTGRES_DB: desk }
+    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro"]
+    healthcheck: { test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "desk", "-c", "select 1 from outbox limit 1"], interval: 2s, retries: 30 }
+  model:
+    image: node:22-alpine
+    command: node /test/model.mjs
+    volumes: ["./test:/test:ro"]
+  n8n:
+    image: n8nio/n8n:3.5.6
+    depends_on: { db: { condition: service_healthy } }
+    environment: { N8N_ENCRYPTION_KEY: only-for-trying, N8N_DIAGNOSTICS_ENABLED: "false", N8N_VERSION_NOTIFICATIONS_ENABLED: "false" }
+    ports: ["127.0.0.1:5699:5678"]
+    volumes: ["./.try:/try:ro"]

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry desk in n8n</title>
+<meta name="description" content="Three n8n workflows sort a heating company's enquiries. A person presses send, and nothing is lost or sent twice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Bricolage+Grotesque:wght@600&display=swap">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#16302f;--soft:#526966;--line:#d3dcd9;--copper:#a3491d;--mark:#ffe1c4;--red:#a8201a;--pick:#e4eeeb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c1c;--card:#172827;--ink:#e4eeeb;--soft:#9db3af;--line:#2d4341;--copper:#f0a071;--mark:#5c3516;--red:#ff9a8f;--pick:#213937;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main,header{max-width:1080px;margin:auto;padding-inline:20px}
+header{padding-block:36px 24px}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,42px);max-width:20ch}
+h2{font-size:24px}
+header p{max-width:62ch;margin:12px 0 0;color:var(--soft)}
+a{color:var(--copper)}
+.desk{display:grid;grid-template-columns:340px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.list{border-right:1px solid var(--line);max-height:620px;overflow:auto}
+.list h3{margin:0;padding:14px 16px 6px;font-size:14px;color:var(--soft);font-weight:500}
+.list button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 16px;cursor:pointer}
+.list button:hover,.list button[aria-current=true]{background:var(--pick)}
+.list span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:14px}
+.list b.done::after{content:" · sent";font-weight:400;color:var(--soft)}
+.now h3{color:var(--red);font-weight:700}
+.one{padding:24px 28px 28px;min-width:0}
+.one h2+p{margin:2px 0 18px;color:var(--soft)}
+blockquote{margin:0 0 20px;font-size:19px;line-height:1.5;max-width:60ch}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0 0 20px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+label{display:block;font-weight:500;margin-bottom:6px}
+textarea{width:100%;min-height:112px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.act button{font:inherit;font-weight:700;background:var(--ink);color:var(--card);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.act button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+section{padding-block:44px 0;max-width:none}
+section p,section li{max-width:66ch}
+figure{margin:20px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+figure img{display:block;min-width:900px;width:100%;height:auto}
+li{margin:8px 0}
+footer{max-width:1080px;margin:auto;padding:44px 20px;color:var(--soft)}
+@media (max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.list{border-right:0;border-bottom:1px solid var(--line);max-height:300px}.one{padding:20px 18px 24px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Enquiries sorted by n8n, answered by a person</h1>
+<p>An invented heating company, twelve invented messages. The routes, reasons and drafts below came out of the workflows, with Claude Haiku reading. Highlighted words are the ones the model had to quote. Sending here changes only this page.</p>
+</header>
+<main>
+<div class="desk"><nav class="list" aria-label="Enquiries"></nav><article class="one" aria-live="polite"></article></div>
+<section>
+<h2>What is running</h2>
+<p>Three workflows and two Postgres tables. The first takes the message, saves it once, answers the customer and only then asks the model. The second sends when a person presses the button. The third looks every minute for anything a crash left behind.</p>
+<figure tabindex="0" aria-label="The intake workflow in the n8n editor"><img src="canvas.png" width="1860" height="340" alt="The intake workflow in the n8n editor, from New enquiry to Put on the desk" loading="lazy"></figure>
+</section>
+<section>
+<h2>What happens when things go wrong</h2>
+<ul>
+<li>The form delivers the same message ten times at once: one enquiry, one call to the model.</li>
+<li>Ten people press send at the same moment: the customer gets one reply.</li>
+<li>The model is down: three tries, then a person gets the message with a note that nobody has read it.</li>
+<li>The model quotes words that aren't there, invents a postcode, or drafts a price, a day or a phone number: code takes it out.</li>
+<li>Someone smells gas: the message goes straight to the top. No model is asked.</li>
+</ul>
+<p>Each of these is an automated test that runs against a real n8n. <a href="https://github.com/jvictormaynard/demos/tree/main/enquiry-desk">The workflows and tests are on GitHub</a>, ready to import.</p>
+</section>
+<section>
+<h2>How often it was right</h2>
+<p>I wrote the expected route for each message first. This run had all twelve as expected; the next one had ten. On eight new messages it had never seen, it got six and then seven.</p>
+<p>The mistake that matters is “no reply needed” on a real person: someone asking about a job for their son landed there both times. So those messages stay on the desk, where a person can see them.</p>
+</section>
+</main>
+<footer>Made by <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">More demos</a></footer>
+<script>
+const groups = [['call now', 'Call now'], ['repair', 'Repairs'], ['quote', 'Quotes'], ['change', 'Booking changes'], ['person', 'Needs a person'], ['no reply', 'No reply needed']];
+const nav = document.querySelector('nav'), one = document.querySelector('.one');
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+fetch('example/run-1.json').then((r) => r.json()).then((list) => {
+  for (const [route, title] of groups) {
+    const mine = list.filter((e) => e.route === route);
+    if (!mine.length) continue;
+    const box = el('div', { className: route === 'call now' ? 'now' : '' }, el('h3', { textContent: title }));
+    for (const e of mine) {
+      e.button = el('button', { type: 'button', onclick: () => show(e) }, el('b', { textContent: e.name }), el('span', { textContent: e.message }));
+      box.append(e.button);
+    }
+    nav.append(box);
+  }
+  show(list.find((e) => e.route === 'repair'));
+  function show(e) {
+    nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b === e.button));
+    const [, quote, note = ''] = /^“(.*)”(.*)$/s.exec(e.reason) ?? [, '', e.reason];
+    const at = quote ? e.message.toLowerCase().indexOf(quote.toLowerCase()) : -1;
+    const words = at < 0 ? [e.message] : [e.message.slice(0, at), el('mark', { textContent: e.message.slice(at, at + quote.length) }), e.message.slice(at + quote.length)];
+    const facts = Object.entries(e.facts).flatMap(([k, v]) => [el('dt', { textContent: { postcode: 'Postcode', equipment: 'About', when: 'When' }[k] }), el('dd', { textContent: v })]);
+    if (note.trim()) facts.push(el('dt', { textContent: 'Note' }), el('dd', { textContent: note.trim() }));
+    one.replaceChildren(el('h2', { textContent: e.name }), el('p', { textContent: e.contact }), el('blockquote', {}, ...words), el('dl', {}, ...facts));
+    if (e.route === 'no reply') return;
+    if (e.route === 'call now') return one.append(el('p', { textContent: 'Ring this person. There is no draft on purpose.' }));
+    const text = el('textarea', { id: 'reply', value: e.sent ?? e.draft, readOnly: !!e.sent });
+    const said = el('span', { textContent: e.sent ? 'Sent. Pressing again would change nothing.' : '' });
+    const go = el('button', { type: 'button', textContent: 'Send reply', disabled: !!e.sent, onclick: () => {
+      if (!text.value.trim()) { said.textContent = 'Write a reply first.'; return; }
+      e.sent = text.value; e.button.firstChild.className = 'done'; show(e);
+    } });
+    one.append(el('label', { htmlFor: 'reply', textContent: 'Reply, written by the model. Change what you like.' }), text, el('div', { className: 'act' }, go, said));
+  }
+}).catch(() => { one.textContent = 'The example could not be loaded. Reload the page to try again.'; });
+</script>
+</body>
+</html>
