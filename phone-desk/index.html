@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone desk for a vet's practice</title>
+<meta name="description" content="An automated phone desk books visits, reads the details back and passes emergencies to a person. Listen to five recorded calls.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#edf2f7;--card:#fff;--ink:#12243b;--soft:#51637a;--line:#cfdae6;--main:#17569b;--on:#fff;--desk:#dce9f7;--taken:#17569b;--alert:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1825;--card:#162436;--ink:#e3ecf6;--soft:#9db0c6;--line:#2b3d54;--main:#8dbdf2;--on:#0c1a2b;--desk:#213a58;--taken:#8dbdf2;--alert:#ffa299;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 20px 60px}
+h1,h2{line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+h1{font-size:clamp(29px,5vw,44px);max-width:18ch}
+h2{font-size:24px;margin-top:48px}
+p,li{max-width:66ch}
+h1+p{color:var(--soft);margin:14px 0 24px}
+a{color:var(--main)}
+.calls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:8px}
+.calls button{background:var(--card);border:1px solid var(--line);padding:9px 14px}
+.calls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{display:grid;grid-template-columns:minmax(0,1fr) 260px;background:var(--card);border-radius:12px;overflow:hidden}
+.talk{padding:22px 24px 26px;height:600px;overflow:auto;scroll-behavior:smooth}
+.bar{display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+#play{background:var(--main);color:var(--on);border:0;font-weight:500;padding:10px 20px}
+#said{color:var(--soft);font-size:15px}
+.talk ol{list-style:none;margin:0;padding:0}
+.talk li{margin:10px 0;max-width:46ch;padding:10px 14px;border-radius:12px;width:fit-content}
+.desk{background:var(--desk);border-bottom-left-radius:3px!important}
+.caller{border:1px solid var(--line);margin-left:auto!important;border-bottom-right-radius:3px!important}
+.note{color:var(--soft);font-size:15px;padding:2px 0 2px 14px!important;max-width:60ch!important}
+.now{outline:2px solid var(--main);outline-offset:2px}
+.wait{opacity:.35}
+del{opacity:.55}
+.diary{border-left:1px solid var(--line);padding:22px 20px}
+.diary h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.diary h4{margin:16px 0 4px;font-size:15px;font-weight:500;color:var(--soft)}
+.diary p{margin:4px 0;font-size:15px;padding:6px 10px;border-radius:6px;background:var(--bg);font-variant-numeric:tabular-nums}
+.diary .taken{background:var(--taken);color:var(--on)}
+#end{margin-top:20px;background:none;padding:0;color:var(--ink)}
+#end.urgent{color:var(--alert);font-weight:500}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+footer{margin-top:52px;color:var(--soft)}
+@media (max-width:760px){.box{grid-template-columns:minmax(0,1fr)}.talk{height:auto;max-height:70vh;padding:18px 16px}.diary{border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.talk{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<h1>A phone desk that knows when to stop talking</h1>
+<p>It books visits for an invented vet's practice. The five calls below were made by running the desk with Claude Haiku answering and another copy of it playing the caller. Your browser reads them aloud, so these aren't the voices a caller would hear.</p>
+<div class="calls" role="group" aria-label="Calls"></div>
+<div class="box">
+<section class="talk" aria-label="The call" tabindex="0"><div class="bar"><button id="play" type="button">Play the call</button><span id="said" role="status"></span></div><ol></ol></section>
+<aside class="diary" aria-label="The diary"><h3>The diary</h3><div id="slots"></div><p id="end"></p></aside>
+</div>
+
+<h2>What the model isn't trusted with</h2>
+<ul>
+<li>Saying a visit is booked. The desk says that itself, after the diary has saved it.</li>
+<li>Times and prices. A sentence with a time the diary didn't give, or with a price, is never spoken.</li>
+<li>A yes that came too soon. If the caller talks over the read-back, the desk reads it again before booking.</li>
+<li>Emergencies. Words like “swallowed” or “can't breathe” put the caller through before the model sees them.</li>
+</ul>
+
+<h2>When something breaks</h2>
+<ul>
+<li>The model is slow: the caller hears “One moment”, and gets a person after nine seconds.</li>
+<li>Two callers agree to the same time: one gets it, the other is offered another.</li>
+<li>Nobody picks up the transfer, or the caller goes quiet: the number goes on a list to ring back.</li>
+</ul>
+<p>There are 17 automated tests for this. <a href="https://github.com/jvictormaynard/demos/tree/main/phone-desk">The code is on GitHub</a>, in TypeScript, and speaks the Twilio ConversationRelay format. It hasn't taken calls on a real phone number yet.</p>
+
+<footer>Made by <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">More demos</a></footer>
+</main>
+<script>
+const $ = (q) => document.querySelector(q);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const SLOTS = ['2027-01-05 09:20', '2027-01-05 11:00', '2027-01-05 15:40', '2027-01-05 16:20', '2027-01-06 09:40', '2027-01-06 14:00', '2027-01-07 10:10'];
+const voice = window.speechSynthesis;
+let call, run = 0;
+
+function note(text) {
+  if (text.startsWith('Saved')) return 'Saved in the diary.';
+  if (text.startsWith('Free times')) return 'The diary gives: ' + [...text.matchAll(/(\w+ \d+ \w+ at \d\d:\d\d) \(/g)].map((m) => m[1].replace(/ (January|at)/g, '')).join(', ') + '.';
+  if (text.startsWith('The visit is already')) return 'The model tried to book again. The visit is already saved.';
+  if (text.startsWith('Not said')) return 'Stopped before the caller heard it: ' + /"(.*)"/s.exec(text)[1];
+  return text;
+}
+function diary(saved) {
+  const v = saved && call.visit;
+  let day = '';
+  $('#slots').replaceChildren(...SLOTS.flatMap((s) => {
+    const [d, t] = s.split(' '), out = [];
+    if (d !== day) out.push(el('h4', { textContent: new Date(d + 'T12:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }) }));
+    day = d;
+    const mine = v && v.slot === s;
+    out.push(el('p', { className: mine ? 'taken' : '', textContent: mine ? `${t} ${v.pet}, ${v.name}` : t }));
+    return out;
+  }));
+}
+function ending(done) {
+  const e = $('#end');
+  e.className = '';
+  if (!done) return void (e.textContent = '');
+  if (call.outcome === 'person') { e.textContent = call.note.startsWith('Urgent') ? 'Passed to a person as urgent.' : 'Passed to a person. ' + call.note + '.'; e.className = call.note.startsWith('Urgent') ? 'urgent' : ''; }
+  else e.textContent = 'The call ended with a visit in the diary.';
+}
+function show(c) {
+  stop(); call = c;
+  document.querySelectorAll('.calls button').forEach((b, i) => b.setAttribute('aria-pressed', calls[i] === c));
+  $('ol').replaceChildren(...c.steps.map((s) => {
+    const li = el('li', { className: s.who });
+    if (s.who === 'note') li.textContent = note(s.text);
+    else if (s.cut) li.append(s.cut + ' ', el('del', { title: 'The caller spoke over this part', textContent: s.text.slice(s.cut.length).trim() }));
+    else li.textContent = s.text;
+    return li;
+  }));
+  $('.talk').scrollTop = 0;
+  diary(true); ending(true); $('#said').textContent = '';
+}
+function stop() { run++; voice?.cancel(); $('#play').textContent = 'Play the call'; document.querySelectorAll('.now,.wait').forEach((n) => n.classList.remove('now', 'wait')); }
+
+function speak(text, who) {
+  return new Promise((ok) => {
+    const slow = setTimeout(ok, 1500 + text.length * 95);
+    const list = voice?.getVoices().filter((v) => v.lang.startsWith('en')) ?? [];
+    if (!list.length) { clearTimeout(slow); return setTimeout(ok, 500 + text.length * 45); }
+    const uk = list.filter((v) => v.lang.replace('_', '-') === 'en-GB'), pool = uk.length > 1 ? uk : list;
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = who === 'desk' ? pool[0] : pool[1] ?? pool[0];
+    u.lang = u.voice.lang;
+    if (who === 'caller') { u.pitch = 0.8; u.rate = 1.05; }
+    u.onend = u.onerror = () => { clearTimeout(slow); ok(); };
+    voice.speak(u);
+  });
+}
+async function play() {
+  if ($('#play').textContent !== 'Play the call') { show(call); return; }
+  stop();
+  const mine = run, items = [...$('ol').children];
+  $('#play').textContent = 'Stop';
+  $('#said').textContent = voice?.getVoices().some((v) => v.lang.startsWith('en')) ? '' : 'This browser has no English voice, so follow the text.';
+  items.forEach((n) => n.classList.add('wait')); diary(false); ending(false);
+  for (const [i, s] of call.steps.entries()) {
+    const li = items[i], box = $('.talk');
+    li.classList.remove('wait'); li.classList.add('now');
+    box.scrollTop = li.offsetTop - box.offsetTop - box.clientHeight / 2;
+    if (s.who === 'note') { if (s.text.startsWith('Saved')) diary(true); await new Promise((ok) => setTimeout(ok, 700)); }
+    else await speak(s.cut ?? s.text, s.who);
+    if (mine !== run) return;
+    li.classList.remove('now');
+  }
+  stop(); ending(true);
+}
+$('#play').onclick = play;
+addEventListener('pagehide', () => voice?.cancel());
+voice?.getVoices();
+let calls = [];
+fetch('example/calls.json').then((r) => r.json()).then((list) => {
+  calls = list;
+  $('.calls').append(...list.map((c) => el('button', { type: 'button', textContent: c.title, onclick: () => show(c) })));
+  show(list[1]);
+}).catch(() => { $('#said').textContent = 'The calls could not be loaded. Reload the page to try again.'; });
+</script>
+</body>
+</html>

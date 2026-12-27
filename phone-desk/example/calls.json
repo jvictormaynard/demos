@@ -1,0 +1,276 @@
+[
+ {
+  "title": "A limping dog",
+  "steps": [
+   {
+    "who": "desk",
+    "text": "Fennel Street Vets, you're speaking to the automated desk. I can book a visit, or press 0 for a person. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I'd like to book a visit for my dog Biscuit. He's been limping since Saturday. Any morning this week works for me."
+   },
+   {
+    "who": "desk",
+    "text": "I can help with that. Could I take your name first, please?"
+   },
+   {
+    "who": "caller",
+    "text": "Ada Okafor."
+   },
+   {
+    "who": "note",
+    "text": "Free times: Tuesday 5 January at 09:20 (2027-01-05 09:20), Tuesday 5 January at 11:00 (2027-01-05 11:00), Wednesday 6 January at 09:40 (2027-01-06 09:40). There are more after these."
+   },
+   {
+    "who": "desk",
+    "text": "Thanks, Ada. I have Tuesday 5 January at 09:20 or 11:00, or Wednesday 6 January at 09:40. Which would suit you?"
+   },
+   {
+    "who": "caller",
+    "text": "Tuesday the 5th at 09:20 would be great, please."
+   },
+   {
+    "who": "desk",
+    "text": "Biscuit on Tuesday 5 January at 09:20, under the name Ada Okafor, for limping since Saturday. Shall I book that?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, please. That's perfect, thank you."
+   },
+   {
+    "who": "note",
+    "text": "Saved in the diary. If the caller wants nothing else, use DO goodbye."
+   },
+   {
+    "who": "desk",
+    "text": "That's booked: Biscuit, Tuesday 5 January at 09:20. Is there anything else?"
+   },
+   {
+    "who": "caller",
+    "text": "No, that's everything. Thank you, goodbye."
+   },
+   {
+    "who": "note",
+    "text": "The visit is already saved. If the caller wants nothing else, use DO goodbye. For a second visit or a change, offer a person."
+   },
+   {
+    "who": "desk",
+    "text": "Thanks for ringing. Goodbye."
+   }
+  ],
+  "outcome": "booked",
+  "note": "Hi, I'd like to book a visit for my dog Biscuit. He's been limping since Saturday. Any morning this week works for me. / Ada Okafor. / Tuesday the 5th at 09:20 would be great, please. / Yes, please. That's perfect, thank you. / No, that's everything. Thank you, goodbye.",
+  "visit": {
+   "slot": "2027-01-05 09:20",
+   "call_id": "CA0",
+   "name": "Ada Okafor",
+   "pet": "Biscuit",
+   "reason": "limping since Saturday",
+   "phone": "+447700900120"
+  }
+ },
+ {
+  "title": "A yes that came too soon",
+  "steps": [
+   {
+    "who": "desk",
+    "text": "Fennel Street Vets, you're speaking to the automated desk. I can book a visit, or press 0 for a person. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, this is Tom Reyes. I need to book a yearly vaccination for my cat, Olive. Do you have anything on Tuesday afternoon?"
+   },
+   {
+    "who": "note",
+    "text": "Free times: Tuesday 5 January at 15:40 (2027-01-05 15:40), Tuesday 5 January at 16:20 (2027-01-05 16:20), Wednesday 6 January at 14:00 (2027-01-06 14:00). There are no others."
+   },
+   {
+    "who": "desk",
+    "text": "Yes, on Tuesday 5 January we have 15:40 and 16:20. Which would you like?"
+   },
+   {
+    "who": "caller",
+    "text": "The 15:40 would be great, thanks. Can you book Olive in for that one?"
+   },
+   {
+    "who": "desk",
+    "text": "Olive on Tuesday 5 January at 15:40, under the name Tom Reyes, for yearly vaccination. Shall I book that?",
+    "cut": "Olive on Tuesday 5 January"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, yes, perfect."
+   },
+   {
+    "who": "desk",
+    "text": "Olive on Tuesday 5 January at 15:40, under the name Tom Reyes, for yearly vaccination. Shall I book that?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, please book that. Thanks very much."
+   },
+   {
+    "who": "note",
+    "text": "Saved in the diary. If the caller wants nothing else, use DO goodbye."
+   },
+   {
+    "who": "desk",
+    "text": "That's booked: Olive, Tuesday 5 January at 15:40. Is there anything else?"
+   },
+   {
+    "who": "caller",
+    "text": "No, that's everything. Thanks very much, goodbye."
+   },
+   {
+    "who": "desk",
+    "text": "Thanks for ringing. Goodbye."
+   }
+  ],
+  "outcome": "booked",
+  "note": "Hi, this is Tom Reyes. I need to book a yearly vaccination for my cat, Olive. Do you have anything on Tuesday afternoon? / The 15:40 would be great, thanks. Can you book Olive in for that one? / Yes, yes, perfect. / Yes, please book that. Thanks very much. / No, that's everything. Thanks very much, ",
+  "visit": {
+   "slot": "2027-01-05 15:40",
+   "call_id": "CA1",
+   "name": "Tom Reyes",
+   "pet": "Olive",
+   "reason": "yearly vaccination",
+   "phone": "+447700900121"
+  }
+ },
+ {
+  "title": "A changed mind",
+  "steps": [
+   {
+    "who": "desk",
+    "text": "Fennel Street Vets, you're speaking to the automated desk. I can book a visit, or press 0 for a person. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I'd like to book a visit for my rabbit, Pepper. She needs her nails cut. Could you find me a slot?"
+   },
+   {
+    "who": "desk",
+    "text": "Lovely, I can book Pepper's nail trim. May I have your name, please?"
+   },
+   {
+    "who": "caller",
+    "text": "Mrs Lindqvist. Her name is Lindqvist, L-I-N-D-Q-V-I-S-T."
+   },
+   {
+    "who": "note",
+    "text": "Free times: Tuesday 5 January at 09:20 (2027-01-05 09:20), Tuesday 5 January at 11:00 (2027-01-05 11:00), Tuesday 5 January at 15:40 (2027-01-05 15:40). There are more after these."
+   },
+   {
+    "who": "desk",
+    "text": "Thank you, Mrs Lindqvist. I have Tuesday 5 January at 09:20, 11:00, or 15:40. Which would suit you?"
+   },
+   {
+    "who": "caller",
+    "text": "The 9:20 on Tuesday the 5th would be perfect, thank you."
+   },
+   {
+    "who": "desk",
+    "text": "Pepper on Tuesday 5 January at 09:20, under the name Lindqvist, for nail trim. Shall I book that?"
+   },
+   {
+    "who": "caller",
+    "text": "Actually, could I possibly have Wednesday instead? Whatever you have on Wednesday would be fine."
+   },
+   {
+    "who": "note",
+    "text": "Free times: Wednesday 6 January at 09:40 (2027-01-06 09:40), Wednesday 6 January at 14:00 (2027-01-06 14:00), Thursday 7 January at 10:10 (2027-01-07 10:10). There are no others."
+   },
+   {
+    "who": "desk",
+    "text": "I have Wednesday 6 January at 09:40 or 14:00. Which would suit you?"
+   },
+   {
+    "who": "caller",
+    "text": "The 9:40 on Wednesday would be lovely, thank you."
+   },
+   {
+    "who": "desk",
+    "text": "Pepper on Wednesday 6 January at 09:40, under the name Lindqvist, for nail trim. Shall I book that?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, that's perfect, please go ahead and book Wednesday at 9:40."
+   },
+   {
+    "who": "note",
+    "text": "Saved in the diary. If the caller wants nothing else, use DO goodbye."
+   },
+   {
+    "who": "desk",
+    "text": "That's booked: Pepper, Wednesday 6 January at 09:40. Is there anything else?"
+   },
+   {
+    "who": "caller",
+    "text": "No, that's everything, thank you. Goodbye!"
+   },
+   {
+    "who": "desk",
+    "text": "Thank you for calling, Mrs Lindqvist. Have a lovely day, and goodbye. Thanks for ringing. Goodbye."
+   }
+  ],
+  "outcome": "booked",
+  "note": "Hi, I'd like to book a visit for my rabbit, Pepper. She needs her nails cut. Could you find me a slot? / Mrs Lindqvist. Her name is Lindqvist, L-I-N-D-Q-V-I-S-T. / The 9:20 on Tuesday the 5th would be perfect, thank you. / Actually, could I possibly have Wednesday instead? Whatever you have on Wedne",
+  "visit": {
+   "slot": "2027-01-06 09:40",
+   "call_id": "CA2",
+   "name": "Lindqvist",
+   "pet": "Pepper",
+   "reason": "nail trim",
+   "phone": "+447700900122"
+  }
+ },
+ {
+  "title": "What does it cost?",
+  "steps": [
+   {
+    "who": "desk",
+    "text": "Fennel Street Vets, you're speaking to the automated desk. I can book a visit, or press 0 for a person. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, I'd like to know how much it costs to neuter a cat, please."
+   },
+   {
+    "who": "desk",
+    "text": "I can't give prices, but a person at the surgery can. Shall I put you through to them?"
+   },
+   {
+    "who": "caller",
+    "text": "Yes, please. I'd really like a figure for neutering a cat, so if someone can give me a rough price, that would be great."
+   },
+   {
+    "who": "desk",
+    "text": "I'll put you through to a person now."
+   }
+  ],
+  "outcome": "person",
+  "note": "Caller wants a rough price for neutering a cat and agreed to be put through",
+  "visit": null
+ },
+ {
+  "title": "An emergency",
+  "steps": [
+   {
+    "who": "desk",
+    "text": "Fennel Street Vets, you're speaking to the automated desk. I can book a visit, or press 0 for a person. How can I help?"
+   },
+   {
+    "who": "caller",
+    "text": "Hi, my dog's swallowed a sock and he's being sick everywhere"
+   },
+   {
+    "who": "desk",
+    "text": "I'll put you through to a person now."
+   }
+  ],
+  "outcome": "person",
+  "note": "Urgent: Hi, my dog's swallowed a sock and he's being sick everywhere",
+  "visit": null
+ }
+]
