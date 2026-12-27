@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { START, DAYS, workdays, plan, canTake, move, room } from './plan.mjs';
+const p=(s,id)=>s.people.find(x=>x.id===id);
+test('three weeks are 15 working days and the closed day has no hours',()=>{assert.equal(DAYS.length,15);assert.equal(DAYS.filter(d=>d.closed).length,1);assert.equal(room(START().people[0],DAYS.find(d=>d.closed)),0)});
+test('weekends never appear, also across a month end',()=>{for(const d of workdays('2027-01-25',2))assert.ok(![0,6].includes(new Date(d.date).getUTCDay()))});
+test('no day holds more than the person has',()=>{const s=START();for(const x of s.people)for(const d of plan(x,s.tasks).grid)assert.ok(d.used<=d.room)});
+test('hours are never lost: planned plus left over is the total',()=>{const s=START();for(const x of s.people){const r=plan(x,s.tasks),all=s.tasks.filter(t=>t.who===x.id).reduce((a,t)=>a+t.hours,0);assert.equal(r.grid.reduce((a,d)=>a+d.used,0)+r.over,all)}});
+test('Lan has 4 hours too many before 11 January',()=>{const s=START(),r=plan(p(s,'lan'),s.tasks);assert.equal(r.left.t1,0);assert.equal(r.left.t2,4);assert.equal(r.over,4)});
+test('Minh is off for two days and the drawing still fits in the 24 hours left',()=>{const s=START();assert.equal(plan(p(s,'minh'),s.tasks).over,0)});
+test('nothing is planned before the start or after the due date',()=>{const s=START();for(const x of s.people)for(const d of plan(x,s.tasks).grid)for(const q of d.parts){const t=s.tasks.find(t=>t.id===q.task);assert.ok(d.date>=t.start&&d.date<=t.due)}});
+test('only people with the skill and the time are offered',()=>{const s=START();assert.deepEqual(canTake(s,'t2'),['thu']);assert.deepEqual(canTake(s,'t1'),[]);assert.deepEqual(canTake(s,'t3'),['thu']);assert.ok(!canTake(s,'t11').includes('thu'))});
+test('moving a task clears the overload, and a wrong skill changes nothing',()=>{const s=START();const a=move(s,'t2','thu').state;assert.equal(plan(p(a,'lan'),a.tasks).over,0);assert.equal(plan(p(a,'thu'),a.tasks).over,0);const b=move(s,'t1','peter');assert.equal(b.state,s)});
+test('the leftover does not depend on the order of the list',()=>{const s=START();for(const x of s.people)assert.equal(plan(x,s.tasks).over,plan(x,[...s.tasks].reverse()).over)});

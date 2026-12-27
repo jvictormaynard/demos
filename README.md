@@ -4,6 +4,7 @@ All of them on one page: https://jvictormaynard.github.io/demos/
 
 Small working examples. Names, places and data are invented, except the Bible text in the search demo and the World Bank data in A thousand children.
 
+- [Team load](https://jvictormaynard.github.io/demos/team-load/): three weeks of planned hours for a product team. It shows what doesn't fit and offers each task only to someone with the skill and the time. Fixed rules, no language model. The [code](team-load/) has ten tests.
 - [News portal](https://jvictormaynard.github.io/demos/news-portal/): a news site and the editor desk behind it. Write, publish and edit stories; changes stay in your browser.
 - [Support handoff](https://jvictormaynard.github.io/demos/support-handoff/): a shop assistant that answers from help pages, looks up orders and passes the chat to a person. Runs in the browser, with no language model or server.
 - [Order intake](https://jvictormaynard.github.io/demos/order-intake/): order e-mails become orders in three systems. Clear ones go through, odd ones wait for a person with the reason, and nothing is sent twice when a system is down. Runs in the browser, with no language model or server.
