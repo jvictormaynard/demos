@@ -1,0 +1,20 @@
+name: dia-da-clinica
+on:
+  push:
+    paths: ["dia-da-clinica/**", ".github/workflows/dia-da-clinica.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: dia-da-clinica } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run types
+      - run: npm test
+      - name: the published page is the one in src
+        run: npm run build && git diff --exit-code js

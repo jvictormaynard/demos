@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O dia da clínica</title>
+<meta name="description" content="Aplicação interna de uma clínica infantil inventada: o que falta antes de cada consulta e que famílias devem voltar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<style>
+/* Ecrã de receção: lê-se de pé e ao longe. A cor só aparece onde há algo por fazer. */
+:root{--bg:#eef2fa;--card:#fff;--ink:#17233f;--soft:#546080;--line:#d2daea;--pick:#e3eafa;--trava:#b3261e;--aviso:#8a5300;--ok:#16694c;--hoje:#ffcf5c;--hojetxt:#3b2a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10172a;--card:#1a2338;--ink:#e6ebf7;--soft:#a2aecb;--line:#313d5a;--pick:#263250;--trava:#ff9e94;--aviso:#f2be6a;--ok:#7bd6b0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 72px}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2}
+.topo{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.topo p,small,header p,dt{color:var(--soft)}
+small{font-size:15px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.turno{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#dia{border-right:1px solid var(--line)}
+#dia button{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:15px 18px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+#dia button:hover,#dia [aria-pressed=true]{background:var(--pick)}
+time{font-weight:700;font-variant-numeric:tabular-nums}
+.quem small{display:block}
+.nota{font-weight:600;font-size:15px}
+.trava{color:var(--trava)}.aviso{color:var(--aviso)}.ok,.pronta{color:var(--ok)}
+#ficha{padding:22px 26px 26px;min-width:0}
+#ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 16px;margin:14px 0 18px}
+.alerta{font-weight:700;color:var(--trava)}
+.pronta{font-weight:600}
+.faltas li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-weight:600}
+.faltas li>span{flex:1 1 240px}
+.faltas button,#chamar button{background:none;border:1px solid var(--soft);border-radius:8px;padding:6px 12px;color:var(--ink);font-weight:400}
+.faltas button:hover,#chamar button:hover{background:var(--pick)}
+.faltas form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--ink);font-weight:400}
+.faltas input{width:84px;padding:6px 8px;border:1px solid var(--soft);border-radius:8px;background:var(--card)}
+.plano{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}
+.plano svg{width:100%;height:auto;display:block}
+.plano li{padding:4px 0}.plano small{display:block}
+.plano li.hoje b{background:var(--hoje);color:var(--hojetxt);border-radius:5px;padding:0 6px}
+.plano li.feito b{color:var(--ok)}
+.dente{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.dente.aberto{stroke:var(--trava);stroke-width:2.5}.dente.hoje{fill:var(--hoje);stroke:var(--hojetxt)}.dente.feito{fill:var(--ok);stroke:var(--ok)}
+.n{font-size:12px;text-anchor:middle;fill:var(--soft)}.n.hoje{fill:var(--hojetxt);font-weight:700}.n.feito{fill:var(--card);font-weight:700}.n.aberto{fill:var(--trava);font-weight:700}
+.fim{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px}
+.fechar{background:var(--ink);color:var(--card);border:0;border-radius:9px;padding:11px 20px;font-weight:700}
+.fechar:disabled{opacity:.5;cursor:default}
+.fim p{color:var(--trava);font-weight:600;flex:1 1 200px}
+section{margin-top:44px}
+#quantas{color:var(--soft);font-weight:400;font-size:17px;margin-left:8px}
+section>p{color:var(--soft);max-width:62ch;margin-top:4px}
+#chamar{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#chamar li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:6px 22px;align-items:center;padding:14px 20px}
+#chamar li+li{border-top:1px solid var(--line)}
+#chamar small{display:block}
+.junto{color:var(--ok);font-weight:600}
+.como{display:grid;gap:10px;max-width:64ch}
+a{color:inherit;text-underline-offset:3px}
+@media (max-width:760px){.turno{grid-template-columns:minmax(0,1fr)}#dia{border-right:0}#ficha{padding:20px 18px}.plano{grid-template-columns:minmax(0,1fr)}.plano svg{max-width:280px}#chamar li{grid-template-columns:minmax(0,1fr)}#chamar button{justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+<div class="topo"><h1>Quarta-feira, 6 de janeiro</h1><p>Clínica inventada, crianças inventadas. Pode mexer em tudo.</p></div>
+<div class="turno"><ol id="dia" aria-label="Consultas de hoje"></ol><article id="ficha"></article></div>
+<section>
+<h2>Por chamar<span id="quantas"></span></h2>
+<p>Crianças que deviam voltar e não têm nada marcado. Os irmãos vão na mesma chamada.</p>
+<ul id="chamar"></ul>
+</section>
+<section class="como">
+<h2>Como decide</h2>
+<p>São regras fixas, sem inteligência artificial. Sem o consentimento de um responsável que esteja na ficha, a consulta não fecha. Se o plano mudou depois da assinatura, assina-se outra vez. O peso para a anestesia vale três meses e as alergias confirmam-se de seis em seis.</p>
+<p>Os prazos são exemplos, cada clínica põe os seus. As mudanças ficam só nesta página e desaparecem quando a recarrega.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/dia-da-clinica">Ver o código e os testes</a>. Feito por <a href="https://victormaynard.com">João Victor Maynard</a>. <a href="../">Mais exemplos</a>.</p>
+</section>
+</main>
+<script type="module" src="js/pagina.js"></script>
+</body>
+</html>

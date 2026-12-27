@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es2022", "module": "nodenext", "strict": true, "noUncheckedIndexedAccess": true, "outDir": "js", "rootDir": "src",
+    "allowImportingTsExtensions": true, "rewriteRelativeImportExtensions": true, "erasableSyntaxOnly": true,
+    "lib": ["es2023", "dom", "dom.iterable"], "types": []
+  },
+  "include": ["src"]
+}
