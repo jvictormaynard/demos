@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { START, STEPS, line, hint, ready, order, toggle, add, set, matrix } from './cv.mjs';
+const T = START().tasks;
+test('a line has only the words the person wrote', () => { assert.equal(line(T[0]), 'Planned and wrote Instagram posts: 3 posts a week for six months, which took the page from 800 to 2,100 followers.'); assert.equal(line({ did: 'i  sold coffee.', count: '', change: '' }), 'Sold coffee.'); assert.equal(line({ did: ' ' }), ''); });
+test('one hint at a time, for the first gap', () => { assert.equal(hint(T[0]), null); assert.equal(hint(T[1]).step, 'count'); assert.equal(hint(T[2]).step, 'did'); });
+test('a number already in the sentence is enough', () => assert.equal(hint({ did: 'Sold 40 cups a day', count: '', change: '', skills: [] }).step, 'change'));
+test('finished lines go first and nothing is lost', () => { const o = order([T[2], T[1], T[0]]); assert.equal(o[0].id, 1); assert.equal(o.length, 3); assert.equal(o[2].id, 3); });
+test('three skills at most, and one can be taken off', () => { let t = T; for (const s of ['Design', 'Data', 'Teamwork']) t = toggle(t, 1, s); assert.deepEqual(t[0].skills, ['Writing', 'Planning', 'Design']); assert.deepEqual(toggle(t, 1, 'Design')[0].skills, ['Writing', 'Planning']); });
+test('the same task is not added twice', () => { assert.equal(add(T, ' instagram POSTS ').length, 3); assert.equal(add(T, 'Stock count')[3].id, 4); assert.equal(add(T, '  ').length, 3); });
+test('the matrix comes from the answers', () => { assert.deepEqual(matrix(T).find(m => m.skill === 'Customers').from, [2]); assert.deepEqual(matrix(toggle(T, 1, 'Customers')).find(m => m.skill === 'Customers').from, [1, 2]); });
+test('answering every step finishes the line', () => { let t = T; for (const [k, v] of [['did', 'Took menu photos'], ['count', '60 drinks'], ['change', 'which replaced the old printed menu']]) t = set(t, 3, k, v); t = toggle(t, 3, 'Design'); assert.equal(ready(t), 2); assert.equal(STEPS.length, 4); });
