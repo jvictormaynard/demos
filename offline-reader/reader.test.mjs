@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { build, CHAPTER, TESTS, check, distance } from './reader.mjs';
+const ask = build(CHAPTER);
+test('every answer is a sentence from the chapter, word for word', () => { const book = CHAPTER.parts.flatMap(p => p.text); for (const [q] of TESTS) { const r = ask(q); if (r.found) assert.ok(book.includes(r.text)); } });
+test('questions the chapter does not cover get no answer', () => { for (const [q, part] of TESTS) if (!part) assert.equal(ask(q).found, false, q); });
+test('a spelling mistake still finds the sentence, and the change is reported', () => { const r = ask('what is evapration'); assert.equal(r.n, 2); assert.deepEqual(r.readAs, [['evapration', 'evaporation']]); });
+test('a question about a measurement is not answered with a sentence that has none', () => assert.equal(ask('How hot is the sun?').measure, true));
+test('an empty question or one with only small words finds nothing', () => { assert.equal(ask('').found, false); assert.equal(ask('what is it?').found, false); });
+test('swapped letters count as one change', () => assert.equal(distance('river', 'rievr'), 1));
+test('the tests in the page: at most two miss, and never by giving a wrong sentence', () => { const bad = check(ask).filter(x => !x.ok); assert.ok(bad.length <= 2, bad.map(x => x.q).join()); for (const b of bad) assert.equal(b.got.found, false, b.q); });

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline reader</title>
+<meta name="description" content="Ask a question about the chapter. The answer is a sentence from the book, found on the device with no internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* A primary school reader: big Andika type (drawn for people learning to read) and one drawing that lights up with the answer. */
+:root{--sky:#bfe3f2;--page:#fff;--ink:#17323d;--soft:#4b6772;--line:#cfe0e6;--hi:#ffe27a;--deep:#0b6583;--deep-d:#084b62;--no:#fbe3d8;--no-i:#8c3413}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 18px/1.6 Andika,"Comic Neue",Verdana,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.book{background:var(--page);border-radius:6px 22px 22px 6px;padding:26px 30px 30px}
+h1{font-size:clamp(28px,3.4vw,38px);line-height:1.15;text-wrap:balance}
+svg{display:block;width:100%;height:auto;margin:16px 0 6px}
+svg text{font:700 15px Andika,Verdana,sans-serif;fill:var(--ink)}
+svg g[data-p]{opacity:.5;transition:opacity .2s}svg.all g[data-p],svg g[data-p].on{opacity:1}
+.book h2{font-size:20px;line-height:1.3;margin-top:18px}
+.book p{max-width:62ch}
+.book mark{background:var(--hi);color:inherit;border-radius:3px;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.side{position:sticky;top:20px}
+label{display:block;font-weight:700;font-size:22px;line-height:1.3}
+form{display:flex;gap:8px;margin-top:8px}
+input{flex:1;min-width:0;height:52px;padding:0 14px;border:2px solid var(--deep);border-radius:12px;background:#fff}
+.go{height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-weight:700}.go:hover{background:var(--deep-d)}
+#ans{margin-top:14px;background:var(--hi);border-radius:14px;padding:16px 18px;min-height:128px}
+#ans.no{background:var(--no);color:var(--no-i)}
+#ans b{display:block;font-size:20px;line-height:1.45}
+#ans p{margin-top:6px;font-size:16px;line-height:1.5}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.try button{min-height:44px;padding:6px 14px;border:0;border-radius:22px;background:#e9f6fb;text-align:left;line-height:1.3;font-size:16px}
+.try button:hover{background:#fff}
+#net{margin-top:18px;font-size:16px;line-height:1.5}
+details{grid-column:1/-1;background:#e9f6fb;border-radius:14px;padding:4px 22px}
+summary{cursor:pointer;padding:12px 0;font-weight:700}
+details p{max-width:72ch;font-size:16px}
+.tests{columns:2;column-gap:36px;margin:12px 0 18px;font-size:16px;line-height:1.45}
+.tests li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line)}
+.tests span{display:block;color:var(--soft)}.tests .bad span{color:var(--no-i);font-weight:700}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 12px 32px}.side{position:static;order:-1}.book{padding:20px 18px 24px}.tests{columns:1}}
+@media(prefers-reduced-motion:reduce){svg g[data-p]{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="book">
+<h1 id="t"></h1>
+<svg id="pic" class="all" viewBox="0 0 640 250" role="img" aria-label="The water cycle: the sun warms the sea, vapour rises, a cloud forms, rain falls and the river runs back to the sea.">
+<rect width="640" height="250" rx="12" fill="#e3f3f9"/>
+<path d="M300 205 400 96l52 48 40-34 148 100v40H300z" fill="#8fb56b"/>
+<path d="M0 196q40-10 80 0t80 0 80 0 80 0v54H0z" fill="#3f9cc0"/>
+<g data-p="sun"><circle cx="66" cy="58" r="30" fill="#f4b41f"/><g fill="none" stroke="#c4521f" stroke-width="4" stroke-linecap="round"><path d="M110 180q-14-18 0-36t0-36M152 180q-14-18 0-36t0-36M194 180q-14-18 0-36t0-36"/></g><text x="92" y="98">Evaporation</text></g>
+<g data-p="cloud"><path d="M300 86a24 24 0 0 1 6-47 36 36 0 0 1 66-8 30 30 0 0 1 44 20 18 18 0 0 1-4 35z" fill="#fff" stroke="#5d7f8c" stroke-width="3"/><text x="306" y="70">Condensation</text></g>
+<g data-p="rain"><g stroke="#0b6583" stroke-width="4" stroke-linecap="round"><path d="m330 100-7 20M356 100l-7 20M382 100l-7 20M408 100l-7 20"/></g><text x="430" y="84">Precipitation</text></g>
+<g data-p="ground"><path d="M470 150q-60 14-90 34t-90 22" fill="none" stroke="#3f9cc0" stroke-width="10" stroke-linecap="round"/><path d="M430 228h170" stroke="#3f9cc0" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 16"/><text x="452" y="206">Groundwater</text></g>
+</svg>
+<div id="text"></div>
+</article>
+<section class="side">
+<form id="f" style="display:block"><label for="q">Ask about this chapter</label><div style="display:flex;gap:8px;margin-top:8px"><input id="q" autocomplete="off" maxlength="120" placeholder="Why does rain fall?"><button class="go">Ask</button></div></form>
+<div id="ans" aria-live="polite"><b>The answer is always in the book.</b><p>Ask a question. The sentence that answers it lights up on the page.</p></div>
+<div class="try" id="try"></div>
+<p id="net"></p>
+</section>
+<details id="d"><summary id="sum"></summary>
+<p>These questions run each time the page opens. Each one has the sentence that should come back, or "not in this chapter". When the reader isn't sure, it stays quiet, because a wrong answer is worse than none.</p>
+<ul class="tests" id="tests"></ul>
+<p style="padding-bottom:16px">This sample finds the sentence with plain rules, and no language model writes the answer. The chapter was written for it and hasn't been checked by a teacher.</p></details>
+</main>
+<script type="module">
+import { CHAPTER, build, check } from './reader.mjs';
+const $ = s => document.querySelector(s), ask = build(CHAPTER), esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+$('#t').textContent = CHAPTER.title;
+$('#text').innerHTML = CHAPTER.parts.map(p => `<h2>${p.head}</h2><p>${p.text.map((t, n) => `<span id="${p.id}-${n}">${t}</span>`).join(' ')}</p>`).join('');
+function show(q) {
+  const r = ask(q); $('#q').value = q;
+  document.querySelectorAll('.book mark').forEach(m => m.replaceWith(...m.childNodes));
+  document.querySelectorAll('svg g[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === r.part));
+  $('#pic').classList.toggle('all', !r.found); $('#ans').classList.toggle('no', !r.found);
+  const read = r.readAs.map(([a, b]) => `I read "${esc(a)}" as "${esc(b)}".`).join(' ');
+  if (r.found) {
+    const s = document.getElementById(`${r.part}-${r.n}`); s.innerHTML = `<mark>${s.textContent}</mark>`;
+    $('#ans').innerHTML = `<b>${esc(r.text)}</b><p>From "${r.head}". ${read}</p>`;
+    if (innerWidth > 820) s.scrollIntoView({ block: 'nearest' });
+  } else $('#ans').innerHTML = `<b>This chapter doesn't say.</b><p>${r.measure ? 'It has no measurements in it. ' : r.unknown.length ? `It doesn't talk about "${esc(r.unknown[0])}". ` : ''}Ask your teacher, or try other words. ${read}</p>`;
+}
+$('#f').onsubmit = e => { e.preventDefault(); if ($('#q').value.trim()) show($('#q').value.trim()); };
+for (const q of ['Why does rain fall?', 'what is evapration', 'How do plants drink water?', 'What makes thunder?', 'How hot is the sun?']) { const b = document.createElement('button'); b.textContent = q; b.onclick = () => show(q); $('#try').append(b); }
+const c = check(ask), good = c.filter(x => x.ok).length, wrong = c.filter(x => !x.ok && x.got.found).length;
+$('#sum').textContent = `${good} of ${c.length} test questions right, ${wrong} wrong answers, ${c.length - good - wrong} left unanswered`;
+$('#tests').innerHTML = c.map(x => `<li class="${x.ok ? '' : 'bad'}">${esc(x.q)}<span>${x.ok ? (x.part ? esc(x.got.text) : 'Not in this chapter') : x.got.found ? 'Wrong sentence: ' + esc(x.got.text) : 'No answer given, but the chapter has one'}</span></li>`).join('');
+let saved = false;
+const net = () => $('#net').textContent = !navigator.onLine ? 'You are offline. Everything still works.' : saved ? 'Saved on this device. Turn off your internet and reload the page: it still works.' : 'Saving the chapter on this device.';
+addEventListener('online', net); addEventListener('offline', net); net();
+navigator.serviceWorker?.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { saved = true; net(); }).catch(() => { $('#net').textContent = 'This browser did not save the page for offline use.'; });
+</script>
+</body>
+</html>
