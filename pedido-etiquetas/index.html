@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido de etiquetas</title>
+<meta name="description" content="Orçamento, estoque, produção e expedição de uma fábrica de etiquetas em uma tela só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Cada pedido e uma etiqueta de roupa: tecido claro, costura na borda. Vermelho so quando alguem precisa agir. */
+:root{--bg:#dfe6ea;--ink:#17262f;--soft:#4c5f6a;--line:#c3ced4;--card:#fbfcfa;--stitch:#93a5af;--go:#0b5a7d;--act:#a8261c;--act-bg:#fbe9e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 44px}
+h1{font:700 clamp(29px,3.6vw,42px)/1.05 "Barlow Condensed",Barlow,sans-serif;text-wrap:balance}
+.lead{margin-top:8px;max-width:68ch;color:var(--soft)}
+h2{font:700 21px/1.2 "Barlow Condensed",Barlow,sans-serif}
+.agora{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.agora li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--act-bg);border-radius:6px;padding:7px 8px 7px 14px;min-height:52px}
+.agora b{font-weight:600;color:var(--act)}
+.agora .ok{background:var(--card);padding-right:14px}
+.quadro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;align-items:start}
+.col>h2{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.col>h2 span{color:var(--soft)}
+.col>p{padding-top:12px;color:var(--soft)}
+.et{margin-top:10px;background:var(--card);border-radius:5px;padding:5px}
+.et>div{border:1.5px dashed var(--stitch);border-radius:3px;padding:10px 10px 11px}
+.et.novo>div{border-color:var(--go);border-style:solid}
+.et h3{font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.et p{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.et .late{color:var(--act);font-weight:600}
+.et label{display:block;margin-top:8px;font-size:15px}
+.et input{width:100%;margin-top:3px}
+.bt{min-height:44px;padding:6px 14px;border:0;border-radius:6px;background:var(--go);color:#fff;font-weight:600;line-height:1.2}
+.et .bt{width:100%;margin-top:10px}
+.bt:hover{background:#084763}
+summary{cursor:pointer;padding:8px 0 2px;font-size:15px;color:var(--soft)}
+details ol{font-size:14px;color:var(--soft)}details li{padding-top:3px}
+.baixo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;margin-top:34px}
+form{display:grid;gap:12px;margin-top:12px}
+form label{display:grid;gap:4px}
+input,select{min-height:46px;padding:0 12px;border:1px solid #7f919b;border-radius:6px;background:#fff;min-width:0}
+.par{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.conta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
+.conta b{font-size:19px}
+.rolo{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0 9px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--soft)}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
+td.low{color:var(--act);font-weight:600}
+.tot{margin-top:14px;color:var(--soft)}.tot b{color:var(--ink);font-weight:600}
+.nota{margin-top:34px;max-width:70ch;color:var(--soft)}.nota p+p{margin-top:8px}.nota a{color:var(--go)}
+.lim{border:0;background:none;color:var(--go);text-decoration:underline;padding:0;margin-left:16px;min-height:44px}
+[role=status]{min-height:1.5em;margin-top:12px;color:var(--soft)}
+@media(max-width:980px){.quadro{grid-template-columns:repeat(2,minmax(0,1fr))}.baixo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.quadro{grid-template-columns:minmax(0,1fr);gap:22px}.wrap{padding:20px 16px 36px}th,td{padding-left:9px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Do orçamento à expedição, sem planilha no meio</h1>
+<p class="lead">Uma fábrica de etiquetas inventada, em 5 de janeiro. Aprove a Rede Hospitalar Ipê e veja o que acontece com o estoque.</p>
+<ul class="agora" id="agora" aria-label="Precisa de alguém agora"></ul>
+<p role="status" id="fala"></p>
+<div class="quadro" id="quadro"></div>
+<div class="baixo">
+<section><h2>Novo orçamento</h2>
+<form id="novo"><label>Cliente<input name="cliente" required maxlength="50" autocomplete="off"></label>
+<div class="par"><label>Produto<select name="produto"></select></label><label>Quantidade<input name="qtd" type="number" min="1" max="50000" step="1" value="600" required></label></div>
+<div class="conta"><span id="conta"></span><button class="bt">Criar orçamento</button></div></form></section>
+<section><h2>Estoque</h2><div class="rolo"><table id="estoque"></table></div><p class="tot" id="tot"></p></section>
+</div>
+<div class="nota"><p>Empresa, clientes, preços e consumos são inventados, e os dados somem ao recarregar. Em um sistema de verdade, cada pessoa entra com seu acesso, tudo fica em banco de dados e a etapa pode ser registrada pelo celular na produção.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/pedido-etiquetas">Código e testes</a> <button class="lim" id="zerar" type="button">Começar de novo</button></p></div>
+</div>
+<script type="module">
+import * as P from './pedidos.mjs';
+let s = P.inicial(), ultimo = null;
+const $ = id => document.getElementById(id);
+const el = (t, props = {}, ...f) => { const e = Object.assign(document.createElement(t), props); e.append(...f.filter(x => x != null)); return e; };
+const rs = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const minusc = t => t[0].toLowerCase() + t.slice(1);
+const dia = d => d.slice(8) + '/' + d.slice(5, 7);
+const botao = (txt, f) => el('button', { className: 'bt', type: 'button', textContent: txt, onclick: f });
+function faz(f, n, fala) {
+  try { s = f(); ultimo = n; $('fala').textContent = typeof fala === 'function' ? fala() : fala; }
+  catch (e) { $('fala').textContent = e.message; }
+  tela();
+}
+const ped = n => s.pedidos.find(p => p.n === n);
+const COLS = [['Orçamento', ['orcamento']], ['Falta material', ['espera']], ['Produção', ['impressao', 'conferencia']], ['Expedição', ['expedicao']], ['Entregue', ['entregue']]];
+const aberto = new Set();
+function etiqueta(p) {
+  const d = el('div', {}, el('h3', { textContent: p.cliente }), el('p', { textContent: `Pedido ${p.n}` }), el('p', { textContent: `${P.nMil(p.qtd)} × ${P.PRODUTOS[p.produto].nome}` }));
+  if (p.etapa !== 'entregue' && p.prazo) d.append(el('p', { className: p.prazo < P.HOJE ? 'late' : '', textContent: p.prazo < P.HOJE ? `Atrasado, era ${dia(p.prazo)}` : `Entregar até ${dia(p.prazo)}` }));
+  if (p.etapa === 'orcamento') d.append(el('p', { textContent: rs(p.total) }), botao('Cliente aprovou', () => faz(() => P.aprovar(s, p.n), p.n, () => ped(p.n).etapa === 'espera' ? `O pedido ${p.n} parou por falta de material. Nada foi reservado.` : `Material do pedido ${p.n} reservado. Prazo: ${dia(ped(p.n).prazo)}.`)));
+  if (p.etapa === 'espera') for (const f of P.falta(s, p)) d.append(el('p', { className: 'late', textContent: `Faltam ${P.nMil(f.falta)} ${s.materiais[f.id].un} de ${minusc(s.materiais[f.id].nome)}` }));
+  if (p.etapa === 'impressao') d.append(botao(p.boas ? `Reimprimir ${P.nMil(p.qtd - p.boas)}` : 'Terminei de imprimir', () => faz(() => P.imprimir(s, p.n), p.n, `Pedido ${p.n} foi para a conferência. O estoque já teve baixa.`)));
+  if (p.etapa === 'conferencia') {
+    const i = el('input', { type: 'number', min: 0, max: p.qtd - p.boas, value: p.qtd - p.boas });
+    d.append(el('label', {}, 'Peças boas', i), botao('Conferir', () => faz(() => P.conferir(s, p.n, i.value === '' ? NaN : Number(i.value)), p.n, () => ped(p.n).etapa === 'expedicao' ? `Pedido ${p.n} completo, pronto para sair.` : `Pedido ${p.n} voltou para a impressão só com o que falta.`)));
+  }
+  if (p.etapa === 'expedicao') d.append(botao('Despachar', () => faz(() => P.despachar(s, p.n), p.n, `Pedido ${p.n} despachado.`)));
+  const h = el('details', { open: aberto.has(p.n), ontoggle: e => e.target.open ? aberto.add(p.n) : aberto.delete(p.n) }, el('summary', { textContent: 'Histórico' }), el('ol', {}, ...p.historico.map(x => el('li', { textContent: `${dia(x.dia)} ${x.texto}` }))));
+  d.append(h);
+  return el('article', { className: 'et' + (ultimo === p.n ? ' novo' : '') }, d);
+}
+function tela() {
+  const r = P.resumo(s);
+  $('agora').replaceChildren(...(r.avisos.length ? r.avisos.map(a => {
+    if (a.tipo === 'atraso') return el('li', {}, el('b', { textContent: `Pedido ${a.n} atrasado` }), el('span', { textContent: ped(a.n).cliente }));
+    const m = s.materiais[a.id], q = `${P.nMil(a.comprar)} ${m.un}`;
+    return el('li', {}, el('b', { textContent: `Comprar ${q}: ${m.nome}` }), a.parados.length ? el('span', { textContent: `libera ${a.parados.join(', ')}` }) : null, botao('Chegou', () => faz(() => P.receber(s, a.id, a.comprar), a.parados[0] ?? null, `Entraram ${q} de ${minusc(m.nome)} no estoque.`)));
+  }) : [el('li', { className: 'ok', textContent: 'Nenhum atraso e nenhuma compra pendente.' })]));
+  $('quadro').replaceChildren(...COLS.map(([t, es]) => {
+    const l = s.pedidos.filter(p => es.includes(p.etapa)).sort((a, b) => (a.prazo ?? '9').localeCompare(b.prazo ?? '9') || a.n - b.n);
+    return el('section', { className: 'col' }, el('h2', {}, t, el('span', { textContent: l.length })), ...(l.length ? l.map(etiqueta) : [el('p', { textContent: 'Nenhum pedido' })]));
+  }));
+  $('estoque').replaceChildren(el('tr', {}, ...['Material', 'No estoque', 'Reservado', 'Livre', 'Mínimo'].map(t => el('th', { scope: 'col', textContent: t }))),
+    ...Object.values(s.materiais).map(m => el('tr', {}, el('td', { textContent: m.nome }), ...[m.saldo, m.reservado, P.livre(m), m.minimo].map((v, i) => el('td', { className: i === 2 && v < m.minimo ? 'low' : '', textContent: `${P.nMil(v)} ${m.un}` })))));
+  $('tot').replaceChildren('Em produção: ', el('b', { textContent: rs(r.emProducao) }), '. Entregue no período: ', el('b', { textContent: rs(r.entregue) }), '.');
+}
+const f = $('novo');
+f.produto.append(...Object.entries(P.PRODUTOS).map(([v, p]) => el('option', { value: v, textContent: p.nome })));
+const conta = () => { try { const c = P.preco(f.produto.value, Number(f.qtd.value)); $('conta').replaceChildren(el('b', { textContent: rs(c.total) }), ` (${rs(c.un)} cada)`); } catch { $('conta').textContent = 'Informe a quantidade'; } };
+f.oninput = conta; conta();
+f.onsubmit = e => { e.preventDefault(); const n = Math.max(...s.pedidos.map(p => p.n)) + 1; faz(() => P.orcar(s, { cliente: f.cliente.value, produto: f.produto.value, qtd: Number(f.qtd.value) }), n, `Orçamento ${n} criado.`); f.cliente.value = ''; };
+$('zerar').onclick = () => { s = P.inicial(); ultimo = null; aberto.clear(); $('fala').textContent = ''; tela(); scrollTo(0, 0); };
+tela();
+</script>
+</body>
+</html>
