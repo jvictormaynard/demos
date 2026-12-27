@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote staff</title>
+<meta name="description" content="A staffing agency's page: choose the role and the hours, see the monthly price and shared working day, then book a call that already carries it all.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Two working days on one line: night is dark, office hours are lit, and the shared part is the marigold. */
+:root{--night:#17234a;--dusk:#2c3d78;--paper:#fff;--mist:#eef2fb;--ink:#141c36;--soft:#535d7c;--line:#cfd7ea;--sun:#ffb81c;--sun-d:#f0a400;--bad:#a32116}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Figtree,Verdana,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.in{max-width:1140px;margin:0 auto;padding-inline:20px}
+.top{background:var(--night);color:#fff}
+.bar{display:flex;gap:8px 26px;align-items:center;flex-wrap:wrap;padding-block:16px}
+.bar b{font-size:21px;font-weight:800;margin-right:auto}.bar a{color:#fff;min-height:44px;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;padding-block:34px 44px;align-items:center}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.03;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.hero>div:first-child p{margin-top:16px;color:#d5dcf2;max-width:46ch}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:22px}
+.card label,.lb{display:block;font-weight:600;margin-bottom:4px}
+select,input{width:100%;height:48px;padding:0 12px;border:1px solid #8a94b4;border-radius:9px;background:#fff}
+.does{color:var(--soft);font-size:16px;margin:6px 0 14px;min-height:48px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button,.times button{min-height:46px;border:1px solid #8a94b4;border-radius:9px;background:#fff}
+[aria-pressed=true]{background:var(--night)!important;color:#fff;border-color:var(--night)!important;font-weight:600}
+.price{display:flex;align-items:baseline;gap:10px;margin:18px 0 12px}.price b{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.price span{color:var(--soft);font-size:16px;line-height:1.25}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:8px 20px;border:0;border-radius:10px;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;font-size:18px}.go:hover{background:var(--sun-d)}
+.day{background:var(--mist);padding-block:44px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.pickers{display:grid;grid-template-columns:240px 240px;gap:14px;margin:18px 0 22px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}.row b{font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(24,1fr);height:58px;border-radius:9px;overflow:hidden}
+.cells i{font-style:normal;background:var(--night);color:#aeb9dc;display:grid;place-items:center;font-size:14px;font-variant-numeric:tabular-nums;border-right:1px solid var(--dusk)}
+.cells i.on{background:#c7d2f0;color:var(--ink);border-color:#fff}.cells i.both{background:var(--sun);color:var(--ink);font-weight:600;border-color:#fff}
+.say{margin-top:16px;max-width:60ch}
+.call{padding-block:48px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:start}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 20px}.times h3{font-size:16px;margin-bottom:6px;font-weight:600}.times button{width:100%;margin-bottom:6px}.times button:disabled{color:#7a8299;background:var(--mist);text-decoration:line-through;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.two label{font-weight:600}
+#msg{min-height:26px;margin-top:10px;color:var(--bad);font-weight:600}
+.note{background:var(--mist);border-radius:14px;padding:20px}.note dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.note dt{color:var(--soft)}.note dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.jobs{border-top:1px solid var(--line);padding-block:44px}.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.jobs li span{color:var(--soft)}.jobs p{margin-top:8px;max-width:60ch}.jobs ul{margin-top:14px}
+.jobs button{min-height:44px;padding:4px 16px;border:1px solid #8a94b4;border-radius:9px;background:#fff;font-weight:600}
+footer{background:var(--night);color:#d5dcf2;padding-block:24px}footer p{max-width:80ch}
+@media(max-width:860px){.in{padding-inline:16px}.hero,.call{grid-template-columns:minmax(0,1fr);gap:26px}.hero{padding-block:14px 30px}.pickers{grid-template-columns:1fr 1fr}.row{grid-template-columns:minmax(0,1fr);gap:4px}.cells i{font-size:0;border-right-width:0}.cells i:nth-child(6n+1){font-size:13px;overflow:visible}.bar a:not(:last-child){display:none}.jobs li{grid-template-columns:minmax(0,1fr) auto}.jobs li span{grid-row:2}.does{min-height:0}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.times{gap:8px}.times button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><header class="in bar"><b>Cerro Staffing</b><a href="#day">Working hours</a><a href="#call">Book a call</a><a href="#jobs">Looking for work?</a></header>
+<section class="in hero"><div><h1>Someone good, working while you work</h1><p>Remote staff from Colombia, Argentina and Mexico, in your office hours. Choose the role and see what it costs before you talk to us.</p></div>
+<div class="card"><label for="role">I need help with</label><select id="role"></select><p class="does" id="does"></p><span class="lb" id="hl">Hours a week</span><div class="seg" id="hours" role="group" aria-labelledby="hl"></div>
+<div class="price"><b id="price" aria-live="polite"></b><span id="per"></span></div><a class="go" href="#call">Book a call about this</a></div></section></div>
+<section class="day" id="day"><div class="in"><h2 id="dayh"></h2><div class="pickers"><div><label class="lb" for="you">Your office</label><select id="you"></select></div><div><label class="lb" for="them">They work from</label><select id="them"></select></div></div>
+<div id="strip" role="img"></div><p class="say" id="say"></p></div></section>
+<section class="in call" id="call"><form id="f" novalidate><h2>Pick a time, 15 minutes</h2><div class="times" id="times"></div><div class="two"><label>Your name<input id="name" autocomplete="name"></label><label>Work e-mail<input id="email" type="email" autocomplete="email"></label></div><button class="go">Book the call</button><p id="msg" role="alert"></p></form>
+<aside class="note" id="note" aria-live="polite"></aside></section>
+<section class="jobs" id="jobs"><div class="in"><h2>Looking for work with us?</h2><p>Apply to an open role here. The calls above are for companies that want to hire.</p><ul id="open"></ul><p id="jm" role="status"></p></div></section>
+<footer><p class="in">A sample page by João Victor Maynard. Cerro Staffing and its prices are invented, and bookings stay in this browser tab. Nothing is sent.</p></footer>
+<script type="module">
+import{ROLES,YOU,THEM,HOURS,monthly,shared,slots,book}from'./staff.mjs';
+const $=i=>document.getElementById(i),now=new Date();let role='books',hours=30,at=null,booked=[],done=null;
+const usd=n=>'$'+n.toLocaleString('en-US'),r=()=>ROLES.find(x=>x.id===role);
+const local=(iso,o)=>new Date(iso).toLocaleString('en-US',{timeZone:YOU[$('you').value],...o});
+$('role').innerHTML=ROLES.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');$('role').value=role;
+$('you').innerHTML=Object.keys(YOU).map(x=>`<option>${x}</option>`).join('');$('them').innerHTML=Object.keys(THEM).map(x=>`<option>${x}</option>`).join('');$('them').value='Buenos Aires';
+$('open').innerHTML=[['Bookkeeper for a dental group','30 hours, Colombia or Mexico'],['Support agent, English and Spanish','40 hours, any country'],['Paid ads specialist','20 hours, Argentina']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span><button type="button" data-j="${a}">Apply</button></li>`).join('');
+function draw(){
+ $('does').textContent=r().does;$('hours').innerHTML=HOURS.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===hours}">${h}</button>`).join('');
+ $('price').textContent=usd(monthly(r().rate,hours));$('per').textContent=`a month, ${usd(r().rate)} an hour. No setup fee.`;
+ const you=$('you').value,them=$('them').value,s=shared(you,them,now);
+ $('dayh').textContent=`${s.hours} of your 8 office hours, together`;
+ const on=(h,a,b)=>h>=a&&h<b,both=h=>on(h,s.from,s.to),lab=h=>(h%12||12)+(h<12?'a':'p');
+ const line=(n,g,a,b)=>`<div class="row"><b>${n}</b><div class="cells">${[...Array(24)].map((_,h)=>`<i class="${both(h)?'both':on(h,a,b)?'on':''}">${lab(((h+g)%24+24)%24)}</i>`).join('')}</div></div>`;
+ $('strip').innerHTML=line(you,0,9,17)+line(them,s.gap,8-s.gap,18-s.gap);
+ const h=x=>lab(x).replace('a',' am').replace('p',' pm');$('strip').setAttribute('aria-label',`Shared hours from ${h(s.from)} to ${h(s.to)} in ${you}`);
+ $('say').textContent=s.gap?`${them} is ${Math.abs(s.gap)} hour${Math.abs(s.gap)>1?'s':''} ${s.gap>0?'ahead of':'behind'} ${you} today. You overlap from ${h(s.from)} to ${h(s.to)}, your time.`:`${them} and ${you} are on the same clock today. You overlap from ${h(s.from)} to ${h(s.to)}.`;
+ const days={};for(const x of slots(now,booked.map(b=>b.at)))(days[x.at.slice(0,10)]??=[]).push(x);
+ $('times').innerHTML=Object.values(days).map(l=>`<div><h3>${local(l[0].at,{weekday:'short',month:'short',day:'numeric'})}</h3>${l.map(x=>`<button type="button" data-t="${x.at}" ${x.free?'':'disabled'} aria-pressed="${x.at===at}">${local(x.at,{hour:'numeric',minute:'2-digit'})}</button>`).join('')}</div>`).join('');
+ const b=done??{role:r().name,hours,monthly:monthly(r().rate,hours),at,city:you};
+ $('note').innerHTML=`<h3>${done?'Booked. This is what our team sees:':'We come to the call knowing this'}</h3><dl><dt>Role</dt><dd>${b.role}</dd><dt>Hours</dt><dd>${b.hours} a week</dd><dt>Price</dt><dd>${usd(b.monthly)} a month</dd><dt>Office</dt><dd>${b.city}</dd><dt>Call</dt><dd>${b.at?local(b.at,{weekday:'long',hour:'numeric',minute:'2-digit'}):'Not chosen yet'}</dd></dl>`;
+ if(done){const d=$('note').querySelector('dl');for(const[k,v]of[['Name',done.name],['E-mail',done.email]]){const t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;d.append(t,e)}}
+}
+const change=()=>{done=null;$('msg').textContent='';draw()};
+$('role').onchange=e=>{role=e.target.value;change()};$('you').onchange=$('them').onchange=change;
+$('hours').onclick=e=>{const b=e.target.closest('[data-h]');if(b){hours=+b.dataset.h;change();$('hours').querySelector(`[data-h="${hours}"]`).focus()}};
+$('times').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&!b.disabled){at=b.dataset.t;change();$('times').querySelector(`[data-t="${at}"]`).focus()}};
+$('f').onsubmit=e=>{e.preventDefault();const x=book(booked,{role,hours,at,you:$('you').value,name:$('name').value,email:$('email').value},now);$('msg').textContent=x.error??'';if(x.brief){booked=x.state;done=x.brief;at=null;draw();$('note').scrollIntoView({block:'nearest'})}};
+$('open').onclick=e=>{const b=e.target.closest('[data-j]');if(b)$('jm').textContent=`On a live site this opens the form for "${b.dataset.j}", apart from sales.`};
+draw();
+</script>
+</body>
+</html>
