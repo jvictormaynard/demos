@@ -1,0 +1,33 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.1"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/demo-mail.php",
+      "data": {
+        "resource": "url",
+        "url": "https://jvictormaynard.github.io/demos/wp-enquiries/demo-mail.php.txt"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://jvictormaynard.github.io/demos/wp-enquiries/kept-enquiries.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\nupdate_option( 'blogname', 'Marsh Lane Pottery' );\nupdate_option( 'blogdescription', 'Classes and a shared kiln' );\n$text = '<!-- wp:paragraph --><p>Evening classes, a shared kiln and the odd commission. Ask us anything.</p><!-- /wp:paragraph --><!-- wp:kept/enquiry-form {\"thanks\":\"Thank you. We have your message and will write back.\"} /-->';\n$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Ask us', 'post_name' => 'ask', 'post_content' => $text ) );\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $id );\n"
+    }
+  ]
+}

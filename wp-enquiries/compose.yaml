@@ -1,0 +1,20 @@
+# A throwaway WordPress to run the tests. The passwords are for this only.
+services:
+  db:
+    image: mariadb:11.4.13
+    environment: { MARIADB_ROOT_PASSWORD: try, MARIADB_DATABASE: wp }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, retries: 40 }
+  wp:
+    image: wordpress:7.1.5-php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    environment: &wp { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: root, WORDPRESS_DB_PASSWORD: try, WORDPRESS_DB_NAME: wp, WORDPRESS_DEBUG: "1", WORDPRESS_CONFIG_EXTRA: "define('DISABLE_WP_CRON', true); define('WP_DEBUG_LOG', true); define('WP_DEBUG_DISPLAY', false);" }
+    ports: ["127.0.0.1:5698:80"]
+    volumes: &files ["site:/var/www/html", "./kept-enquiries:/var/www/html/wp-content/plugins/kept-enquiries:ro", "./test/mail.php:/var/www/html/wp-content/mu-plugins/mail.php:ro"]
+  cli:
+    image: wordpress:cli-2.12.0-php8.3
+    user: "33:33"
+    environment: *wp
+    volumes: *files
+    entrypoint: sleep
+    command: infinity
+volumes: { site: {} }

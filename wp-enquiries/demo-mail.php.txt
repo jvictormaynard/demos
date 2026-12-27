@@ -1,0 +1,23 @@
+<?php
+/* Only for the demo in the browser: a mail server you can switch off and on from the bar at the top. */
+add_filter( 'pre_wp_mail', function () {
+	if ( get_option( 'demo_mail_on' ) ) {
+		return true;
+	}
+	do_action( 'wp_mail_failed', new WP_Error( 'wp_mail_failed', 'The email server did not answer.' ) );
+	return false;
+} );
+add_action( 'admin_bar_menu', function ( $bar ) {
+	$on = get_option( 'demo_mail_on' );
+	$bar->add_node( array(
+		'id'    => 'demo-mail',
+		'title' => $on ? 'Email server: working (switch off)' : 'Email server: down (switch on)',
+		'href'  => wp_nonce_url( admin_url( 'admin-post.php?action=demo_mail' ), 'demo_mail' ),
+	) );
+}, 100 );
+add_action( 'admin_post_demo_mail', function () {
+	check_admin_referer( 'demo_mail' );
+	update_option( 'demo_mail_on', ! get_option( 'demo_mail_on' ) );
+	wp_safe_redirect( admin_url( 'admin.php?page=kept-enquiries' ) );
+	exit;
+} );

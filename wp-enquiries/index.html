@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kept Enquiries for WordPress</title>
+<meta name="description" content="A WordPress contact form that saves each message before it sends the email. Try it in a real WordPress in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{--bg:#f7f5f6;--card:#fff;--ink:#2a2230;--soft:#675d6e;--line:#ddd6df;--go:#2f4a9c;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1720;--card:#26202c;--ink:#efe9f1;--soft:#b3a8ba;--line:#40374a;--go:#a9bdff;--on:#1b1720;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:44px 20px 0}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.5vw,48px);max-width:18ch}
+h2{font-size:25px;margin-top:48px}
+p,li{max-width:64ch}
+a{color:var(--go)}
+.go{display:inline-block;background:var(--go);color:var(--on);font-weight:700;text-decoration:none;border-radius:6px;padding:13px 22px;margin-top:8px}
+.go+a{margin-left:18px}
+.small{color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+figure{margin:32px 0 0;border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--card)}
+figure img{display:block;width:100%;min-width:760px;height:auto}
+li{margin:9px 0}
+footer{max-width:1000px;margin:auto;padding:48px 20px;color:var(--soft)}
+@media (max-width:480px){.go+a{display:block;margin:16px 0 0}}
+</style>
+</head>
+<body>
+<main>
+<h1>The email failed. The enquiry is still there.</h1>
+<p>Most contact forms send an email and forget. When the email doesn't go out, the customer sees “thank you” and nobody ever writes back. This small WordPress plugin saves the message first, then sends the email, and tries again if it fails.</p>
+<p><a class="go" href="https://playground.wordpress.net/?blueprint-url=https://jvictormaynard.github.io/demos/wp-enquiries/blueprint.json">Try it in WordPress</a><a href="kept-enquiries.zip">Download the plugin</a></p>
+<p class="small">Opens a whole WordPress in your browser, already signed in. It takes a little while to start, and nothing you type leaves your computer. The email server there starts switched off. Send a message, open Enquiries, then switch the server on from the top bar and press “Send email again”.</p>
+<figure tabindex="0" aria-label="The Enquiries screen"><img src="admin.png" width="1184" height="480" alt="The Enquiries screen in the WordPress admin. One message is marked as saved but not emailed, with buttons to send again or mark as answered."></figure>
+<h2>For the person who owns the site</h2>
+<ul>
+<li>The form is a block. Add it to any page; it takes the look of your theme.</li>
+<li>If an email fails, a notice says so and shows the server's reason. The site tries up to six times, and you can press the button yourself.</li>
+<li>Download everything as a spreadsheet, and choose after how many months old enquiries are deleted.</li>
+<li>WordPress's own privacy tools find and erase a person's messages when they ask.</li>
+</ul>
+<h2>For the developer</h2>
+<p>No dependencies, no build step and one database table. Fourteen tests run against a real WordPress with MariaDB, including these:</p>
+<ul>
+<li>Ten clicks at once make one enquiry and one email.</li>
+<li>A mistake in the form brings the visitor back with everything they wrote.</li>
+<li>Code typed in a message is shown as text, and the spreadsheet doesn't run formulas.</li>
+<li>An author on the site can't read or download the enquiries.</li>
+</ul>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/wp-enquiries">Read the code and the tests on GitHub</a>. It's a sample: the pottery and its customers are invented, and it isn't in the WordPress plugin directory.</p>
+</main>
+<footer>Made by <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">More demos</a></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.kept-form { max-width: 34rem; }
+.kept-form p { margin: 0 0 1rem; }
+.kept-form label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.kept-form label span { font-weight: 400; opacity: .75; }
+.kept-form input, .kept-form textarea { box-sizing: border-box; width: 100%; padding: .7rem .8rem; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 4px; }
+.kept-form [aria-invalid] { border-color: #b32d2e; border-width: 2px; }
+.kept-form .kept-bad { color: #b32d2e; margin-top: -.6rem; }
+.kept-form .kept-bad[role] { margin-top: 0; font-weight: 600; }
+.kept-form .kept-website { position: absolute; left: -9999px; }
+.kept-thanks { padding: 1.2rem 1.4rem; border: 1px solid; border-radius: 4px; }
+.kept-thanks p { margin: 0; }
