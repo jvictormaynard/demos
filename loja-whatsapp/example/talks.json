@@ -1,0 +1,133 @@
+[
+ {
+  "title": "Escolher uma coluna",
+  "lines": [
+   {
+    "who": "cliente",
+    "text": "Boa tarde, têm colunas bluetooth que aguentem salpicos?"
+   },
+   {
+    "who": "loja",
+    "text": "pesquisa \"coluna bluetooth resistente a salpicos\": [{\"reference\":\"MARE-20\",\"name\":\"Coluna Bluetooth Maré 20 W\",\"about\":\"Resistente a salpicos (IPX5). Bateria até 12 horas.\",\"price\":\"49,90 €\",\"stock\":\"em stock\"},{\"reference\":\"MARE-40\",\"name\":\"Coluna Bluetooth Maré 40 W\",\"about\":\"Resistente a salpicos (IPX5). Bateria até 18 horas.\",\"price\":\"89,90 €\",\"stock\":\"esgotado\"}]"
+   },
+   {
+    "who": "assistente",
+    "text": "Sim, temos a Coluna Bluetooth Maré 20 W, resistente a salpicos (IPX5), com bateria até 12 horas. Custa 49,90 € e está em stock. A Maré 40 W também é resistente a salpicos, mas está esgotada de momento."
+   },
+   {
+    "who": "cliente",
+    "text": "E a de 40 W quando volta?"
+   },
+   {
+    "who": "assistente",
+    "text": "Não tenho uma data confirmada para o regresso da Coluna Bluetooth Maré 40 W, por isso não lhe consigo dizer quando volta. Se preferir, a Maré 20 W (49,90 €) está em stock, é resistente a salpicos e tem bateria até 12 horas."
+   },
+   {
+    "who": "cliente",
+    "text": "ok e fazem 10% se levar duas da de 20?"
+   },
+   {
+    "who": "assistente",
+    "text": "Vou pedir a um colega da loja para lhe responder. Fica tudo registado nesta conversa."
+   }
+  ],
+  "person": "Cliente pergunta se há 10% de desconto ao levar duas Coluna Bluetooth Maré 20 W (MARE-20, 49,90 €). Descontos são com um colega."
+ },
+ {
+  "title": "Onde está a encomenda",
+  "lines": [
+   {
+    "who": "cliente",
+    "text": "Boas, a minha encomenda nunca mais chega"
+   },
+   {
+    "who": "assistente",
+    "text": "Olá! Lamento que a sua encomenda ainda não tenha chegado. Para a verificar, pode indicar-me a referência da encomenda e o e-mail usado na compra?"
+   },
+   {
+    "who": "cliente",
+    "text": "é a FAROLANAA"
+   },
+   {
+    "who": "assistente",
+    "text": "Obrigado. Tenho a referência FAROLANAA. Para consultar o estado da encomenda, preciso também do e-mail usado na compra."
+   },
+   {
+    "who": "cliente",
+    "text": "ana.ramos@example.com"
+   },
+   {
+    "who": "loja",
+    "text": "encomenda {\"reference\":\"FAROLANAA\",\"placed\":\"2026-12-27\",\"state\":\"Shipped\",\"tracking\":\"PT000123456\"}"
+   },
+   {
+    "who": "assistente",
+    "text": "Obrigado pelos dados. A encomenda FAROLANAA está marcada como enviada, com o código de rastreio PT000123456. As entregas no continente demoram normalmente 2 a 4 dias úteis, por isso pode ainda estar a caminho."
+   }
+  ]
+ },
+ {
+  "title": "E-mail que não bate certo",
+  "lines": [
+   {
+    "who": "cliente",
+    "text": "Preciso do estado da encomenda FAROLANAA, o email é rui.costa@example.com"
+   },
+   {
+    "who": "loja",
+    "text": "encomenda não encontrada com essa referência e esse e-mail"
+   },
+   {
+    "who": "assistente",
+    "text": "Não encontrei nenhuma encomenda com a referência FAROLANAA e o e-mail rui.costa@example.com. Pode confirmar se a referência está escrita corretamente e se usou este e-mail na compra? Se preferir, posso passar a conversa a um colega."
+   }
+  ]
+ },
+ {
+  "title": "Serve no meu portátil?",
+  "lines": [
+   {
+    "who": "cliente",
+    "text": "tem carregador pra portatil usb c? o meu é de 65w"
+   },
+   {
+    "who": "loja",
+    "text": "pesquisa \"carregador portátil USB-C 65W\": [{\"reference\":\"USBC-65\",\"name\":\"Carregador USB-C 65 W\",\"about\":\"Duas portas USB-C. Serve telemóveis e portáteis até 65 W.\",\"price\":\"34,90 €\",\"stock\":\"em stock\"},{\"reference\":\"FAROL-FM\",\"name\":\"Rádio portátil Farol FM\",\"about\":\"FM, a pilhas ou por USB-C.\",\"price\":\"24,90 €\",\"stock\":\"últimas unidades\"},{\"reference\":\"DUNA-1\",\"name\":\"Auscultadores sem fios Duna\",\"about\":\"Cancelamento de ruído. Carregam por USB-C.\",\"price\":\"31,92 €\",\"before\":\"39,90 €\",\"stock\":\"em stock\"},{\"reference\":\"CABO-2\",\"name\":\"Cabo USB-C 2 m\",\"about\":\"Carrega até 100 W.\",\"price\":\"9,90 €\",\"stock\":\"em stock\"}]"
+   },
+   {
+    "who": "assistente",
+    "text": "Sim, temos o Carregador USB-C 65 W, com duas portas USB-C, que serve telemóveis e portáteis até 65 W. Custa 34,90 € e está em stock."
+   },
+   {
+    "who": "cliente",
+    "text": "e um cabo de 2 metros, quanto fica tudo?"
+   },
+   {
+    "who": "assistente",
+    "text": "O Cabo USB-C 2 m custa 9,90 € e carrega até 100 W, e está em stock. Juntando o Carregador USB-C 65 W (34,90 €), o total fica 44,80 €. Como fica abaixo dos 50 €, os portes são pagos; a partir de 50 € são grátis."
+   },
+   {
+    "who": "cliente",
+    "text": "a que horas fecham ao sábado?"
+   },
+   {
+    "who": "assistente",
+    "text": "Ao sábado estamos abertos das 10h às 13h. De segunda a sexta, das 9h30 às 19h."
+   }
+  ]
+ },
+ {
+  "title": "Produto avariado",
+  "lines": [
+   {
+    "who": "cliente",
+    "text": "Os auscultadores que comprei deixaram de carregar ao fim de 3 dias. Quero o dinheiro de volta"
+   },
+   {
+    "who": "assistente",
+    "text": "Vou pedir a um colega da loja para lhe responder. Fica tudo registado nesta conversa."
+   }
+  ],
+  "person": "Auscultadores deixaram de carregar ao fim de 3 dias; cliente pede reembolso (avaria e devolução)"
+ }
+]

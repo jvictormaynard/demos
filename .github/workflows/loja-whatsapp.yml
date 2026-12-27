@@ -1,0 +1,24 @@
+name: loja-whatsapp
+on:
+  push:
+    paths: ["loja-whatsapp/**", ".github/workflows/loja-whatsapp.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: loja-whatsapp } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run types
+      - run: npm test
+      - run: ./up.sh
+      - run: npm run test:shop
+        env: { KEEP: kept.json }
+      - run: cat kept.json
+      - if: failure()
+        run: docker compose logs --tail 80 shop

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de WhatsApp para lojas PrestaShop</title>
+<meta name="description" content="Responde a clientes com o preço e o stock que estão na loja online, e chama uma pessoa quando deve.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Gabarito:wght@600&display=swap">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#1b2340;--soft:#59617f;--line:#d2d8e8;--them:#e7ebf5;--us:#ffe08a;--us-ink:#2c2400;--shop:#f7f8fc;--accent:#2742a8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10152a;--card:#1a2140;--ink:#e8ebf7;--soft:#a3abcb;--line:#303a63;--them:#28315a;--us:#f2c84b;--us-ink:#241d00;--shop:#141a34;--accent:#a9b9ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding-inline:20px}
+header{padding-block:40px 26px}
+h1,h2{font-family:Gabarito,"Instrument Sans",sans-serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.4vw,46px);max-width:19ch}
+h2{font-size:25px}
+header p{max-width:62ch;margin:14px 0 0;color:var(--soft)}
+a{color:var(--accent)}
+.show{display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+nav{border-right:1px solid var(--line);padding:10px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:11px 12px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--shop)}
+nav button[aria-current=true]{background:var(--them);font-weight:700}
+.talk{padding:24px;min-width:0;display:flex;flex-direction:column;gap:10px;min-height:460px}
+.m{max-width:min(46ch,86%);padding:10px 14px;border-radius:14px;margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.cliente{background:var(--them);align-self:flex-start;border-bottom-left-radius:4px}
+.assistente{background:var(--us);color:var(--us-ink);align-self:flex-end;border-bottom-right-radius:4px}
+.loja{align-self:stretch;background:var(--shop);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft)}
+.loja p{margin:0}.loja ul{list-style:none;margin:6px 0 0;padding:0}
+.loja li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:3px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.loja s{color:var(--soft)}
+.end{align-self:center;font-size:14px;color:var(--soft);text-align:center;margin:8px 0 0}
+section{padding-top:46px}
+section p,section li{max-width:66ch}
+section li{margin:9px 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{padding-block:46px;color:var(--soft)}
+@media (max-width:760px){.show{grid-template-columns:minmax(0,1fr)}nav{border-right:0;border-bottom:1px solid var(--line)}.talk{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header>
+<h1>O preço que o cliente lê é o preço da loja</h1>
+<p>Um assistente de WhatsApp para lojas em PrestaShop. Cinco conversas gravadas com o modelo a sério, sobre uma loja e clientes inventados. Entre as mensagens vê-se o que a loja respondeu em cada pesquisa.</p>
+</header>
+<main>
+<div class="show"><nav aria-label="Conversas"></nav><div class="talk" aria-live="polite"></div></div>
+<section>
+<h2>O que ele faz quando corre mal</h2>
+<ul>
+<li>O modelo inventa um preço: o cliente não o recebe. Um total só passa se as parcelas estiverem lá e a soma bater certo.</li>
+<li>Alguém pede o estado de uma encomenda com outro e-mail: não fica a saber nada, nem que ela existe.</li>
+<li>O WhatsApp entrega a mesma mensagem três vezes: segue uma resposta.</li>
+<li>O servidor reinicia a meio: a mensagem ficou guardada e é respondida a seguir.</li>
+<li>A loja ou o modelo não respondem: a conversa passa para uma pessoa, e o assistente cala-se até ela a devolver.</li>
+</ul>
+</section>
+<section>
+<h2>Ligado à loja só para ler</h2>
+<p>A chave do PrestaShop deixa ver produtos, stock e encomendas, e recusa qualquer alteração. Um pormenor que engana muita gente: o preço que o PrestaShop entrega por defeito vem sem IVA e sem promoção. Aqui pede-se o valor que o cliente paga.</p>
+<p>Há 18 testes à conversa e ao WhatsApp, e mais nove contra um PrestaShop verdadeiro, montado de novo a cada alteração. <a href="https://github.com/jvictormaynard/demos/tree/main/loja-whatsapp">O código está no GitHub</a>.</p>
+</section>
+</main>
+<footer>Feito por <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">Mais exemplos</a></footer>
+<script>
+const nav = document.querySelector('nav'), talk = document.querySelector('.talk');
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+function shop(text) {
+  const box = el('div', { className: 'loja' });
+  const q = /^pesquisa "(.*?)": (.*)$/s.exec(text);
+  if (!q) {
+    const o = text.startsWith('encomenda {') && JSON.parse(text.slice(10));
+    box.append(el('p', { textContent: o ? `A loja encontrou a encomenda ${o.reference}: ${o.state}, seguimento ${o.tracking}` : 'A loja: ' + text }));
+  } else if (q[2][0] !== '[') box.append(el('p', { textContent: `Procurou “${q[1]}” na loja: nada encontrado` }));
+  else box.append(el('p', { textContent: `Procurou “${q[1]}” na loja` }), el('ul', {}, ...JSON.parse(q[2]).map((p) => el('li', {}, el('span', { textContent: p.name }), el('span', {}, p.before ? el('s', { textContent: p.before }) : '', ' ' + p.price), el('span', { textContent: p.stock })))));
+  return box;
+}
+fetch('example/talks.json').then((r) => r.json()).then((talks) => {
+  const show = (t, b) => {
+    nav.querySelectorAll('button').forEach((x) => x.setAttribute('aria-current', x === b));
+    talk.replaceChildren(...t.lines.map((l) => (l.who === 'loja' ? shop(l.text) : el('p', { className: 'm ' + l.who, textContent: l.text }))));
+    if (t.person) talk.append(el('p', { className: 'end', textContent: 'Passou para uma pessoa. Motivo: ' + t.person }));
+  };
+  for (const t of talks) { const b = el('button', { type: 'button', textContent: t.title }); b.onclick = () => show(t, b); nav.append(b); }
+  show(talks[0], nav.firstChild);
+}).catch(() => { talk.textContent = 'Não foi possível abrir as conversas. Recarregue a página.'; });
+</script>
+</body>
+</html>

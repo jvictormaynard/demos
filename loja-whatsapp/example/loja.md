@@ -1,0 +1,3 @@
+- Rua do Farol 12, Setúbal. Aberta de segunda a sexta das 9h30 às 19h e ao sábado das 10h às 13h.
+- Entregas em Portugal continental em 2 a 4 dias úteis. Portes grátis a partir de 50 €.
+- Pagamento por MB WAY, multibanco ou cartão.

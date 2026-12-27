@@ -1,0 +1,13 @@
+{
+  "name": "loja-whatsapp",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/assistant.test.ts test/whatsapp.test.ts",
+    "test:shop": "node --test test/prestashop.test.ts",
+    "types": "tsc"
+  },
+  "devDependencies": { "@types/node": "22.15.0", "typescript": "5.9.3" }
+}

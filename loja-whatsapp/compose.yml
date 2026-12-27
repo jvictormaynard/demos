@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mariadb:11.4.13
+    environment: { MARIADB_DATABASE: shop, MARIADB_USER: shop, MARIADB_PASSWORD: shop-for-trying, MARIADB_RANDOM_ROOT_PASSWORD: "1" }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, retries: 60 }
+  shop:
+    image: prestashop/prestashop:9.2.2-apache
+    depends_on: { db: { condition: service_healthy } }
+    # This image stops once after a good install, when it tries to remove a folder that is already gone.
+    restart: on-failure
+    ports: ["127.0.0.1:5699:80"]
+    volumes: ["./shop:/seed:ro"]
+    environment:
+      PS_INSTALL_AUTO: "1"
+      PS_DOMAIN: 127.0.0.1:5699
+      PS_COUNTRY: PT
+      PS_LANGUAGE: en
+      PS_FOLDER_ADMIN: admin-dev
+      DB_SERVER: db
+      DB_NAME: shop
+      DB_USER: shop
+      DB_PASSWD: shop-for-trying
+      ADMIN_MAIL: owner@example.com
+      ADMIN_PASSWD: owner-for-trying-77

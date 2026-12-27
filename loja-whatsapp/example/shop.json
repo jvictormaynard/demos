@@ -1,0 +1,105 @@
+{
+ "products": [
+  {
+   "id": 20,
+   "reference": "MARE-20",
+   "name": "Coluna Bluetooth Maré 20 W",
+   "description_short": "<p>Resistente a salpicos (IPX5). Bateria até 12 horas.</p>",
+   "pays": "49.900000",
+   "before": "49.900000"
+  },
+  {
+   "id": 21,
+   "reference": "MARE-40",
+   "name": "Coluna Bluetooth Maré 40 W",
+   "description_short": "<p>Resistente a salpicos (IPX5). Bateria até 18 horas.</p>",
+   "pays": "89.900000",
+   "before": "89.900000"
+  },
+  {
+   "id": 22,
+   "reference": "DUNA-1",
+   "name": "Auscultadores sem fios Duna",
+   "description_short": "<p>Cancelamento de ruído. Carregam por USB-C.</p>",
+   "pays": "31.920000",
+   "before": "39.900000"
+  },
+  {
+   "id": 23,
+   "reference": "USBC-65",
+   "name": "Carregador USB-C 65 W",
+   "description_short": "<p>Duas portas USB-C. Serve telemóveis e portáteis até 65 W.</p>",
+   "pays": "34.900000",
+   "before": "34.900000"
+  },
+  {
+   "id": 24,
+   "reference": "CABO-2",
+   "name": "Cabo USB-C 2 m",
+   "description_short": "<p>Carrega até 100 W.</p>",
+   "pays": "9.900000",
+   "before": "9.900000"
+  },
+  {
+   "id": 25,
+   "reference": "FAROL-FM",
+   "name": "Rádio portátil Farol FM",
+   "description_short": "<p>FM, a pilhas ou por USB-C.</p>",
+   "pays": "24.900000",
+   "before": "24.900000"
+  }
+ ],
+ "stock_availables": [
+  {
+   "id_product": 20,
+   "quantity": 12
+  },
+  {
+   "id_product": 21,
+   "quantity": 0
+  },
+  {
+   "id_product": 22,
+   "quantity": 5
+  },
+  {
+   "id_product": 23,
+   "quantity": 30
+  },
+  {
+   "id_product": 24,
+   "quantity": 80
+  },
+  {
+   "id_product": 25,
+   "quantity": 2
+  }
+ ],
+ "orders": [
+  {
+   "id": 1,
+   "id_customer": 2,
+   "date_add": "2026-12-27 09:32:00",
+   "current_state": 4,
+   "reference": "FAROLANAA"
+  }
+ ],
+ "customers": [
+  {
+   "id": 2,
+   "email": "ana.ramos@example.com"
+  }
+ ],
+ "order_states": [
+  {
+   "id": 4,
+   "name": "Shipped"
+  }
+ ],
+ "order_carriers": [
+  {
+   "id": 1,
+   "tracking_number": "PT000123456"
+  }
+ ]
+}
