@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts quote desk</title>
+<meta name="description" content="An engine-parts RFQ becomes a quote: stock first, three channels for what is missing, a person sends it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* The yellow is the serviceable tag tied to an aircraft part. Here it marks what waits for a person. */
+:root{--bg:#eef0ee;--ink:#14201c;--soft:#50605a;--line:#cbd2ce;--card:#fff;--tag:#ffd84a;--tag-soft:#fff3c2;--go:#14533f;--no:#9c2f1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:26px 20px 48px}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:700;text-wrap:balance}
+.lead{margin-top:8px;max-width:70ch;color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.9fr);gap:18px;margin-top:20px;align-items:start}
+h2{font-size:20px;font-weight:600;line-height:1.2}
+.mail{padding:4px 0}
+.mail .who{margin-top:6px;color:var(--soft)}
+.mail pre{margin:12px 0 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+mark{background:none;color:inherit;border-bottom:2px solid #9fb0a8}
+mark.on{background:var(--tag);border-color:var(--tag)}
+.sheet{background:var(--card);border-radius:8px;padding:16px 18px 18px}
+.sheet header{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.sheet header p{color:var(--soft)}
+.rolo{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+.pn{font:500 15px/1.4 "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+td small,.why{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+td input[type=number]{width:104px;min-height:42px;padding:0 8px;border:1px solid #7d8c85;border-radius:5px;background:#fff}
+td input.bad{border:2px solid var(--no)}
+tr.open td{background:var(--tag-soft)}tr.open td:first-child{box-shadow:inset 5px 0 var(--tag);padding-left:14px}
+tr.hot td{background:#f3f6f4}
+.alt{display:flex;gap:8px;align-items:center;margin-top:6px;padding:4px 10px 4px 6px;background:var(--tag);border-radius:5px;min-height:44px;width:fit-content;white-space:nowrap;font-size:15px}
+.alt.yes{background:none;padding-left:0}
+.alt input{width:20px;height:20px;accent-color:var(--go)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:16px}
+.foot b{font-size:25px;font-weight:600}
+.bt{min-height:48px;padding:8px 20px;border:0;border-radius:6px;background:var(--go);color:#fff;font-weight:600}
+.bt:hover{background:#0d3e2f}.bt:disabled{background:#dfe4e1;color:#55635d;cursor:not-allowed}
+.msg{margin-top:12px;color:var(--soft)}.msg li{padding-left:14px;position:relative}.msg li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--tag);border:1px solid #b18f00}
+.sent{margin-top:14px;padding:12px 14px;background:#e3efe9;border-radius:6px}
+.ch{margin-top:32px}.ch>p{margin-top:4px;color:var(--soft);max-width:75ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:14px}
+.cols h3{font-size:17px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.req{margin-top:10px;color:var(--soft)}
+.of{padding:10px 0;border-bottom:1px solid var(--line)}
+.of p:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+.of .no{color:var(--no)}
+.of button{min-height:44px;margin-top:6px;padding:4px 14px;border:1px solid var(--go);border-radius:5px;background:none;color:var(--go);font-weight:600}
+.of .used{display:inline-block;margin-top:4px;font-weight:600;color:var(--go)}
+.nota{margin-top:34px;max-width:72ch;color:var(--soft)}.nota p+p{margin-top:8px}a{color:var(--go)}
+.lim{border:0;background:none;color:var(--go);text-decoration:underline;margin-left:14px;padding:0;min-height:44px}
+@media(max-width:900px){.main,.cols{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 16px 40px}}
+@media(max-width:620px){thead{display:none}tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:10px 0}td{border:0;padding:3px 0;text-align:left!important}td:nth-child(1),td:nth-child(3){grid-column:1/-1}tr.open{box-shadow:inset 5px 0 var(--tag);background:var(--tag-soft);padding-left:14px}td:nth-child(2):not(:last-child)::before{content:'Qty '}tr.open td{background:none}tr.open td:first-child{box-shadow:none;padding-left:0}tr.hot td{background:none}.sheet{padding:14px 14px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>An RFQ comes in, a quote is ready to check</h1>
+<p class="lead">An invented engine-parts dealer on 5 January. What is on the shelf gets a price. What is missing goes out to three channels. A person reviews and sends.</p>
+<div class="main">
+<section class="mail"><h2 id="subj"></h2><p class="who" id="from"></p><pre id="text"></pre></section>
+<section class="sheet"><header><h2>Quote Q-2291</h2><p id="state" role="status"></p></header>
+<div class="rolo"><table><thead><tr><th>Part</th><th>Qty</th><th>Source</th><th>Unit price</th><th>Line total</th></tr></thead><tbody id="rows"></tbody></table></div>
+<ul class="msg" id="blocks"></ul>
+<div class="foot"><p id="total"></p><div id="act"></div></div><div id="sent"></div></section>
+</div>
+<section class="ch"><h2>Three channels</h2><p id="chnote"></p><div class="cols" id="chs"></div></section>
+<div class="nota"><p>The company, parts, suppliers and prices are invented, and nothing is really sent. This page reads the e-mail with fixed patterns. In a real build a model such as Claude reads whatever format the customer sends, and these same rules decide what may go into the quote.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/rfq-desk">Code and tests</a><button class="lim" id="reset" type="button">Start again</button></p></div>
+</div>
+<script type="module">
+import * as R from './rfq.mjs';
+const rfq = R.readRfq(R.EMAIL.text);
+let s; const fresh = () => ({ step: 'stock', choice: {}, prices: {}, alternates: {}, hot: null });
+s = fresh();
+const $ = id => document.getElementById(id), usd = v => '$' + v.toLocaleString('en-US');
+const el = (t, p = {}, ...f) => { const e = Object.assign(document.createElement(t), p); e.append(...f.filter(x => x != null)); return e; };
+const day = d => `${Number(d.slice(8))} January`;
+const now = () => R.quote(rfq, { ...s, replies: ['replies', 'sent'].includes(s.step) ? R.REPLIES : [] });
+$('subj').textContent = R.EMAIL.subject; $('from').textContent = R.EMAIL.from;
+function email() {
+  let rest = R.EMAIL.text; const out = [];
+  for (const [i, l] of rfq.lines.entries()) { const at = rest.indexOf(l.source); out.push(rest.slice(0, at), el('mark', { className: s.hot === i + 1 ? 'on' : '', textContent: l.source })); rest = rest.slice(at + l.source.length); }
+  $('text').replaceChildren(...out, rest);
+}
+function hot(n) { if (s.hot === n) return; s.hot = n; email(); for (const r of document.querySelectorAll('#rows tr')) r.classList.toggle('hot', Number(r.dataset.line) === n); }
+function row(r) {
+  const c1 = el('td', {}, el('span', { className: 'pn', textContent: r.pn }), el('small', { textContent: r.name }));
+  if (r.replaced) {
+    const i = el('input', { type: 'checkbox', checked: !!s.alternates[r.line], disabled: s.step === 'sent', onchange: e => { s.alternates[r.line] = e.target.checked; draw(); } });
+    c1.append(el('label', { className: 'alt' + (i.checked ? ' yes' : '') }, i, `Replaces ${r.replaced}`));
+  }
+  const tr = el('tr', { className: r.open ? 'open' : '', onmouseenter: () => hot(r.line), onfocusin: () => hot(r.line) }, c1, el('td', { textContent: r.qty }));
+  tr.dataset.line = r.line;
+  if (r.open) tr.append(el('td', { textContent: s.step === 'asked' ? 'Waiting for suppliers' : 'Not in stock' }), el('td'), el('td'));
+  else {
+    const i = el('input', { type: 'number', min: r.floor, step: 5, value: Number.isNaN(r.price) ? '' : r.price, disabled: s.step === 'sent', className: r.price >= r.floor ? '' : 'bad', onchange: e => { s.prices[r.key] = e.target.value === '' ? NaN : Number(e.target.value); draw(); } });
+    i.setAttribute('aria-label', `Unit price for ${r.pn}`);
+    tr.append(el('td', {}, r.from, el('small', { textContent: `${R.CONDITIONS[r.cond]}, ${r.cert}` }), el('small', { textContent: r.eta === R.TODAY ? 'ships today' : `here by ${day(r.eta)}` })),
+      el('td', {}, i, el('small', { textContent: r.edited ? `Changed by a person. Lowest: ${usd(r.floor)}` : r.why })), el('td', { textContent: Number.isNaN(r.price) ? '' : usd(r.price * r.qty) }));
+  }
+  return tr;
+}
+const go = step => () => { s.step = step; draw(); $('act').querySelector('button')?.focus({ preventScroll: true }); };
+function draw() {
+  email();
+  const q = now(), sent = s.step === 'sent';
+  $('rows').replaceChildren(...q.rows.map(row));
+  $('state').textContent = { stock: 'Stock checked', asked: 'Requests sent to three channels', replies: 'Draft, waiting for a person', sent: 'Sent' }[s.step];
+  $('blocks').replaceChildren(...(s.step === 'replies' ? q.blocks.map(t => el('li', { textContent: t })) : []));
+  $('total').replaceChildren(el('b', { textContent: usd(q.total || 0) }), ` ${q.complete ? `margin ${Math.round(q.margin * 100)}%` : 'so far, from stock'}`);
+  $('act').replaceChildren(...({ stock: [el('button', { className: 'bt', textContent: 'Ask the three channels', onclick: go('asked') })], asked: [el('button', { className: 'bt', textContent: 'Bring in the replies', onclick: go('replies') })], replies: [el('button', { className: 'bt', textContent: 'Approve and send', disabled: q.blocks.length > 0, onclick: go('sent') })], sent: [] }[s.step]));
+  $('sent').replaceChildren(...(sent ? [el('p', { className: 'sent', textContent: `Sent to ${R.EMAIL.from.split(',')[0]} and saved to the ERP with the supplier offers behind each price.` })] : []));
+  const lines = R.check(rfq), reqs = R.requests(lines, rfq.needBy);
+  $('chnote').textContent = { stock: 'These requests are written and ready. They leave when you ask.', asked: 'Same request everywhere, without the customer’s name.', replies: 'Offers that break a rule stay visible, with the reason. The cheapest one that passes goes into the quote.', sent: 'The offers stay on file with the quote.' }[s.step];
+  $('chs').replaceChildren(...reqs.map(c => {
+    const box = el('div', {}, el('h3', { textContent: c.name }));
+    if (s.step === 'stock' || s.step === 'asked') { box.append(...c.lines.map(l => el('p', { className: 'req' }, el('span', { className: 'pn', textContent: l.pn }), ` × ${l.qty}, ${l.accept.map(a => R.CONDITIONS[a]).join(' or ')}`)), el('p', { className: 'req', textContent: `Release certificate, needed by ${day(c.needBy)}` })); return box; }
+    for (const r of R.REPLIES.filter(r => r.channel === c.id)) {
+      const line = lines.find(l => l.pn === r.pn), no = R.judge(r, line, rfq.needBy), used = q.rows.some(x => x.offer === r.id);
+      box.append(el('div', { className: 'of' }, el('p', {}, el('span', { textContent: r.supplier }), el('span', { textContent: usd(r.price) })), el('p', {}, el('span', { className: 'pn', textContent: r.pn }), ` × ${r.qty}, ${R.CONDITIONS[r.cond]}, ${r.days} days`),
+        no.length ? el('p', { className: 'no', textContent: 'Not used: ' + no.join('; ') }) : used ? el('span', { className: 'used', textContent: 'In the quote' }) : sent ? null : el('button', { textContent: 'Use this one', onclick: () => { s.choice[line.id] = r.id; delete s.prices[`${line.id}m`]; draw(); } })));
+    }
+    return box;
+  }));
+}
+$('reset').onclick = () => { s = fresh(); draw(); scrollTo(0, 0); };
+draw();
+</script>
+</body>
+</html>
