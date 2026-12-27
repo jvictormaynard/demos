@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import { add, check, code, discount, price, quote, weeks, remove } from './quote.mjs';
+const booth = { product: 'booth', size: 1800, finish: 'forest', qty: 4 }, stool = { product: 'stool', size: 750, finish: 'sand', qty: 10 };
+test('a visitor and a waiting account receive no price at all', () => { for (const a of ['visitor', 'waiting', 'nobody', undefined]) assert.doesNotMatch(JSON.stringify(quote([booth], a)), /each|net|total|gst|118000/); });
+test('an approved partner gets the sum with GST', () => { const q = quote([booth, stool], 'partner'); assert.equal(q.rows[0].total, 640000); assert.equal(q.rows[1].net, 31200); assert.equal(q.net, 952000); assert.equal(q.gst, 95200); assert.equal(q.total, 1047200); });
+test('the discount starts at 10, 20 and 50', () => assert.deepEqual([9, 10, 19, 20, 49, 50].map(discount), [0, 4, 4, 8, 8, 12]));
+test('two rows of the same thing are joined and get the discount', () => { const r = add(add([], { ...stool, qty: 6 }).lines, { ...stool, qty: 4 }); assert.equal(r.lines.length, 1); assert.equal(r.lines[0].qty, 10); assert.equal(price(r.lines[0]).off, 4); });
+test('joining cannot pass the factory limit', () => { const r = add([{ ...booth, qty: 38 }], { ...booth, qty: 5 }); assert.match(r.wrong, /More than 40/); assert.equal(r.lines[0].qty, 38); });
+test('sizes, finishes and quantities that are not sold are refused', () => { assert.ok(check({ ...booth, size: 1700 })); assert.ok(check({ ...booth, finish: 'oak' })); assert.ok(check({ ...booth, finish: 'constructor' })); assert.ok(check({ ...booth, qty: 1.5 })); assert.ok(check({ ...booth, qty: 0 })); assert.equal(check(booth), null); });
+test('the slowest line sets the lead time', () => { assert.equal(weeks(booth), 5); assert.equal(weeks(stool), 7); assert.equal(quote([booth, stool], 'visitor').weeks, 7); assert.equal(weeks({ ...booth, qty: 21 }), 7); });
+test('removing a line leaves the others', () => assert.deepEqual(remove([booth, stool], code(booth)), [stool]));
