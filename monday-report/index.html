@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monday report</title>
+<meta name="description" content="The CRM, the shop and the payments for one week, side by side. Every difference has a reason and a fix to approve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* A team order sheet. Red is only used where two systems disagree. */
+:root{--ground:#eef1f6;--sheet:#fff;--rule:#d3dae6;--ink:#131c33;--soft:#55607a;--off:#c3203b;--offbg:#fdecee;--done:#1c6b4a;--pick:#f4f6fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,p,dl,dd,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2f56c9;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 20px 48px}
+h1{font:700 clamp(28px,4vw,44px)/1.08 "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.01em;max-width:32ch;text-wrap:balance}
+.lead{margin-top:10px;max-width:60ch;color:var(--soft)}
+.sheet{margin-top:26px;background:var(--sheet);border:1px solid var(--rule)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px 112px 24px;gap:0 12px;align-items:center;width:100%;padding:12px 18px;border:0;background:none;text-align:left}
+.line .n{text-align:right;font-weight:600;padding:2px 8px;justify-self:end}
+.n.off{color:var(--off);background:var(--offbg)}
+.totals{background:var(--ink);color:#fff;padding-block:16px}
+.totals .n{font:700 27px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
+.totals small{display:block;font:500 14px/1.3 Barlow,sans-serif;color:#c3cbe0}
+.item{border-top:1px solid var(--rule)}
+.item>.line:hover{background:var(--pick)}
+.who{font-weight:600}.who small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.chev{width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;margin-top:-4px}
+[aria-expanded=true] .chev{transform:rotate(-135deg);margin-top:4px}
+.more{padding:2px 18px 18px;max-width:760px}
+.more li+li{margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.go{min-height:44px;padding:6px 16px;border:0;background:var(--ink);color:#fff;font-weight:600;text-align:left}
+.go:hover{background:#2b395f}
+.msg{margin-top:8px;padding:12px 14px;background:var(--pick);border:1px solid var(--rule)}
+.src{margin-top:14px;font-size:15px;color:var(--soft)}
+.log{margin-top:22px}.log b{font-weight:600}.log li{padding:4px 0;color:var(--done)}
+.undo{border:0;background:none;padding:8px 0;color:#2f56c9;text-decoration:underline;font-weight:500}
+.after{margin-top:30px;max-width:66ch;color:var(--soft)}.after p+p{margin-top:8px}.after a{color:#2f56c9}
+@media(max-width:640px){
+.wrap{padding-top:24px}
+.line{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px 14px}
+.who{grid-column:1/-1;padding-right:26px}.line .n{justify-self:start;padding:2px 6px}
+.chev{position:absolute;right:16px;top:22px}.line{position:relative}
+.totals .who{display:none}.totals .n{text-align:left}.totals .n{font-size:22px}.more{padding-inline:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title" aria-live="polite"></h1>
+<p class="lead">One week at a teamwear maker, November 30 to December 6. Open a line to see why the numbers differ and approve the fix.</p>
+<section class="sheet" id="sheet" aria-label="Orders of the week"></section>
+<div class="log" id="log"></div>
+<div class="after">
+<p>The company and the numbers are invented, and no real CRM or shop account is connected. Fixed rules find the differences, so the same lists always give the same report. The CRM only changes after a person approves the line.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/monday-report">Code and tests</a></p>
+</div>
+</div>
+<script type="module">
+import * as data from "./data.mjs";
+import { apply, build, day, usd } from "./report.mjs";
+const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const start={deals:data.deals,orders:data.orders,payments:data.payments};
+let done=[],open="#5019";
+const books=()=>done.reduce((b,d)=>apply(b,d.change),start);
+const num=(v,off,label)=>el("span",{className:"n"+(off?" off":""),ariaLabel:`${label} ${usd(v)}`,textContent:usd(v)});
+function act(change){const y=scrollY;done.push({change});draw();scrollTo(0,y);$("sheet").querySelector(`[data-key="${CSS.escape(open)}"]`)?.focus()}
+function draw(){
+  const r=build(books()),t=r.totals,gap=t.deal-t.order,owed=t.order-t.paid;
+  $("title").textContent=gap===0?`CRM and shop agree. ${usd(owed)} still has to come in.`:`The CRM says ${usd(t.deal)} was sold. The shop has orders for ${usd(t.order)}.`;
+  const tot=(n,l)=>el("span",{className:"n"},el("small",{textContent:l}),usd(n));
+  $("sheet").replaceChildren(el("div",{className:"line totals"},el("span",{className:"who",textContent:r.open?`${r.open} lines to look at`:"Nothing to look at"}),tot(t.deal,"CRM, won"),tot(t.order,"Shop orders"),tot(t.paid,"Money in"),el("span")));
+  for(const x of r.rows){
+    const on=x.key===open,kinds=x.issues.map(i=>i.kind);
+    const b=el("button",{type:"button",className:"line",onclick:()=>{open=on?"":x.key;draw();$("sheet").querySelector(`[data-key="${CSS.escape(x.key)}"]`).focus()}},
+      el("span",{className:"who"},x.who,el("small",{textContent:x.issues.length?(x.source?`Order ${x.key}${x.found[0]&&!x.found[0].order?", number missing in the CRM":""}`:`Deal ${x.key}, ${x.found[0].rep}`):`Order ${x.key}, all three agree`})),
+      num(x.deal,x.deal!==x.order,"CRM"),num(x.order,!x.source,"Shop"),num(x.paid,x.paid!==x.order,"Money in"),el("span",{className:"chev"}));
+    b.dataset.key=x.key;b.setAttribute("aria-expanded",on);
+    const item=el("div",{className:"item"},b);
+    if(on){
+      const list=el("ul");
+      if(!x.issues.length)list.append(el("li",{textContent:"The deal, the order and the payment have the same amount."}));
+      for(const i of x.issues){
+        const li=el("li",{},i.text);
+        if(i.change)li.append(...(i.ask?[" ",el("b",{textContent:i.ask})]:[]),el("div",{className:"acts"},...[i.change].flat().map(c=>el("button",{type:"button",className:"go",textContent:c.label,onclick:()=>act(c)}))));
+        if(i.message)li.append(el("p",{className:"msg"},el("b",{textContent:i.ask+": "}),i.message));
+        list.append(li);
+      }
+      const src=[...x.found.map(d=>`CRM ${d.id}: ${d.stage}, ${usd(d.amount)}, ${d.rep||"no rep"}`),x.source&&`Shop ${x.source.name}: ${usd(x.source.total)}${x.source.refunded?`, ${usd(x.source.refunded)} refunded`:""}, ${x.source.shipped?"shipped "+day(x.source.shipped):"not shipped"}`,...x.paidLines.map(p=>`${p.id}: ${usd(p.amount)} on ${day(p.date)}`)].filter(Boolean);
+      item.append(el("div",{className:"more"},list,el("p",{className:"src",textContent:src.join(" · ")})));
+    }
+    $("sheet").append(item);
+  }
+  $("log").replaceChildren(...(done.length?[el("b",{textContent:"Approved by you"}),el("ul",{},...done.map(d=>el("li",{textContent:d.change.label}))),el("button",{type:"button",className:"undo",textContent:"Undo the last one",onclick:()=>{done.pop();draw()}})]:[]));
+}
+draw();
+</script>
+</body>
+</html>
