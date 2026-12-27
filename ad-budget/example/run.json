@@ -1,0 +1,466 @@
+{
+ "brief": "Moss & Iron sells hand-made garden tools online. We have €6,000 for the first two weeks of March and want sales, not visits.\nGermany is our main market and most of the money should go there.\nWe ship to Finland since last year and would like to know if people buy.\nEstonia is home. We do well there, but it is small, so keep it modest.\nA sale is worth it for us below €25 of advertising.",
+ "limits": {
+  "total": 600000,
+  "days": 14,
+  "step": 0.2,
+  "stopAt": 15000
+ },
+ "campaigns": [
+  {
+   "name": "Germany main sales",
+   "market": "Germany",
+   "daily": 3534,
+   "id": "c1",
+   "status": "active"
+  },
+  {
+   "name": "Finland buy test",
+   "market": "Finland",
+   "daily": 2000,
+   "id": "c2",
+   "status": "paused"
+  },
+  {
+   "name": "Estonia modest",
+   "market": "Estonia",
+   "daily": 2000,
+   "id": "c3",
+   "status": "paused"
+  }
+ ],
+ "results": [
+  {
+   "day": 1,
+   "campaign": "c1",
+   "spend": 25503,
+   "clicks": 411,
+   "sales": 15
+  },
+  {
+   "day": 1,
+   "campaign": "c2",
+   "spend": 9827,
+   "clicks": 205,
+   "sales": 3
+  },
+  {
+   "day": 1,
+   "campaign": "c3",
+   "spend": 2812,
+   "clicks": 80,
+   "sales": 2
+  },
+  {
+   "day": 2,
+   "campaign": "c1",
+   "spend": 36503,
+   "clicks": 589,
+   "sales": 21
+  },
+  {
+   "day": 2,
+   "campaign": "c2",
+   "spend": 7153,
+   "clicks": 149,
+   "sales": 2
+  },
+  {
+   "day": 2,
+   "campaign": "c3",
+   "spend": 3049,
+   "clicks": 87,
+   "sales": 1
+  },
+  {
+   "day": 3,
+   "campaign": "c1",
+   "spend": 29947,
+   "clicks": 483,
+   "sales": 18
+  },
+  {
+   "day": 3,
+   "campaign": "c2",
+   "spend": 3991,
+   "clicks": 83,
+   "sales": 1
+  },
+  {
+   "day": 3,
+   "campaign": "c3",
+   "spend": 2153,
+   "clicks": 62,
+   "sales": 1
+  },
+  {
+   "day": 4,
+   "campaign": "c1",
+   "spend": 33777,
+   "clicks": 545,
+   "sales": 20
+  },
+  {
+   "day": 4,
+   "campaign": "c2",
+   "spend": 1803,
+   "clicks": 38,
+   "sales": 0
+  },
+  {
+   "day": 4,
+   "campaign": "c3",
+   "spend": 2501,
+   "clicks": 71,
+   "sales": 1
+  },
+  {
+   "day": 5,
+   "campaign": "c1",
+   "spend": 38950,
+   "clicks": 628,
+   "sales": 23
+  },
+  {
+   "day": 5,
+   "campaign": "c3",
+   "spend": 2409,
+   "clicks": 69,
+   "sales": 1
+  },
+  {
+   "day": 6,
+   "campaign": "c1",
+   "spend": 37148,
+   "clicks": 599,
+   "sales": 22
+  },
+  {
+   "day": 6,
+   "campaign": "c3",
+   "spend": 2933,
+   "clicks": 84,
+   "sales": 1
+  },
+  {
+   "day": 7,
+   "campaign": "c1",
+   "spend": 42651,
+   "clicks": 688,
+   "sales": 25
+  },
+  {
+   "day": 7,
+   "campaign": "c3",
+   "spend": 1769,
+   "clicks": 51,
+   "sales": 0
+  },
+  {
+   "day": 8,
+   "campaign": "c1",
+   "spend": 44451,
+   "clicks": 717,
+   "sales": 26
+  },
+  {
+   "day": 8,
+   "campaign": "c3",
+   "spend": 2449,
+   "clicks": 70,
+   "sales": 0
+  },
+  {
+   "day": 9,
+   "campaign": "c1",
+   "spend": 51741,
+   "clicks": 835,
+   "sales": 31
+  },
+  {
+   "day": 10,
+   "campaign": "c1",
+   "spend": 40656,
+   "clicks": 656,
+   "sales": 24
+  },
+  {
+   "day": 11,
+   "campaign": "c1",
+   "spend": 45765,
+   "clicks": 738,
+   "sales": 27
+  },
+  {
+   "day": 12,
+   "campaign": "c1",
+   "spend": 52235,
+   "clicks": 843,
+   "sales": 31
+  },
+  {
+   "day": 13,
+   "campaign": "c1",
+   "spend": 42364,
+   "clicks": 683,
+   "sales": 25
+  },
+  {
+   "day": 14,
+   "campaign": "c1",
+   "spend": 31042,
+   "clicks": 501,
+   "sales": 18
+  }
+ ],
+ "budgets": [
+  {
+   "c1": 30000,
+   "c2": 8000,
+   "c3": 2500
+  },
+  {
+   "c1": 30000,
+   "c2": 8000,
+   "c3": 2500
+  },
+  {
+   "c1": 30000,
+   "c2": 4000,
+   "c3": 2500
+  },
+  {
+   "c1": 35000,
+   "c2": 2000,
+   "c3": 2500
+  },
+  {
+   "c1": 38000,
+   "c2": 0,
+   "c3": 2500
+  },
+  {
+   "c1": 41500,
+   "c2": 0,
+   "c3": 2500
+  },
+  {
+   "c1": 41500,
+   "c2": 0,
+   "c3": 2000
+  },
+  {
+   "c1": 42500,
+   "c2": 0,
+   "c3": 2000
+  },
+  {
+   "c1": 42500,
+   "c2": 0,
+   "c3": 0
+  },
+  {
+   "c1": 42500,
+   "c2": 0,
+   "c3": 0
+  },
+  {
+   "c1": 42500,
+   "c2": 0,
+   "c3": 0
+  },
+  {
+   "c1": 42500,
+   "c2": 0,
+   "c3": 0
+  },
+  {
+   "c1": 38900,
+   "c2": 0,
+   "c3": 0
+  },
+  {
+   "c1": 28368,
+   "c2": 0,
+   "c3": 0
+  }
+ ],
+ "log": [
+  {
+   "day": 0,
+   "who": "model",
+   "campaign": "c1",
+   "did": "created it, paused, with €300 a day",
+   "why": "“Germany is our main market and most of the money should go there.”",
+   "result": "done"
+  },
+  {
+   "day": 0,
+   "who": "model",
+   "campaign": "c2",
+   "did": "created it, paused, with €80 a day",
+   "why": "“We ship to Finland since last year and would like to know if people buy.”",
+   "result": "done"
+  },
+  {
+   "day": 0,
+   "who": "model",
+   "campaign": "c3",
+   "did": "created it, paused, with €25 a day",
+   "why": "“Estonia is home. We do well there, but it is small, so keep it modest.”",
+   "result": "done"
+  },
+  {
+   "day": 0,
+   "who": "person",
+   "campaign": "c1",
+   "did": "started it",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 0,
+   "who": "person",
+   "campaign": "c2",
+   "did": "started it",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 0,
+   "who": "person",
+   "campaign": "c3",
+   "did": "started it",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 2,
+   "who": "model",
+   "campaign": "c2",
+   "did": "change it from €80 to €40 a day",
+   "why": "Finland costs 33.96 per sale over 5 sales, and both days ran above our per-sale limit (98.27 and 71.53 spent), so I'm cutting it from 80.00 to keep the test going on less money. → More than 20% in one day needs a person.",
+   "result": "waiting"
+  },
+  {
+   "day": 2,
+   "who": "person",
+   "campaign": "c2",
+   "did": "approved: €40 a day",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 3,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €300 to €350 a day",
+   "why": "Germany holds 17.03 per sale over 54 sales and each day stayed near 17 (17.01, 17.38, 16.64), well under 25, so raising it from 300.00 to 350.00 uses the 4790.62 left for 11 days. → 17.01 is not in the results.",
+   "result": "waiting"
+  },
+  {
+   "day": 3,
+   "who": "model",
+   "campaign": "c2",
+   "did": "change it from €40 to €20 a day",
+   "why": "Finland costs 34.95 per sale over 6 sales, above the 25 threshold on every day (32.76, 35.77, 39.91), so cutting it from 40.00 to 20.00 keeps the buy test running at lower cost. → 32.76 is not in the results.",
+   "result": "waiting"
+  },
+  {
+   "day": 3,
+   "who": "person",
+   "campaign": "c1",
+   "did": "approved: €350 a day",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 3,
+   "who": "person",
+   "campaign": "c2",
+   "did": "approved: €20 a day",
+   "why": "",
+   "result": "done"
+  },
+  {
+   "day": 4,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €350 to €380 a day",
+   "why": "Germany has 74 sales at 16.99 per sale, with 15, 21, 18 and 20 sales on days 1 to 4, well under the 25 limit, so it gets more budget from 350.00 to 380.00.",
+   "result": "done"
+  },
+  {
+   "day": 4,
+   "who": "model",
+   "campaign": "c2",
+   "did": "pause it",
+   "why": "Finland is at 37.96 per sale on 6 sales and 227.74 spent, above the 25 limit, and sales fell 3, 2, 1, 0 while clicks dropped from 205 to 38, so I'm pausing it and moving its money toward Germany.",
+   "result": "done"
+  },
+  {
+   "day": 5,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €380 to €415 a day",
+   "why": "Germany has 97 sales at 16.98 per sale, under the 25 limit, and spend has held steady at 255.03 to 389.50 a day, so raising the cap from 380.00 to 415.00 uses the 3996.22 left while Estonia keeps its 25.00 a day.",
+   "result": "done"
+  },
+  {
+   "day": 6,
+   "who": "model",
+   "campaign": "c3",
+   "did": "change it from €25 to €20 a day",
+   "why": "Overall cost per sale is 22.65, but days 4 to 6 each had one sale at spend 25.01, 24.09 and 29.33, so the recent run is above the 25 limit and the budget should come down to keep Estonia modest.",
+   "result": "done"
+  },
+  {
+   "day": 7,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €415 to €425 a day",
+   "why": "Germany CPA is 16.98 over 144 sales, well under 25, and day 7 already spent 426.51 against the 415 cap, so 425 gives it room while Estonia stays at 20.",
+   "result": "done"
+  },
+  {
+   "day": 8,
+   "who": "model",
+   "campaign": "c3",
+   "did": "pause it",
+   "why": "Estonia costs 28.68 per sale, above the 25.00 limit, and sales fell to 0 on days 7 and 8 with 51 and 70 clicks, which may mean tracking is broken.",
+   "result": "done"
+  },
+  {
+   "day": 12,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €425 to €389 a day",
+   "why": "Only 778.24 is left for days 13 and 14, and day 12 alone spent 522.35 against a 425.00 daily setting, so 389.00 a day keeps the total inside budget while sales still cost 16.94 each, under the 25 limit.",
+   "result": "done"
+  },
+  {
+   "day": 13,
+   "who": "code",
+   "campaign": "c1",
+   "did": "cut it to €283.68 a day",
+   "why": "€354.60 is left, and a busy day can cost 25% more than planned.",
+   "result": "done"
+  },
+  {
+   "day": 13,
+   "who": "model",
+   "campaign": "c1",
+   "did": "change it from €283.68 to €354.60 a day",
+   "why": "Cost per sale is 16.94 over 308 sales, well under the 25 limit, and every day 7-13 stayed under 25 (about 16.7-17.1). The 354.60 left is the whole remaining budget, so this sets the last day's cap to that amount and keeps total spend at 6000. → One busy day could cost €443.25. Only €354.60 is left.",
+   "result": "refused"
+  },
+  {
+   "day": 14,
+   "who": "code",
+   "campaign": "c1",
+   "did": "cut it to €35.34 a day",
+   "why": "€44.18 is left, and a busy day can cost 25% more than planned.",
+   "result": "done"
+  }
+ ]
+}

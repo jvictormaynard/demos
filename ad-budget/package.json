@@ -1,0 +1,11 @@
+{
+  "name": "ad-budget",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/desk.test.ts",
+    "types": "tsc"
+  },
+  "devDependencies": { "@types/node": "22.15.0", "typescript": "5.9.3" }
+}

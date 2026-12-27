@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad budget desk</title>
+<meta name="description" content="An agent looks after three ad campaigns for two weeks. It can move money, but code holds the budget.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1d2624;--soft:#5b6663;--line:#dcdcd2;--c1:#17804a;--c2:#c0560f;--c3:#4a6fb5;--pick:#e9eee7;--red:#a3261c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111716;--card:#1a2120;--ink:#e6ebe8;--soft:#9daaa6;--line:#313b39;--c1:#33a56b;--c2:#dd7a2a;--c3:#7393d6;--pick:#26312e;--red:#ff9d92;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding-inline:20px}
+header{padding-block:40px 24px}
+h1,h2{font-weight:650;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);max-width:22ch}
+h2{font-size:22px}
+p,li{max-width:66ch}
+header p,footer,.soft{color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+section{padding-top:44px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px 24px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 18px;padding:0;list-style:none}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end}
+.days button{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:214px;border:0;background:none;color:var(--soft);font:inherit;font-size:14px;font-variant-numeric:tabular-nums;padding:6px 2px 2px;border-radius:6px;cursor:pointer}
+.days button:hover,.days button[aria-pressed=true]{background:var(--pick);color:var(--ink)}
+.days i{display:block;width:100%;max-width:34px;margin:auto;margin-block:0;border-radius:2px}
+.days i:first-child{border-radius:4px 4px 2px 2px}
+.day{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+.day table{border-collapse:collapse;width:100%;max-width:520px;font-variant-numeric:tabular-nums;margin:10px 0 18px}
+.day th{font-weight:400;color:var(--soft);text-align:right}
+.day td{text-align:right;padding:3px 0}
+.day th:first-child,.day td:first-child{text-align:left}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:10px 0;border-top:1px solid var(--line)}
+.log b{font-weight:650}
+.log .refused{color:var(--red)}
+.log span{display:block;color:var(--soft)}
+blockquote{margin:12px 0 0;white-space:pre-line;max-width:66ch;border-left:3px solid var(--line);padding-left:16px}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+footer{padding-block:44px}
+@media (max-width:560px){.sheet{padding:18px 14px}.days{gap:1px}.days button{font-size:12px;padding-inline:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>An agent moves the ad money. Code holds the budget.</h1>
+<p>An invented shop gives it €6,000 for two weeks in three countries. Every morning a real model, Claude Haiku, reads the results and says what to change. The shop, the customers and the ad platform are invented.</p>
+</header>
+<main>
+<div class="sheet"><h2 id="sum">Fourteen days</h2><ul class="key"></ul><div class="days" role="group" aria-label="Spend per day. Choose a day to read what happened."></div><div class="day" aria-live="polite"></div></div>
+<section>
+<h2>What the model can't do</h2>
+<ul>
+<li>Spend more than the budget. Before each change, code adds what is spent to what the days left will cost. In the tests a model says random things for a hundred runs, and the budget holds every time.</li>
+<li>Start a campaign. The plan is created paused, and a person starts it.</li>
+<li>Move more than 20% in a day. That waits for a yes, and the budget is checked again when the yes arrives.</li>
+<li>Give a reason with a number nobody measured. That also waits for a person.</li>
+</ul>
+<p>If €150 goes by without a sale, code stops that campaign without asking the model. If the model is down, nothing changes and the log says so.</p>
+</section>
+<section>
+<h2>What it got right, and what to doubt</h2>
+<p>From day 8, Estonia's sales were no longer being counted, and nobody told the model. It paused the campaign that morning and said the tracking might be broken.</p>
+<p>It gave up on Finland after four days and six sales. The cost was far above the shop's limit, but that is a small sample, and someone who knows the market may have waited. In this run the person said yes to everything that was waiting.</p>
+<p>On day 13 it tried to spend everything that was left. Code said no, because a busy day here can cost 25% more than planned.</p>
+</section>
+<section>
+<h2>The brief it was given</h2>
+<blockquote></blockquote>
+</section>
+<section>
+<h2>Using it for real</h2>
+<p>The platform sits behind four calls: create, change, list and results. Meta or Google Ads would go there. This sample has never been connected to either. <a href="https://github.com/jvictormaynard/demos/tree/main/ad-budget">The code and its 18 tests are on GitHub</a>.</p>
+</section>
+</main>
+<footer>Made by <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">More demos</a></footer>
+<script>
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const eur = (c, d = 0) => '€' + (c / 100).toLocaleString('en-IE', { minimumFractionDigits: d, maximumFractionDigits: d });
+const $ = (s) => document.querySelector(s);
+fetch('example/run.json').then((r) => r.json()).then(({ brief, limits, campaigns, results, budgets, log }) => {
+  const color = (id) => `background:var(--${id})`, name = (id) => campaigns.find((c) => c.id === id)?.market ?? '';
+  const of = (day) => results.filter((r) => r.day === day), sum = (l, k) => l.reduce((s, r) => s + r[k], 0);
+  const most = Math.max(...budgets.map((_, i) => sum(of(i + 1), 'spend')));
+  $('#sum').textContent = `${eur(sum(results, 'spend'))} of ${eur(limits.total)} spent, ${sum(results, 'sales')} sales counted`;
+  $('blockquote').textContent = brief;
+  $('.key').append(...campaigns.map((c) => el('li', {}, el('i', { style: color(c.id) }), c.market)));
+  const buttons = budgets.map((_, i) => {
+    const b = el('button', { type: 'button', title: `Day ${i + 1}: ${eur(sum(of(i + 1), 'spend'))}`, onclick: () => show(i + 1) },
+      ...of(i + 1).slice().reverse().map((r) => el('i', { style: `${color(r.campaign)};height:${Math.max(2, r.spend / most * 168)}px` })), el('span', { textContent: i + 1 }));
+    b.setAttribute('aria-label', b.title);
+    return b;
+  });
+  $('.days').append(...buttons);
+  const who = { model: 'The model', code: 'Code', person: 'A person' }, end = { refused: 'Refused.', waiting: 'Waiting for a person.', done: '' };
+  function show(day) {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === day));
+    const rows = of(day).map((r) => el('tr', {}, el('td', { textContent: name(r.campaign) }), ...[eur(budgets[day - 1][r.campaign]), eur(r.spend, 2), r.clicks, r.sales].map((t) => el('td', { textContent: t }))));
+    const notes = log.filter((e) => e.day === day).map((e) => {
+      const [why, stop] = e.why.split(' → ');
+      return el('li', {}, el('b', { textContent: `${who[e.who]}${name(e.campaign) ? ', ' + name(e.campaign) : ''}: ` }), e.did + '. ', end[e.result] && el('em', { className: e.result, textContent: end[e.result] + ' ' + (stop ?? '') }), why && el('span', { textContent: why }));
+    });
+    $('.day').replaceChildren(el('h2', { textContent: `Day ${day}` }),
+      el('table', {}, el('tr', {}, ...['', 'Budget', 'Spent', 'Clicks', 'Sales'].map((t) => el('th', { textContent: t }))), ...rows),
+      notes.length ? el('ul', { className: 'log' }, ...notes) : el('p', { className: 'soft', textContent: 'The model read the results and changed nothing.' }));
+  }
+  show(13);
+}).catch(() => { $('.day').textContent = 'The example could not be loaded. Reload the page to try again.'; });
+</script>
+</body>
+</html>
