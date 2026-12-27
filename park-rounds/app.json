@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Park rounds",
+    "slug": "park-rounds",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "com.victormaynard.parkrounds" },
+    "android": { "package": "com.victormaynard.parkrounds" },
+    "web": { "bundler": "metro", "output": "single" },
+    "experiments": { "baseUrl": "/demos/park-rounds/web" }
+  }
+}

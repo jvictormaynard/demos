@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park rounds, a phone app that works without signal</title>
+<meta name="description" content="An inspector checks playgrounds with no signal. The app saves everything on the phone and sends it later, once.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#eaf0f4;--ink:#14283a;--soft:#51667a;--main:#0b5c8a;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a25;--ink:#e6eef4;--soft:#a3b5c4;--main:#7cc4ec;--on:#0e1a25;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main,footer{max-width:1020px;margin:auto;padding:44px 20px 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+h1,h2{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.2vw,46px)}
+h2{font-size:24px;margin-top:44px}
+p,li{max-width:64ch}li{margin:9px 0}
+a{color:var(--main)}
+.go{display:inline-block;background:var(--main);color:var(--on);font-weight:700;text-decoration:none;border-radius:10px;padding:13px 22px}
+img{display:block;width:100%;height:auto;border-radius:7.4%/4%}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+footer{color:var(--soft);padding-block:44px}
+@media (max-width:760px){.top{grid-template-columns:minmax(0,1fr);gap:32px}.top img{max-width:300px;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div>
+<h1>No signal in the park. Nothing gets lost.</h1>
+<p>An inspector walks round three playgrounds and marks what's fine and what's broken. The app saves each answer on the phone first. When the signal comes back it sends them to the office, once each.</p>
+<p>If the office changed the same swing in the meantime, nobody's words disappear. The inspector sees both and picks.</p>
+<p><a class="go" href="web/">Open the app</a></p>
+</div>
+<img src="phone.webp" width="390" height="720" alt="The app on a phone. The bar at the top says one answer is saved and waiting for signal. The Mill Lane swings are marked as a problem: left chain is worn through.">
+</div>
+<h2>Try to break it</h2>
+<p>Next to the phone you see the office. Take the signal away, check something, close the page and open it again. Then let the office change the same thing and bring the signal back.</p>
+<h2>What the tests cover</h2>
+<ul>
+<li>A whole round without signal arrives complete.</li>
+<li>The answer arrived but the confirmation got lost: sending again changes nothing.</li>
+<li>The phone restarts in the middle, or the inspector edits while something is being sent.</li>
+<li>A thousand random days of lost signal, restarts and office changes end with the phone and the office saying the same.</li>
+</ul>
+<h2>What it is made of</h2>
+<p>Expo, React Native and TypeScript, one code for iPhone, Android and the web. You're using the web version, and the office here is simulated inside your browser. The same code bundles for iPhone and Android. I haven't run this sample on a phone or put it in the app stores. The parks are invented.</p>
+<p><a href="https://github.com/jvictormaynard/demos/tree/main/park-rounds">Read the code and the tests on GitHub</a></p>
+</main>
+<footer>Made by <a href="https://victormaynard.com">Victor Maynard</a>. <a href="../">More demos</a></footer>
+</body>
+</html>

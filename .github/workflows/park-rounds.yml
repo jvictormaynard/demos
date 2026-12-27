@@ -1,0 +1,19 @@
+name: park-rounds
+on:
+  push:
+    paths: ["park-rounds/**", ".github/workflows/park-rounds.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: park-rounds } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run types
+      - run: npm test
+      - run: npx expo export --platform all --output-dir /tmp/out
